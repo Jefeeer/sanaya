@@ -1,4 +1,5 @@
 import { Reveal } from "./reveal";
+import type { Heading } from "@/lib/content-schema";
 
 export const btn = {
   primary:
@@ -9,19 +10,23 @@ export const btn = {
     "inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 px-5 py-3 text-sm font-medium text-ink transition duration-300 hover:border-ink hover:bg-ink hover:text-cream",
 };
 
+/** Renders "plain *accent* plain": words between asterisks become the accent italic. */
+export function Emph({ text, className }: { text: string; className?: string }) {
+  return text.split(/\*([^*]+)\*/).map((part, i) => (i % 2 ? <em key={i} className={className}>{part}</em> : part));
+}
+
 export function SectionHeading({
-  eyebrow,
-  title,
-  intro,
+  heading,
+  showIntro = true,
   align = "left",
   tone = "light",
 }: {
-  eyebrow: string;
-  title: React.ReactNode;
-  intro?: string;
+  heading: Heading;
+  showIntro?: boolean;
   align?: "left" | "center";
   tone?: "light" | "dark";
 }) {
+  const { eyebrow, title, intro } = heading;
   const center = align === "center";
   return (
     <Reveal className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
@@ -29,8 +34,10 @@ export function SectionHeading({
         <span aria-hidden className="h-px w-8 bg-gold" />
         {eyebrow}
       </p>
-      <h2 className={`mt-4 text-title font-normal ${tone === "dark" ? "text-cream" : "text-ink"}`}>{title}</h2>
-      {intro && <p className={`mt-4 text-base leading-relaxed ${tone === "dark" ? "text-cream/75" : "text-muted"}`}>{intro}</p>}
+      <h2 className={`mt-4 text-title font-normal ${tone === "dark" ? "text-cream" : "text-ink"}`}>
+        <Emph text={title} className={tone === "dark" ? "text-[#f3d3b8]" : undefined} />
+      </h2>
+      {showIntro && intro && <p className={`mt-4 text-base leading-relaxed ${tone === "dark" ? "text-cream/75" : "text-muted"}`}>{intro}</p>}
     </Reveal>
   );
 }

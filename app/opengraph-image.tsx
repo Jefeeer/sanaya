@@ -1,16 +1,20 @@
 import { ImageResponse } from "next/og";
-import { business, photos } from "@/content/site";
+import { siteUrl } from "@/lib/site-url";
+import { getContent } from "@/lib/store";
 
 export const alt = "Sanaya Events Place — weddings and events venue in Tagaytay";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const { business, hero } = await getContent();
+  // Relative paths need the full origin for the image renderer.
+  const src = hero.image.src.startsWith("/") ? `${siteUrl}${hero.image.src}` : hero.image.src.replace("w=1600", "w=1200");
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#1a2018" }}>
         <img
-          src={photos.heroArch.src.replace("w=1600", "w=1200")}
+          src={src}
           alt=""
           width={1200}
           height={630}

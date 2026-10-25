@@ -1,32 +1,34 @@
 import Image from "next/image";
 import { UtensilsCrossed, Mountain, MapPin, Heart, Car, Zap } from "lucide-react";
-import { photos, whySanaya } from "@/content/site";
+import type { SiteContent } from "@/lib/content-schema";
 import { Reveal } from "../reveal";
 import { SectionHeading } from "../ui";
 
 const icons = { utensils: UtensilsCrossed, mountain: Mountain, map: MapPin, heart: Heart, car: Car, zap: Zap };
 
-export function WhySanaya() {
+export function WhySanaya({ section }: { section: SiteContent["whySanaya"] }) {
   return (
     <section className="grain bg-linen py-20 lg:py-28">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <Reveal className="relative">
           <div className="relative aspect-[4/5] overflow-hidden arch">
-            <Image src={photos.coupleDusk.src} alt={photos.coupleDusk.alt} fill sizes="(min-width:1024px) 40vw, 100vw" quality={70} className="object-cover object-[50%_85%]" />
+            <Image src={section.image.src} alt={section.image.alt} fill sizes="(min-width:1024px) 40vw, 100vw" quality={70} className="object-cover object-[50%_85%]" />
           </div>
-          <div className="absolute -bottom-6 right-4 max-w-[15rem] rounded-2xl bg-cream p-5 shadow-[0_30px_60px_-30px_rgba(34,38,31,.6)] sm:-right-6">
-            <p className="text-sm italic leading-relaxed">“Your special event starts with the perfect menu.”</p>
-            <p className="mt-2 text-xs text-muted">— the Sanaya promise</p>
-          </div>
+          {section.quote && (
+            <div className="absolute -bottom-6 right-4 max-w-[15rem] rounded-2xl bg-cream p-5 shadow-[0_30px_60px_-30px_rgba(34,38,31,.6)] sm:-right-6">
+              <p className="text-sm italic leading-relaxed">“{section.quote}”</p>
+              <p className="mt-2 text-xs text-muted">— the Sanaya promise</p>
+            </div>
+          )}
         </Reveal>
 
         <div>
-          <SectionHeading eyebrow="Why Sanaya" title={<>Tagaytay has many venues. Few put the <em>table</em> first.</>} />
+          <SectionHeading heading={section.heading} />
           <ul className="mt-10 grid gap-x-8 gap-y-9 sm:grid-cols-2">
-            {whySanaya.map((w, i) => {
+            {section.items.map((w, i) => {
               const Icon = icons[w.icon];
               return (
-                <li key={w.title}>
+                <li key={i}>
                   <Reveal delay={i * 0.06}>
                     <span className="grid size-11 place-items-center rounded-full border border-gold/50 text-moss">
                       <Icon className="size-5" aria-hidden />

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, MessageCircle, Phone } from "lucide-react";
-import { business, bookingSteps } from "@/content/site";
+import { getContent } from "@/lib/store";
 import { Logo } from "@/components/logo";
 
 export const metadata: Metadata = {
@@ -9,7 +9,9 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-export default function ThankYou() {
+export default async function ThankYou() {
+  const { business, bookingSteps: steps } = await getContent();
+  const bookingSteps = steps.items;
   return (
     <main id="main" className="grain flex min-h-svh items-center bg-linen px-5 py-16">
       <div className="mx-auto w-full max-w-xl rounded-3xl bg-cream p-7 shadow-[0_40px_100px_-50px_rgba(34,38,31,.5)] sm:p-10">
@@ -23,7 +25,7 @@ export default function ThankYou() {
         </p>
         <ol className="mt-6 space-y-3 text-sm">
           {bookingSteps.slice(1).map((s, i) => (
-            <li key={s.title} className="flex gap-3">
+            <li key={i} className="flex gap-3">
               <span className="grid size-6 shrink-0 place-items-center rounded-full border border-gold text-xs">{i + 2}</span>
               <span>
                 <span className="text-ink">{s.title}.</span> <span className="text-muted">{s.body}</span>

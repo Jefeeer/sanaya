@@ -2,7 +2,8 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { business } from "@/content/site";
+import { revalidatePath } from "next/cache";
+import { addInquiry, getContent } from "@/lib/store";
 import { inquirySchema, type Inquiry } from "@/lib/validators";
 
 export type InquiryState =
@@ -62,12 +63,22 @@ export async function submitInquiry(_prev: InquiryState, formData: FormData): Pr
   }
 
   const d = parsed.data;
+  const { business } = await getContent();
   const subject = `Inquiry: ${d.eventType} on ${d.date} (${d.guests} guests) — ${d.name}`;
   const text = summary(d);
   const key = process.env.RESEND_API_KEY;
+  let saved = false;
+
+  try {
+    await addInquiry(d);
+    saved = true;
+    revalidatePath("/admin", "layout");
+  } catch (error) {
+    console.error("Failed to save inquiry", error);
+  }
 
   if (!key) {
-    // Not configured yet: hand the visitor a prefilled email so the lead is never lost.
+    if (saved) redirect("/thank-you");
     const mailto = `mailto:${business.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
     return { status: "fallback", mailto };
   }
@@ -86,8 +97,10 @@ export async function submitInquiry(_prev: InquiryState, formData: FormData): Pr
 
   if (!res?.ok) {
     console.error("Resend failed", res?.status, await res?.text().catch(() => ""));
-    const mailto = `mailto:${business.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
-    return { status: "fallback", mailto };
+    if (!saved) {
+      const mailto = `mailto:${business.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+      return { status: "fallback", mailto };
+    }
   }
 
   redirect("/thank-you");

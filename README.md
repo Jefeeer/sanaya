@@ -25,9 +25,17 @@ npm run build                # production build
 
 Without `RESEND_API_KEY` the form still works: after validation it opens the visitor's email app with every detail prefilled, so no lead is lost.
 
+## Admin dashboard
+
+Go to **`/admin`** and sign in with the demo account: `admin@sanaya.ph` / `sanaya2026` (hardcoded in `lib/auth.ts`, demo only).
+
+- **Website content** edits any landing-page section. Forms are generated from the schemas in `lib/content-schema.ts`, and every save is validated against them. Changes go live as soon as you save, and "Reset to default" brings back the values in `content/site.ts`.
+- **Inquiries / Bookings** list every form submission. A booking is an inquiry marked `booked`.
+- Data is saved as JSON in `.data/` (or `DATA_DIR`). This is gitignored because it holds customer details. **It does not persist on Vercel**, whose filesystem is read-only and per-instance, so swap `lib/store.ts` for a database before deploying there.
+
 ## Editing content
 
-Everything on the page (copy, contact links, spaces, packages, FAQ answers, photos) lives in **`content/site.ts`**. You do not need to touch the components.
+Defaults for every section live in **`content/site.ts`**; edits made in the admin are saved on top of them. You do not need to touch the components.
 
 - **Prices:** set `startingPrice` and `pax` on a package. Leave them `null` to show "Quoted for your date".
 - **Capacity / indoor-outdoor:** set `capacity` and `setting` on a space. Leave them `null` to show "Capacity on request".

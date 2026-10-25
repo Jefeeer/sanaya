@@ -3,10 +3,11 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Users, Leaf, Check } from "lucide-react";
-import { spaces } from "@/content/site";
+import type { SiteContent } from "@/lib/content-schema";
 import { SectionHeading } from "../ui";
 
-export function Spaces() {
+export function Spaces({ section }: { section: SiteContent["spaces"] }) {
+  const spaces = section.items;
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLElement | null)[]>([]);
 
@@ -24,11 +25,7 @@ export function Spaces() {
   return (
     <section id="spaces" className="grain bg-linen py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHeading
-          eyebrow="The venue"
-          title={<>Garden air, a sheltered hall, and a <em>long table</em> in between.</>}
-          intro="Walk through the spaces where your day happens. Book an ocular visit to see them in person."
-        />
+        <SectionHeading heading={section.heading} />
 
         <div className="mt-14 grid gap-10 lg:grid-cols-2 lg:gap-20">
           {/* Sticky photo stack — desktop only */}
@@ -36,7 +33,7 @@ export function Spaces() {
             <div className="sticky top-28 aspect-[4/5] overflow-hidden arch bg-moss/20">
               {spaces.map((s, i) => (
                 <Image
-                  key={s.name}
+                  key={i}
                   src={s.image.src}
                   alt={i === active ? s.image.alt : ""}
                   aria-hidden={i !== active}
@@ -50,7 +47,7 @@ export function Spaces() {
               ))}
               <div className="absolute bottom-5 left-5 flex gap-1.5" aria-hidden>
                 {spaces.map((s, i) => (
-                  <span key={s.name} className={`h-1 rounded-full bg-cream transition-all duration-500 ${i === active ? "w-8" : "w-3 opacity-50"}`} />
+                  <span key={i} className={`h-1 rounded-full bg-cream transition-all duration-500 ${i === active ? "w-8" : "w-3 opacity-50"}`} />
                 ))}
               </div>
             </div>
@@ -59,7 +56,7 @@ export function Spaces() {
           <ol className="space-y-6 lg:space-y-0">
             {spaces.map((s, i) => (
               <li
-                key={s.name}
+                key={i}
                 ref={(el) => {
                   refs.current[i] = el;
                 }}
@@ -76,7 +73,7 @@ export function Spaces() {
                   <div className="mt-5 flex flex-wrap gap-2 text-xs">
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-moss/20 bg-cream px-3 py-1.5">
                       <Users className="size-3.5 text-moss" aria-hidden />
-                      {s.capacity ?? "Capacity on request"}
+                      {s.capacity || "Capacity on request"}
                     </span>
                     {s.setting && (
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-moss/20 bg-cream px-3 py-1.5">
@@ -87,8 +84,8 @@ export function Spaces() {
                   </div>
                   {s.features.length > 0 && (
                     <ul className="mt-5 grid gap-2 text-sm sm:grid-cols-2">
-                      {s.features.map((f) => (
-                        <li key={f} className="flex items-center gap-2">
+                      {s.features.map((f, j) => (
+                        <li key={j} className="flex items-center gap-2">
                           <Check className="size-4 text-terracotta" aria-hidden /> {f}
                         </li>
                       ))}

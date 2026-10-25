@@ -3,7 +3,7 @@
 import { startTransition, useActionState, useEffect, useRef } from "react";
 import { Phone, MessageCircle, Mail, Send, Loader2, AlertCircle } from "lucide-react";
 import { submitInquiry, type InquiryState } from "@/app/actions/inquiry";
-import { budgetRanges, business, contactMethods, packages } from "@/content/site";
+import type { SiteContent } from "@/lib/content-schema";
 import { EVENT_TYPES } from "@/lib/validators";
 import { PREFILL_EVENT, type Prefill } from "../prefill";
 import { useToday } from "../use-today";
@@ -13,7 +13,16 @@ import { Reveal } from "../reveal";
 const input =
   "mt-1.5 w-full rounded-xl border border-ink/15 bg-white/80 px-3.5 py-3 text-[0.95rem] text-ink outline-none transition placeholder:text-ink/35 focus:border-terracotta focus:bg-white focus:ring-4 focus:ring-terracotta/10 aria-[invalid=true]:border-red-700";
 
-export function InquiryForm() {
+export function InquiryForm({
+  section,
+  business,
+  packages,
+}: {
+  section: SiteContent["inquiry"];
+  business: SiteContent["business"];
+  packages: SiteContent["packages"]["items"];
+}) {
+  const { budgetRanges, contactMethods } = section;
   const [state, action, pending] = useActionState<InquiryState, FormData>(submitInquiry, { status: "idle" });
   const form = useRef<HTMLFormElement>(null);
   const today = useToday();
@@ -56,11 +65,7 @@ export function InquiryForm() {
     <section id="inquire" className="grain relative bg-linen py-20 lg:py-28">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <SectionHeading
-            eyebrow="Check your date"
-            title={<>Tell us about your <em>celebration</em>.</>}
-            intro="Share a few details and we will reply with availability, a quote, and a schedule for your ocular visit and food tasting."
-          />
+          <SectionHeading heading={section.heading} />
           <Reveal delay={0.1} className="mt-8 space-y-3">
             <p className="text-sm text-muted">Prefer to chat? Reach us directly:</p>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
@@ -182,7 +187,7 @@ export function InquiryForm() {
                 <div className="mt-2 flex flex-wrap gap-2">
                   {contactMethods.map((m, i) => (
                     <label key={m} className="cursor-pointer">
-                      <input type="radio" name="contactVia" value={m} defaultChecked={i === 2} className="peer sr-only" />
+                      <input type="radio" name="contactVia" value={m} defaultChecked={m === "Messenger" || (i === 0 && !contactMethods.includes("Messenger"))} className="peer sr-only" />
                       <span className="block rounded-full border border-ink/15 bg-white/60 px-4 py-2 text-sm transition peer-checked:border-moss peer-checked:bg-moss peer-checked:text-cream peer-focus-visible:ring-2 peer-focus-visible:ring-terracotta">
                         {m}
                       </span>

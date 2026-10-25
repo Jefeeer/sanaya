@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { MessageCircle, ArrowDown } from "lucide-react";
-import { business, hero } from "@/content/site";
-import { btn } from "../ui";
+import type { SiteContent } from "@/lib/content-schema";
+import { btn, Emph } from "../ui";
 import { QuickCheck } from "./quick-check";
 
-export function Hero() {
+export function Hero({ hero, business }: { hero: SiteContent["hero"]; business: SiteContent["business"] }) {
   return (
     <section id="top" className="relative isolate">
       <div className="relative min-h-[88svh] overflow-hidden lg:min-h-[100svh]">
@@ -30,8 +30,7 @@ export function Hero() {
                 {hero.eyebrow}
               </p>
               <h1 className="mt-5 text-display font-light">
-                Celebrate in Tagaytay, where every gathering{" "}
-                <em className="font-normal text-[#f3d3b8]">begins at the table.</em>
+                <Emph text={hero.title} className="font-normal text-[#f3d3b8]" />
               </h1>
               <p className="mt-5 max-w-lg text-[0.95rem] leading-relaxed text-white/80 sm:text-base">{hero.subtitle}</p>
               <div className="mt-7 flex flex-wrap gap-3">
@@ -41,9 +40,9 @@ export function Hero() {
                 </a>
               </div>
               <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/70">
-                <span>{hero.trust.join(" · ")}</span>
-                <span aria-hidden className="hidden h-3 w-px bg-white/30 sm:block" />
-                <span>Listed on <span className="text-white">{business.listedOn}</span></span>
+                {hero.trust.length > 0 && <span>{hero.trust.join(" · ")}</span>}
+                {hero.trust.length > 0 && business.listedOn && <span aria-hidden className="hidden h-3 w-px bg-white/30 sm:block" />}
+                {business.listedOn && <span>Listed on <span className="text-white">{business.listedOn}</span></span>}
               </div>
             </div>
             <div className="hidden lg:block">

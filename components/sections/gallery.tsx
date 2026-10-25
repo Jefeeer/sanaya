@@ -4,13 +4,14 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X, Expand } from "lucide-react";
 import { Instagram } from "../brand-icons";
-import { business, gallery, type GalleryCategory } from "@/content/site";
+import type { GalleryCategory, SiteContent } from "@/lib/content-schema";
 import { SectionHeading } from "../ui";
 import { Reveal } from "../reveal";
 
 const filters: ("All" | GalleryCategory)[] = ["All", "Weddings", "Debuts", "Corporate", "Venue", "Food"];
 
-export function Gallery() {
+export function Gallery({ section, business }: { section: SiteContent["gallery"]; business: SiteContent["business"] }) {
+  const gallery = section.items;
   const [filter, setFilter] = useState<(typeof filters)[number]>("All");
   const [index, setIndex] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -29,7 +30,7 @@ export function Gallery() {
   return (
     <section id="gallery" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
       <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-        <SectionHeading eyebrow="Gallery" title={<>Moments from the <em>highlands</em>.</>} />
+        <SectionHeading heading={section.heading} />
         <div role="group" aria-label="Filter photos" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
           {filters.map((f) => (
             <button
@@ -49,7 +50,7 @@ export function Gallery() {
 
       <ul className="mt-12 columns-2 gap-3 sm:gap-4 lg:columns-3">
         {items.map((g, i) => (
-          <li key={g.src} className="mb-3 break-inside-avoid sm:mb-4">
+          <li key={`${g.src}-${i}`} className="mb-3 break-inside-avoid sm:mb-4">
             <Reveal y={20} delay={(i % 3) * 0.05}>
               <button
                 type="button"

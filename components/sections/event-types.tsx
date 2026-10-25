@@ -2,35 +2,24 @@
 
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { eventTypes } from "@/content/site";
-import { EVENT_TYPES } from "@/lib/validators";
+import type { SiteContent } from "@/lib/content-schema";
 import { Reveal } from "../reveal";
 import { SectionHeading } from "../ui";
 import { prefillInquiry } from "../prefill";
 
-const formValue: Record<string, (typeof EVENT_TYPES)[number]> = {
-  wedding: "Wedding",
-  debut: "Debut / Birthday",
-  corporate: "Corporate / Team event",
-  intimate: "Intimate celebration",
-};
-
-export function EventTypes() {
+export function EventTypes({ section }: { section: SiteContent["eventTypes"] }) {
   return (
     <section id="events" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <SectionHeading
-          eyebrow="Celebrations we host"
-          title={<>One venue, every <em>milestone</em> worth gathering for.</>}
-        />
-        <Reveal className="max-w-sm text-sm leading-relaxed text-muted md:text-right">
-          From a two-hundred-guest wedding to a quiet anniversary dinner, each event gets its own menu and plan.
-        </Reveal>
+        <SectionHeading heading={section.heading} showIntro={false} />
+        {section.heading.intro && (
+          <Reveal className="max-w-sm text-sm leading-relaxed text-muted md:text-right">{section.heading.intro}</Reveal>
+        )}
       </div>
 
       <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:pb-12">
-        {eventTypes.map((e, i) => (
-          <li key={e.id} className={i % 2 ? "lg:translate-y-12" : ""}>
+        {section.items.map((e, i) => (
+          <li key={i} className={i % 2 ? "lg:translate-y-12" : ""}>
             <Reveal delay={i * 0.08}>
               <article className="group relative overflow-hidden rounded-2xl">
                 <div className="relative aspect-[4/5] overflow-hidden">
@@ -49,7 +38,7 @@ export function EventTypes() {
                     <p className="mt-2 text-sm leading-relaxed text-white/80">{e.promise}</p>
                     <button
                       type="button"
-                      onClick={() => prefillInquiry({ eventType: formValue[e.id], packageId: e.packageId })}
+                      onClick={() => prefillInquiry({ eventType: e.inquiryType, packageId: e.packageId })}
                       className="mt-2 inline-flex items-center gap-1.5 py-2.5 text-sm text-[#f3d3b8] underline-offset-4 hover:underline"
                     >
                       Get a quote

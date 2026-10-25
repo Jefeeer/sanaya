@@ -1,15 +1,15 @@
 import { MapPin, Navigation, Phone } from "lucide-react";
-import { business, location } from "@/content/site";
+import type { SiteContent } from "@/lib/content-schema";
 import { SectionHeading, btn } from "../ui";
 import { Reveal } from "../reveal";
 
-export function Location() {
+export function Location({ section, business }: { section: SiteContent["location"]; business: SiteContent["business"] }) {
   const { lat, lng } = business.geo;
   return (
     <section id="location" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
-          <SectionHeading eyebrow="Find us" title={<>Up in the cool air of <em>Tagaytay</em>.</>} />
+          <SectionHeading heading={section.heading} />
           <Reveal delay={0.1} className="mt-8 space-y-5">
             <p className="flex gap-3 text-sm leading-relaxed">
               <MapPin className="mt-0.5 size-4 shrink-0 text-terracotta" aria-hidden />
@@ -19,8 +19,8 @@ export function Location() {
               </span>
             </p>
             <ul className="space-y-2 border-l border-gold/50 pl-4 text-sm leading-relaxed text-muted">
-              {location.directions.map((d) => (
-                <li key={d}>{d}</li>
+              {section.directions.map((d, i) => (
+                <li key={i}>{d}</li>
               ))}
             </ul>
             <div className="flex flex-wrap gap-3 pt-2">

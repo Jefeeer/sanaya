@@ -1,10 +1,8 @@
-const words = ["Weddings", "Debuts", "Christmas parties", "Anniversaries", "Team buildings", "Baptisms", "Reunions", "Seminars"];
-
-export function Marquee() {
+export function Marquee({ words }: { words: string[] }) {
   const row = (hidden?: boolean) => (
     <ul aria-hidden={hidden} className="flex shrink-0 items-center">
-      {words.map((w) => (
-        <li key={w} className="flex items-center gap-8 px-4 text-lg italic text-moss/80 sm:text-xl">
+      {words.map((w, i) => (
+        <li key={i} className="flex items-center gap-8 px-4 text-lg italic text-moss/80 sm:text-xl">
           {w}
           <span aria-hidden className="size-1.5 rotate-45 bg-gold" />
         </li>

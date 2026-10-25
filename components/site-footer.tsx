@@ -1,9 +1,10 @@
 import { MessageCircle, Phone, Mail, MapPin } from "lucide-react";
 import { Facebook, Instagram } from "./brand-icons";
-import { business, nav } from "@/content/site";
+import type { SiteContent } from "@/lib/content-schema";
+import { Emph } from "./ui";
 import { Logo } from "./logo";
 
-export function SiteFooter() {
+export function SiteFooter({ business, nav, footer }: { business: SiteContent["business"]; nav: SiteContent["nav"]; footer: SiteContent["footer"] }) {
   return (
     <footer className="relative overflow-hidden bg-night pb-28 pt-20 text-cream/80 lg:pb-10">
       <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 size-[600px] -translate-x-1/2 rounded-full bg-moss/40 blur-[140px]" />
@@ -11,10 +12,10 @@ export function SiteFooter() {
         {/* Closing CTA */}
         <div className="flex flex-col items-start justify-between gap-6 border-b border-cream/10 pb-14 md:flex-row md:items-end">
           <p className="max-w-xl text-title font-light text-cream">
-            Your table is waiting. <em className="text-[#f3d3b8]">Let&rsquo;s plan the menu.</em>
+            <Emph text={footer.ctaTitle} className="text-[#f3d3b8]" />
           </p>
           <a href="#inquire" className="inline-flex items-center gap-2 rounded-full bg-terracotta px-6 py-3 text-sm font-medium text-white transition hover:bg-terracotta-deep">
-            Check your date
+            {footer.ctaButton}
           </a>
         </div>
 

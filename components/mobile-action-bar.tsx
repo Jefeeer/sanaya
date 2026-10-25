@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { Phone, MessageCircle, CalendarCheck } from "lucide-react";
-import { business } from "@/content/site";
+import type { SiteContent } from "@/lib/content-schema";
 
 /** Thumb-reach actions on phones, shown once the hero is out of view. */
-export function MobileActionBar() {
+export function MobileActionBar({ business }: { business: SiteContent["business"] }) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {

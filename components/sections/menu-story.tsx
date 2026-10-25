@@ -4,12 +4,12 @@ import Image from "next/image";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { UtensilsCrossed } from "lucide-react";
-import { menuStory } from "@/content/site";
+import type { SiteContent } from "@/lib/content-schema";
 import { Reveal } from "../reveal";
 import { SectionHeading, btn } from "../ui";
 import { prefillInquiry } from "../prefill";
 
-export function MenuStory() {
+export function MenuStory({ section: menuStory }: { section: SiteContent["menuStory"] }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const up = useTransform(scrollYProgress, [0, 1], [60, -60]);
@@ -23,14 +23,10 @@ export function MenuStory() {
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
         <div>
-          <SectionHeading
-            tone="dark"
-            eyebrow={menuStory.eyebrow}
-            title={<>Your special event starts with the <em className="text-[#f3d3b8]">perfect menu.</em></>}
-          />
+          <SectionHeading tone="dark" heading={menuStory.heading} />
           <Reveal delay={0.1} className="mt-6 space-y-4 leading-relaxed text-cream/75">
-            {menuStory.body.map((p) => (
-              <p key={p}>{p}</p>
+            {menuStory.body.map((p, i) => (
+              <p key={i}>{p}</p>
             ))}
           </Reveal>
 
@@ -41,8 +37,8 @@ export function MenuStory() {
               <p className="text-center text-xs uppercase tracking-[0.3em] text-gold">Sample menu</p>
               <p className="mt-1 text-center text-lg italic">An evening at Sanaya</p>
               <dl className="mt-6 space-y-3.5 text-sm">
-                {menuStory.sampleMenu.map((m) => (
-                  <div key={m.course} className="flex items-baseline gap-3">
+                {menuStory.sampleMenu.map((m, i) => (
+                  <div key={i} className="flex items-baseline gap-3">
                     <dt className="shrink-0 text-muted">{m.course}</dt>
                     <span aria-hidden className="h-px flex-1 translate-y-[-3px] border-b border-dotted border-ink/30" />
                     <dd className="text-right">{m.detail}</dd>

@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { Menu, X, MessageCircle, Phone } from "lucide-react";
-import { business, nav } from "@/content/site";
+import type { SiteContent } from "@/lib/content-schema";
 import { btn } from "./ui";
 import { Logo } from "./logo";
 
-export function SiteHeader() {
+export function SiteHeader({ business, nav }: { business: SiteContent["business"]; nav: SiteContent["nav"] }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 

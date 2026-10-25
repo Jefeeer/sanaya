@@ -1,20 +1,17 @@
 "use client";
 
 import { Check, ArrowRight } from "lucide-react";
-import { formatPeso, packages, packagesNote } from "@/content/site";
+import { formatPeso } from "@/content/site";
+import type { SiteContent } from "@/lib/content-schema";
 import { Reveal } from "../reveal";
 import { SectionHeading } from "../ui";
 import { prefillInquiry } from "../prefill";
 
-export function Packages() {
+export function Packages({ section }: { section: SiteContent["packages"] }) {
+  const packages = section.items;
   return (
     <section id="packages" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
-      <SectionHeading
-        align="center"
-        eyebrow="Packages"
-        title={<>Clear starting points, <em>tailored</em> to your guest list.</>}
-        intro="Choose the shape of your celebration. We will adjust the menu, styling and inclusions to fit your date and budget."
-      />
+      <SectionHeading align="center" heading={section.heading} />
 
       <ul className="mt-14 grid items-stretch gap-5 md:grid-cols-3">
         {packages.map((p, i) => (
@@ -49,8 +46,8 @@ export function Packages() {
                 </div>
 
                 <ul className="flex-1 space-y-3 text-sm">
-                  {p.inclusions.map((inc) => (
-                    <li key={inc} className="flex gap-2.5">
+                  {p.inclusions.map((inc, j) => (
+                    <li key={j} className="flex gap-2.5">
                       <Check className={`mt-0.5 size-4 shrink-0 ${p.featured ? "text-[#f3d3b8]" : "text-terracotta"}`} aria-hidden />
                       {inc}
                     </li>
@@ -72,7 +69,7 @@ export function Packages() {
           </li>
         ))}
       </ul>
-      <p className="mt-10 text-center text-xs text-muted">{packagesNote}</p>
+      {section.note && <p className="mt-10 text-center text-xs text-muted">{section.note}</p>}
     </section>
   );
 }
