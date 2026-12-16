@@ -17,10 +17,12 @@ export function InquiryForm({
   section,
   business,
   packages,
+  steps,
 }: {
   section: SiteContent["inquiry"];
   business: SiteContent["business"];
   packages: SiteContent["packages"]["items"];
+  steps: SiteContent["bookingSteps"]["items"];
 }) {
   const { budgetRanges, contactMethods } = section;
   const [state, action, pending] = useActionState<InquiryState, FormData>(submitInquiry, { status: "idle" });
@@ -66,7 +68,21 @@ export function InquiryForm({
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading heading={section.heading} />
-          <Reveal delay={0.1} className="mt-8 space-y-3">
+          <Reveal delay={0.08} className="mt-10">
+            <p className="eyebrow text-[0.68rem] text-muted">How booking works</p>
+            <ol className="mt-4 space-y-4 border-l border-gold/40 pl-6">
+              {steps.map((s, i) => (
+                <li key={i} className="relative">
+                  <span aria-hidden className="absolute -left-[2.15rem] top-0 grid size-5 place-items-center rounded-full border border-gold bg-linen text-[0.65rem]">
+                    {i + 1}
+                  </span>
+                  <p className="text-[0.95rem]">{s.title}</p>
+                  <p className="mt-0.5 text-sm leading-relaxed text-muted">{s.body}</p>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+          <Reveal delay={0.12} className="mt-10 space-y-3">
             <p className="text-sm text-muted">Prefer to chat? Reach us directly:</p>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               <Contact href={business.messenger} icon={<MessageCircle className="size-4" />} label="Messenger" value="Chat with us" external />

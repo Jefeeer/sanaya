@@ -47,3 +47,46 @@ export function formatEventDate(ymd: string) {
     year: "numeric",
   }).format(new Date(`${ymd}T00:00:00Z`));
 }
+
+const DAY = 86_400_000;
+
+/** Whole days from one YYYY-MM-DD to another (negative when `to` is earlier). */
+export function daysBetween(from: string, to: string) {
+  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY);
+}
+
+export function countdownLabel(days: number) {
+  if (days === 0) return "Today";
+  if (days === 1) return "Tomorrow";
+  if (days === -1) return "Yesterday";
+  return days > 0 ? `In ${days} days` : `${-days} days ago`;
+}
+
+export function timeAgo(iso: string, now = new Date()) {
+  const mins = Math.floor((now.getTime() - new Date(iso).getTime()) / 60_000);
+  if (mins < 1) return "Just now";
+  if (mins < 60) return `${mins}m ago`;
+  if (mins < 60 * 24) return `${Math.floor(mins / 60)}h ago`;
+  if (mins < 60 * 24 * 30) return `${Math.floor(mins / (60 * 24))}d ago`;
+  return formatManilaTimestamp(iso).split(",")[0];
+}
+
+export function initials(name: string) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  return ((parts[0]?.[0] ?? "") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase() || "?";
+}
+
+/** Groups records (already sorted by date) under "Month YYYY" labels, keeping order. */
+export function groupByMonth<T extends { date: string }>(records: T[]) {
+  const groups: { key: string; label: string; items: T[] }[] = [];
+  for (const r of records) {
+    const key = r.date.slice(0, 7);
+    let g = groups[groups.length - 1];
+    if (!g || g.key !== key) {
+      const label = new Intl.DateTimeFormat("en-PH", { timeZone: "UTC", month: "long", year: "numeric" }).format(new Date(`${key}-01T00:00:00Z`));
+      groups.push((g = { key, label, items: [] }));
+    }
+    g.items.push(r);
+  }
+  return groups;
+}

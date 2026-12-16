@@ -27,20 +27,20 @@ export function Packages({ section }: { section: SiteContent["packages"] }) {
                 {p.featured && (
                   <span className="absolute -top-3 left-7 rounded-full bg-terracotta px-3 py-1 text-[0.7rem] text-white">Most requested</span>
                 )}
-                <h3 className="text-2xl font-normal">{p.name}</h3>
+                <h3 className="text-3xl font-light">{p.name}</h3>
                 <p className={`mt-1 text-sm ${p.featured ? "text-cream/70" : "text-muted"}`}>{p.forWho}</p>
 
                 <div className={`my-6 border-y py-5 ${p.featured ? "border-cream/15" : "border-ink/10"}`}>
                   {p.startingPrice ? (
                     <p>
                       <span className={`text-xs ${p.featured ? "text-cream/60" : "text-muted"}`}>Starts at</span>
-                      <span className="block text-3xl font-light">{formatPeso(p.startingPrice)}</span>
+                      <span className="block font-serif text-4xl font-light">{formatPeso(p.startingPrice)}</span>
                       {p.pax && <span className={`text-xs ${p.featured ? "text-cream/60" : "text-muted"}`}>for {p.pax} guests</span>}
                     </p>
                   ) : (
                     <p>
                       <span className={`text-xs ${p.featured ? "text-cream/60" : "text-muted"}`}>Starting price</span>
-                      <span className="block text-xl italic">Quoted for your date</span>
+                      <span className="block font-serif text-2xl font-light italic">Quoted for your date</span>
                     </p>
                   )}
                 </div>

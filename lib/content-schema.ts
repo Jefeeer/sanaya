@@ -2,8 +2,7 @@ import { z } from "zod";
 import { EVENT_TYPES } from "./validators";
 
 /**
- * Shape of everything editable on the landing page. The admin editor renders its forms
- * straight from these schemas, and every save is validated against them.
+ * Shape of the landing-page content in content/site.ts.
  * Titles accept *asterisks* around words to render them in the accent italic.
  */
 
@@ -63,7 +62,6 @@ export const contentSchema = z.object({
     image: photoSchema,
     trust: z.array(text(30)).max(6),
   }),
-  marquee: z.array(text(40)).min(1).max(16),
   eventTypes: z.object({
     heading: headingSchema,
     items: z
@@ -119,8 +117,6 @@ export const contentSchema = z.object({
   }),
   whySanaya: z.object({
     heading: headingSchema,
-    image: photoSchema,
-    quote: optionalText(160),
     items: z
       .array(
         z.object({
@@ -163,6 +159,7 @@ export const contentSchema = z.object({
   footer: z.object({
     ctaTitle: text(120),
     ctaButton: text(40),
+    image: photoSchema,
   }),
 });
 
@@ -171,22 +168,3 @@ export type SectionKey = keyof SiteContent;
 export type Photo = z.infer<typeof photoSchema>;
 export type Heading = z.infer<typeof headingSchema>;
 export type GalleryCategory = SiteContent["gallery"]["items"][number]["category"];
-
-/** Admin-facing names and order of the editable sections. */
-export const sections: { key: SectionKey; label: string; hint: string }[] = [
-  { key: "business", label: "Business & contact", hint: "Name, address, phone, social links" },
-  { key: "nav", label: "Navigation", hint: "Header and footer menu links" },
-  { key: "hero", label: "Hero", hint: "Top banner, headline and photo" },
-  { key: "marquee", label: "Marquee", hint: "Scrolling list of occasions" },
-  { key: "eventTypes", label: "Event types", hint: "Celebrations you host" },
-  { key: "spaces", label: "Spaces", hint: "Venue areas, capacity, features" },
-  { key: "menuStory", label: "Menu", hint: "Story, sample menu and food photos" },
-  { key: "packages", label: "Packages", hint: "Names, prices and inclusions" },
-  { key: "whySanaya", label: "Why Sanaya", hint: "Reasons to choose the venue" },
-  { key: "gallery", label: "Gallery", hint: "Photos and categories" },
-  { key: "bookingSteps", label: "Booking steps", hint: "How booking works" },
-  { key: "inquiry", label: "Inquiry form", hint: "Heading, budget ranges, contact options" },
-  { key: "faq", label: "FAQ", hint: "Questions and answers" },
-  { key: "location", label: "Location", hint: "Directions copy" },
-  { key: "footer", label: "Footer", hint: "Closing call to action" },
-];

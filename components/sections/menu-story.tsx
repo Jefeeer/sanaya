@@ -1,8 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
 import { UtensilsCrossed } from "lucide-react";
 import type { SiteContent } from "@/lib/content-schema";
 import { Reveal } from "../reveal";
@@ -10,14 +8,10 @@ import { SectionHeading, btn } from "../ui";
 import { prefillInquiry } from "../prefill";
 
 export function MenuStory({ section: menuStory }: { section: SiteContent["menuStory"] }) {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const up = useTransform(scrollYProgress, [0, 1], [60, -60]);
-  const down = useTransform(scrollYProgress, [0, 1], [-40, 50]);
   const [a, b, c, d] = menuStory.images;
 
   return (
-    <section id="menu" ref={ref} className="relative overflow-hidden bg-moss-deep py-20 text-cream lg:py-32">
+    <section id="menu" className="relative overflow-hidden bg-moss-deep py-20 text-cream lg:py-32">
       <div aria-hidden className="pointer-events-none absolute -left-40 top-10 size-[520px] rounded-full bg-terracotta/20 blur-[120px]" />
       <div aria-hidden className="pointer-events-none absolute -right-20 bottom-0 size-[420px] rounded-full bg-gold/15 blur-[120px]" />
 
@@ -35,7 +29,7 @@ export function MenuStory({ section: menuStory }: { section: SiteContent["menuSt
             <div className="grain relative max-w-md rotate-[-1.2deg] rounded-sm bg-cream px-7 py-8 text-ink shadow-[0_40px_80px_-30px_rgba(0,0,0,.7)] transition duration-700 hover:rotate-0">
               <div className="pointer-events-none absolute inset-2.5 border border-gold/50" aria-hidden />
               <p className="text-center text-xs uppercase tracking-[0.3em] text-gold">Sample menu</p>
-              <p className="mt-1 text-center text-lg italic">An evening at Sanaya</p>
+              <p className="mt-1 text-center font-serif text-2xl font-light italic">An evening at Sanaya</p>
               <dl className="mt-6 space-y-3.5 text-sm">
                 {menuStory.sampleMenu.map((m, i) => (
                   <div key={i} className="flex items-baseline gap-3">
@@ -57,14 +51,14 @@ export function MenuStory({ section: menuStory }: { section: SiteContent["menuSt
         </div>
 
         <div className="grid grid-cols-2 gap-4 sm:gap-5">
-          <motion.div style={{ y: up }} className="space-y-4 sm:space-y-5">
+          <div className="parallax-up space-y-4 sm:space-y-5">
             <Photo p={a} className="aspect-[3/4] arch" />
             <Photo p={b} className="aspect-square rounded-2xl" />
-          </motion.div>
-          <motion.div style={{ y: down }} className="space-y-4 pt-12 sm:space-y-5">
+          </div>
+          <div className="parallax-down space-y-4 pt-12 sm:space-y-5">
             <Photo p={c} className="aspect-square rounded-2xl" />
             <Photo p={d} className="aspect-[3/4] rounded-2xl" />
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

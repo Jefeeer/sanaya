@@ -22,27 +22,31 @@ export function Hero({ hero, business }: { hero: SiteContent["hero"]; business: 
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(26,32,24,.5)_0%,rgba(26,32,24,.15)_45%,transparent_70%)]" />
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(80%_60%_at_85%_20%,rgba(184,151,90,.28),transparent_60%)] mix-blend-soft-light" />
 
-        <div className="relative mx-auto flex min-h-[88svh] max-w-7xl flex-col justify-end px-5 pb-24 pt-28 sm:px-8 lg:min-h-[100svh] lg:pb-16">
-          <div className="grid items-end gap-10 lg:grid-cols-[1.2fr_420px]">
-            <div className="max-w-xl text-white">
+        <div className="relative mx-auto flex min-h-[88svh] max-w-7xl flex-col justify-end px-5 pb-24 pt-28 sm:px-8 lg:min-h-[100svh] lg:pb-20">
+          <div className="grid items-end gap-10 lg:grid-cols-[1fr_400px] lg:gap-16">
+            <div className="max-w-3xl text-white">
               <p className="eyebrow flex items-center gap-3 text-[0.68rem] text-white/80">
-                <span aria-hidden className="h-px w-8 bg-gold" />
                 {hero.eyebrow}
               </p>
-              <h1 className="mt-5 text-display font-light">
-                <Emph text={hero.title} className="font-normal text-[#f3d3b8]" />
+              <h1 className="mt-6 text-display font-light">
+                <Emph text={hero.title} />
               </h1>
-              <p className="mt-5 max-w-lg text-[0.95rem] leading-relaxed text-white/80 sm:text-base">{hero.subtitle}</p>
-              <div className="mt-7 flex flex-wrap gap-3">
+              <p className="mt-6 max-w-lg text-base leading-relaxed text-white/85 sm:text-lg">{hero.subtitle}</p>
+              <div className="mt-8 flex flex-wrap gap-3">
                 <a href="#inquire" className={btn.primary}>Check your date</a>
                 <a href={business.messenger} target="_blank" rel="noopener" className={btn.ghostLight}>
                   <MessageCircle className="size-4" aria-hidden /> Message us on Messenger
                 </a>
               </div>
-              <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/70">
-                {hero.trust.length > 0 && <span>{hero.trust.join(" · ")}</span>}
-                {hero.trust.length > 0 && business.listedOn && <span aria-hidden className="hidden h-3 w-px bg-white/30 sm:block" />}
-                {business.listedOn && <span>Listed on <span className="text-white">{business.listedOn}</span></span>}
+              <div className="mt-10 flex flex-wrap items-center gap-2 text-xs text-white/80">
+                {hero.trust.map((t) => (
+                  <span key={t} className="rounded-full border border-white/25 bg-white/5 px-3 py-1.5 backdrop-blur-sm">{t}</span>
+                ))}
+                {business.listedOn && (
+                  <span className="ml-1 basis-full pt-2 text-white/70 sm:basis-auto sm:pt-0">
+                    Listed on <span className="text-white">{business.listedOn}</span>
+                  </span>
+                )}
               </div>
             </div>
             <div className="hidden lg:block">

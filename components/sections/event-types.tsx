@@ -31,10 +31,10 @@ export function EventTypes({ section }: { section: SiteContent["eventTypes"] }) 
                     quality={70}
                     className="object-cover transition duration-[1.2s] ease-[var(--ease-soft)] group-hover:scale-105"
                   />
-                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/10 to-transparent" />
+                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/45 to-night/5" />
                   <span className="absolute left-4 top-4 rounded-full bg-cream/90 px-3 py-1 text-[0.7rem] text-ink backdrop-blur">0{i + 1}</span>
                   <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                    <h3 className="text-xl font-normal">{e.label}</h3>
+                    <h3 className="text-2xl font-light">{e.label}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-white/80">{e.promise}</p>
                     <button
                       type="button"

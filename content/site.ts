@@ -1,8 +1,7 @@
 import type { Photo, SiteContent } from "@/lib/content-schema";
 
 /**
- * Default content for every section. The admin dashboard saves edits on top of this
- * (see lib/store.ts); these values are what a fresh install shows.
+ * Landing-page content. Edit it here; the page reads it through getContent() in lib/store.ts.
  * Search for "TODO(owner)" to find details still waiting on Sanaya's management.
  * Leave a value empty (or `null`) and the page shows a graceful "on request" fallback instead.
  */
@@ -71,19 +70,16 @@ export const defaultContent: SiteContent = {
     { label: "Packages", href: "#packages" },
     { label: "Gallery", href: "#gallery" },
     { label: "FAQ", href: "#faq" },
-    { label: "Location", href: "#location" },
   ],
 
   hero: {
     eyebrow: "Events place · Tagaytay City",
-    title: "Celebrate in Tagaytay, where every gathering *begins at the table.*",
+    title: "Where Tagaytay celebrations *begin at the table.*",
     subtitle:
-      "Weddings, debuts and company events in Maitim 2nd East — cool highland air, warm Filipino hospitality, and a menu your guests will talk about long after the last dance.",
+      "Weddings, debuts and company events in the cool highland air of Maitim 2nd East, with warm Filipino hospitality and a menu your guests will remember.",
     image: photos.heroArch,
     trust: ["Weddings", "Debuts", "Corporate", "Private parties"],
   },
-
-  marquee: ["Weddings", "Debuts", "Christmas parties", "Anniversaries", "Team buildings", "Baptisms", "Reunions", "Seminars"],
 
   eventTypes: {
     heading: {
@@ -170,8 +166,6 @@ export const defaultContent: SiteContent = {
   // Only confirmed points. TODO(owner): confirm or add parking, backup power, styling support, etc.
   whySanaya: {
     heading: { eyebrow: "Why Sanaya", title: "Tagaytay has many venues. Few put the *table* first.", intro: "" },
-    image: photos.coupleDusk,
-    quote: "Your special event starts with the perfect menu.",
     items: [
       { title: "Catering-first", body: "Your menu is planned with you from the very first visit — the food is the highlight, not an afterthought.", icon: "utensils" },
       { title: "Cool highland setting", body: "Tagaytay's breezy climate makes long celebrations comfortable for guests of every age.", icon: "mountain" },
@@ -249,6 +243,7 @@ export const defaultContent: SiteContent = {
   footer: {
     ctaTitle: "Your table is waiting. *Let’s plan the menu.*",
     ctaButton: "Check your date",
+    image: photos.stringLights,
   },
 };
 

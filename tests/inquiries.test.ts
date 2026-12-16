@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { InquiryRecord } from "../lib/store.ts";
-import { filterInquiries, splitBookings, statusCounts } from "../components/admin-inquiries/inquiry-utils.ts";
+import { countdownLabel, daysBetween, filterInquiries, groupByMonth, initials, splitBookings, statusCounts, timeAgo } from "../components/admin-inquiries/inquiry-utils.ts";
 
 const record = (overrides: Partial<InquiryRecord> = {}): InquiryRecord => ({
   id: "00000000-0000-4000-8000-000000000001", createdAt: "2026-10-20T01:00:00.000Z", updatedAt: "2026-10-20T01:00:00.000Z",
@@ -28,4 +28,25 @@ test("splits bookings around Manila today and sorts each group", () => {
   const result = splitBookings(records, "2026-10-25");
   assert.deepEqual(result.upcoming.map((item) => item.date), ["2026-10-25", "2026-11-02"]);
   assert.deepEqual(result.past.map((item) => item.date), ["2026-09-01"]);
+});
+
+test("counts days between dates and labels the countdown", () => {
+  assert.equal(daysBetween("2026-12-30", "2027-01-02"), 3);
+  assert.equal(daysBetween("2026-12-17", "2026-12-10"), -7);
+  assert.deepEqual([0, 1, -1, 12, -4].map(countdownLabel), ["Today", "Tomorrow", "Yesterday", "In 12 days", "4 days ago"]);
+});
+
+test("describes how long ago an inquiry arrived", () => {
+  const now = new Date("2026-12-17T10:00:00Z");
+  assert.equal(timeAgo("2026-12-17T09:59:40Z", now), "Just now");
+  assert.equal(timeAgo("2026-12-17T09:15:00Z", now), "45m ago");
+  assert.equal(timeAgo("2026-12-17T02:00:00Z", now), "8h ago");
+  assert.equal(timeAgo("2026-12-14T10:00:00Z", now), "3d ago");
+});
+
+test("builds initials and groups bookings by month in order", () => {
+  assert.equal(initials("Maria Clara de los Santos"), "MS");
+  assert.equal(initials("  ana "), "A");
+  const groups = groupByMonth([{ date: "2027-01-09" }, { date: "2027-01-30" }, { date: "2027-02-14" }]);
+  assert.deepEqual(groups.map((g) => [g.label, g.items.length]), [["January 2027", 2], ["February 2027", 1]]);
 });

@@ -2,7 +2,7 @@ import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { defaultContent } from "@/content/site";
-import { contentSchema, type SectionKey, type SiteContent } from "./content-schema";
+import type { SiteContent } from "./content-schema";
 import type { Inquiry } from "./validators";
 
 /**
@@ -39,32 +39,9 @@ function mutateJson<T, R = void>(name: string, fallback: T, fn: (current: T) => 
 
 /* ---------- Site content ---------- */
 
-type ContentOverrides = Partial<Record<SectionKey, unknown>>;
-
-/** Defaults with any saved sections on top. A saved section that no longer matches the schema is ignored. */
+/** Landing-page content lives in content/site.ts; edit it there. */
 export async function getContent(): Promise<SiteContent> {
-  const saved = await readJson<ContentOverrides>("content.json", {});
-  const content = { ...defaultContent } as Record<SectionKey, unknown>;
-  for (const key of Object.keys(contentSchema.shape) as SectionKey[]) {
-    if (!(key in saved)) continue;
-    const parsed = contentSchema.shape[key].safeParse(saved[key]);
-    if (parsed.success) content[key] = parsed.data;
-    else console.warn(`Ignoring saved "${key}" content that no longer matches the schema`);
-  }
-  return content as SiteContent;
-}
-
-/** Saves one section. `value` must already be validated. Pass `null` to reset it to the default. */
-export async function saveSection<K extends SectionKey>(key: K, value: SiteContent[K] | null) {
-  await mutateJson<ContentOverrides>("content.json", {}, (saved) => {
-    if (value === null) delete saved[key];
-    else saved[key] = value;
-    return { next: saved };
-  });
-}
-
-export async function customizedSections(): Promise<SectionKey[]> {
-  return Object.keys(await readJson<ContentOverrides>("content.json", {})) as SectionKey[];
+  return defaultContent;
 }
 
 /* ---------- Inquiries & bookings ---------- */

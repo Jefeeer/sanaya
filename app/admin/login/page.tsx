@@ -1,5 +1,7 @@
+import Image from "next/image";
 import { redirect } from "next/navigation";
 import { getAdmin, DEMO_ADMIN } from "@/lib/auth";
+import { getContent } from "@/lib/store";
 import { Logo } from "@/components/logo";
 import { LoginForm } from "./login-form";
 
@@ -7,17 +9,35 @@ export const metadata = { title: "Sign in" };
 
 export default async function LoginPage() {
   if (await getAdmin()) redirect("/admin");
+  const { hero } = await getContent();
   return (
-    <main className="grain flex min-h-svh items-center justify-center bg-linen px-4 py-12">
-      <div className="w-full max-w-sm rounded-3xl bg-cream p-7 shadow-[0_40px_100px_-50px_rgba(34,38,31,.5)] sm:p-9">
-        <Logo variant="full" className="mx-auto h-16 w-auto" />
-        <h1 className="mt-8 text-xl font-normal">Admin sign in</h1>
-        <p className="mt-1 text-sm text-muted">Manage the website, inquiries and bookings.</p>
-        <LoginForm />
-        <div className="mt-6 rounded-xl border border-dashed border-gold/60 bg-linen/60 p-3 text-xs text-muted">
-          <p className="font-medium text-ink">Demo account</p>
-          <p className="mt-1">Email: <code>{DEMO_ADMIN.email}</code></p>
-          <p>Password: <code>{DEMO_ADMIN.password}</code></p>
+    <main className="grid min-h-svh bg-cream lg:grid-cols-[1.1fr_1fr]">
+      <div className="relative hidden overflow-hidden lg:block">
+        <Image src={hero.image.src} alt="" fill sizes="55vw" quality={70} className="object-cover" />
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(26,32,24,.35),rgba(26,32,24,.85))]" />
+        <div className="absolute inset-x-0 bottom-0 p-12 text-cream">
+          <Logo tone="light" className="h-11 w-auto" />
+          <p className="mt-10 max-w-md font-serif text-4xl leading-tight">Every celebration starts with a reply.</p>
+          <p className="mt-4 max-w-sm text-sm text-cream/70">Inquiries, bookings and your event calendar, in one place.</p>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-center px-5 py-12 sm:px-10">
+        <div className="w-full max-w-sm">
+          <Logo variant="full" className="mx-auto h-16 w-auto lg:hidden" />
+          <p className="mt-10 text-xs font-medium uppercase tracking-[0.14em] text-terracotta-deep lg:mt-0">Admin</p>
+          <h1 className="mt-2 text-[2.2rem] font-normal leading-tight">Welcome back.</h1>
+          <p className="mt-2 text-sm text-muted">Sign in to manage inquiries and bookings.</p>
+          <LoginForm />
+          <div className="mt-8 rounded-2xl border border-dashed border-gold/60 bg-linen/50 p-4 text-xs text-muted">
+            <p className="font-medium text-ink">Demo account</p>
+            <p className="mt-1.5">
+              Email: <code className="text-ink">{DEMO_ADMIN.email}</code>
+            </p>
+            <p>
+              Password: <code className="text-ink">{DEMO_ADMIN.password}</code>
+            </p>
+          </div>
         </div>
       </div>
     </main>

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { UtensilsCrossed, Mountain, MapPin, Heart, Car, Zap } from "lucide-react";
 import type { SiteContent } from "@/lib/content-schema";
 import { Reveal } from "../reveal";
@@ -6,42 +5,27 @@ import { SectionHeading } from "../ui";
 
 const icons = { utensils: UtensilsCrossed, mountain: Mountain, map: MapPin, heart: Heart, car: Car, zap: Zap };
 
+/** Short intro band right under the hero: the reasons to pick Sanaya, at a glance. */
 export function WhySanaya({ section }: { section: SiteContent["whySanaya"] }) {
   return (
-    <section className="grain bg-linen py-20 lg:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-        <Reveal className="relative">
-          <div className="relative aspect-[4/5] overflow-hidden arch">
-            <Image src={section.image.src} alt={section.image.alt} fill sizes="(min-width:1024px) 40vw, 100vw" quality={70} className="object-cover object-[50%_85%]" />
-          </div>
-          {section.quote && (
-            <div className="absolute -bottom-6 right-4 max-w-[15rem] rounded-2xl bg-cream p-5 shadow-[0_30px_60px_-30px_rgba(34,38,31,.6)] sm:-right-6">
-              <p className="text-sm italic leading-relaxed">“{section.quote}”</p>
-              <p className="mt-2 text-xs text-muted">— the Sanaya promise</p>
-            </div>
-          )}
-        </Reveal>
-
-        <div>
-          <SectionHeading heading={section.heading} />
-          <ul className="mt-10 grid gap-x-8 gap-y-9 sm:grid-cols-2">
-            {section.items.map((w, i) => {
-              const Icon = icons[w.icon];
-              return (
-                <li key={i}>
-                  <Reveal delay={i * 0.06}>
-                    <span className="grid size-11 place-items-center rounded-full border border-gold/50 text-moss">
-                      <Icon className="size-5" aria-hidden />
-                    </span>
-                    <h3 className="mt-4 text-lg font-normal">{w.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted">{w.body}</p>
-                  </Reveal>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </div>
+    <section className="mx-auto max-w-7xl px-5 pb-16 pt-24 sm:px-8 lg:pb-20 lg:pt-28">
+      <SectionHeading heading={section.heading} />
+      <ul className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-4">
+        {section.items.map((w, i) => {
+          const Icon = icons[w.icon];
+          return (
+            <li key={i} className="bg-cream">
+              <Reveal delay={i * 0.06} className="h-full p-6 sm:p-7">
+                <span className="grid size-11 place-items-center rounded-full bg-linen text-terracotta-deep">
+                  <Icon className="size-5" aria-hidden />
+                </span>
+                <h3 className="mt-5 text-xl font-normal">{w.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{w.body}</p>
+              </Reveal>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

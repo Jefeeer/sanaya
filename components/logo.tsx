@@ -18,5 +18,6 @@ export function Logo({
   className?: string;
   preload?: boolean;
 }) {
-  return <Image src={files[variant][tone]} alt="Sanaya Events Place" className={className} preload={preload} unoptimized />;
+  // Rendered at most ~180px wide; next/image serves a small WebP/AVIF instead of the 120–165 KB source PNG.
+  return <Image src={files[variant][tone]} alt="Sanaya Events Place" className={className} preload={preload} sizes="180px" quality={80} />;
 }

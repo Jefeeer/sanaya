@@ -2,76 +2,135 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Inbox, CalendarCheck, PanelsTopLeft, ExternalLink, LogOut } from "lucide-react";
+import { LayoutDashboard, Inbox, CalendarCheck, Globe, LogOut, ArrowUpRight } from "lucide-react";
 import { logout } from "@/app/admin/actions/auth";
 import { Logo } from "@/components/logo";
 
 const links = [
-  { href: "/admin", label: "Overview", Icon: LayoutDashboard },
-  { href: "/admin/inquiries", label: "Inquiries", Icon: Inbox },
-  { href: "/admin/bookings", label: "Bookings", Icon: CalendarCheck },
-  { href: "/admin/content", label: "Website content", Icon: PanelsTopLeft },
-];
+  { href: "/admin", label: "Overview", short: "Overview", Icon: LayoutDashboard },
+  { href: "/admin/inquiries", label: "Inquiries", short: "Inquiries", Icon: Inbox },
+  { href: "/admin/bookings", label: "Bookings", short: "Bookings", Icon: CalendarCheck },
+] as const;
 
-export function AdminNav({ adminName, newCount }: { adminName: string; newCount: number }) {
+export function AdminNav({ adminName, newCount, upcomingCount }: { adminName: string; newCount: number; upcomingCount: number }) {
   const path = usePathname();
   const active = (href: string) => (href === "/admin" ? path === href : path.startsWith(href));
+  const badge = (href: string) => (href === "/admin/inquiries" ? newCount : href === "/admin/bookings" ? upcomingCount : 0);
+  const initials = adminName.split(/\s+/).map((p) => p[0]).join("").slice(0, 2).toUpperCase();
 
   return (
-    <aside className="sticky top-0 z-30 border-b border-cream/10 bg-night text-cream/80 lg:h-svh lg:border-b-0">
-      <div className="flex h-full flex-col">
-        <div className="flex items-center justify-between gap-3 px-4 py-3 lg:block lg:px-6 lg:py-7">
-          <Link href="/admin" aria-label="Admin overview">
-            <Logo tone="light" className="h-8 w-auto lg:h-10" />
+    <>
+      {/* Desktop sidebar */}
+      <aside className="sticky top-0 hidden h-svh flex-col bg-night text-cream/70 lg:flex">
+        <div className="px-6 pb-6 pt-7">
+          <Link href="/admin" aria-label="Admin overview" className="inline-block">
+            <Logo tone="light" className="h-10 w-auto" />
           </Link>
-          <form action={logout} className="lg:hidden">
-            <button className="grid size-11 place-items-center rounded-full hover:bg-cream/10" aria-label="Sign out">
+        </div>
+
+        <nav aria-label="Admin" className="flex-1 px-3">
+          <p className="px-3 pb-2 text-[0.68rem] font-medium uppercase tracking-[0.16em] text-cream/35">Workspace</p>
+          <ul className="space-y-1">
+            {links.map(({ href, label, Icon }) => {
+              const on = active(href);
+              const count = badge(href);
+              return (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    aria-current={on ? "page" : undefined}
+                    className={`group relative flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm transition ${
+                      on ? "bg-cream/[.09] text-cream" : "hover:bg-cream/[.05] hover:text-cream"
+                    }`}
+                  >
+                    {on && <span aria-hidden className="absolute -left-3 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-gold" />}
+                    <Icon className={`size-[18px] shrink-0 ${on ? "text-gold" : ""}`} aria-hidden />
+                    {label}
+                    {count > 0 && (
+                      <span
+                        className={`ml-auto min-w-6 rounded-full px-1.5 py-0.5 text-center text-[0.7rem] font-semibold tabular-nums ${
+                          href === "/admin/inquiries" ? "bg-terracotta text-white" : "bg-cream/10 text-cream/80"
+                        }`}
+                      >
+                        {count}
+                        <span className="sr-only">{href === "/admin/inquiries" ? " new" : " upcoming"}</span>
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          <p className="mt-8 px-3 pb-2 text-[0.68rem] font-medium uppercase tracking-[0.16em] text-cream/35">Website</p>
+          <a href="/" target="_blank" rel="noopener" className="group flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm transition hover:bg-cream/[.05] hover:text-cream">
+            <Globe className="size-[18px] shrink-0" aria-hidden />
+            View live site
+            <ArrowUpRight className="ml-auto size-4 opacity-0 transition group-hover:opacity-100" aria-hidden />
+          </a>
+        </nav>
+
+        <div className="m-3 flex items-center gap-3 rounded-2xl bg-cream/[.05] p-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gold/90 text-sm font-semibold text-night">{initials}</span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm text-cream">{adminName}</p>
+            <p className="text-xs text-cream/45">Demo account</p>
+          </div>
+          <form action={logout}>
+            <button className="grid size-11 place-items-center rounded-full text-cream/60 transition hover:bg-cream/10 hover:text-cream" aria-label="Sign out" title="Sign out">
               <LogOut className="size-4" aria-hidden />
             </button>
           </form>
         </div>
+      </aside>
 
-        <nav aria-label="Admin" className="overflow-x-auto px-2 pb-2 lg:flex-1 lg:px-3 lg:pb-0">
-          <ul className="flex gap-1 lg:flex-col">
-            {links.map(({ href, label, Icon }) => (
-              <li key={href} className="shrink-0">
-                <Link
-                  href={href}
-                  aria-current={active(href) ? "page" : undefined}
-                  className={`flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition ${
-                    active(href) ? "bg-cream/10 text-cream" : "hover:bg-cream/5 hover:text-cream"
-                  }`}
-                >
-                  <Icon className="size-4 shrink-0" aria-hidden />
-                  {label}
-                  {href === "/admin/inquiries" && newCount > 0 && (
-                    <span className="ml-auto rounded-full bg-terracotta px-2 py-0.5 text-[0.7rem] font-medium text-white">
-                      {newCount}
-                      <span className="sr-only"> new</span>
-                    </span>
-                  )}
-                </Link>
-              </li>
-            ))}
-            <li className="shrink-0">
-              <a href="/" target="_blank" rel="noopener" className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition hover:bg-cream/5 hover:text-cream">
-                <ExternalLink className="size-4 shrink-0" aria-hidden />
-                View site
-              </a>
-            </li>
-          </ul>
-        </nav>
-
-        <div className="hidden border-t border-cream/10 px-6 py-5 lg:block">
-          <p className="text-sm text-cream">{adminName}</p>
-          <p className="text-xs text-cream/50">Demo account</p>
-          <form action={logout} className="mt-3">
-            <button className="inline-flex min-h-11 items-center gap-2 text-sm text-cream/70 transition hover:text-cream">
-              <LogOut className="size-4" aria-hidden /> Sign out
+      {/* Phone & tablet: slim top bar… */}
+      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-ink/[.06] bg-cream/90 px-4 backdrop-blur-xl sm:px-6 lg:hidden">
+        <Link href="/admin" aria-label="Admin overview">
+          <Logo tone="dark" className="h-9 w-auto" />
+        </Link>
+        <div className="flex items-center gap-1">
+          <a href="/" target="_blank" rel="noopener" className="grid size-11 place-items-center rounded-full text-muted hover:bg-ink/5 hover:text-ink" aria-label="View live site">
+            <Globe className="size-[18px]" aria-hidden />
+          </a>
+          <form action={logout}>
+            <button className="grid size-11 place-items-center rounded-full text-muted hover:bg-ink/5 hover:text-ink" aria-label="Sign out">
+              <LogOut className="size-[18px]" aria-hidden />
             </button>
           </form>
         </div>
-      </div>
-    </aside>
+      </header>
+
+      {/* …and a bottom tab bar within thumb reach */}
+      <nav aria-label="Admin" className="fixed inset-x-0 bottom-0 z-40 border-t border-cream/10 bg-night/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
+        <ul className="mx-auto grid max-w-md grid-cols-3">
+          {links.map(({ href, short, Icon }) => {
+            const on = active(href);
+            const count = badge(href);
+            return (
+              <li key={href}>
+                <Link
+                  href={href}
+                  aria-current={on ? "page" : undefined}
+                  className={`relative flex min-h-16 flex-col items-center justify-center gap-1 text-[0.7rem] transition ${on ? "text-cream" : "text-cream/55"}`}
+                >
+                  {on && <span aria-hidden className="absolute top-0 h-0.5 w-10 rounded-b-full bg-gold" />}
+                  <span className="relative">
+                    <Icon className={`size-5 ${on ? "text-gold" : ""}`} aria-hidden />
+                    {count > 0 && href === "/admin/inquiries" && (
+                      <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-terracotta px-1 text-center text-[0.6rem] font-semibold leading-4 text-white">
+                        {count}
+                        <span className="sr-only"> new</span>
+                      </span>
+                    )}
+                  </span>
+                  {short}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </>
   );
 }

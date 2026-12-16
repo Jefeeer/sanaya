@@ -1,10 +1,11 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useEffect, useRef } from "react";
 
+/** Fades content up the first time it scrolls into view. Plain CSS + IntersectionObserver, no animation library. */
 export function Reveal({
   children,
-  className,
+  className = "",
   delay = 0,
   y = 28,
 }: {
@@ -13,15 +14,26 @@ export function Reveal({
   delay?: number;
   y?: number;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        el.dataset.shown = "";
+        io.disconnect();
+      },
+      { rootMargin: "0px 0px -12% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-      transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <div ref={ref} className={`reveal ${className}`} style={{ "--reveal-delay": `${delay}s`, "--reveal-y": `${y}px` } as React.CSSProperties}>
       {children}
-    </motion.div>
+    </div>
   );
 }

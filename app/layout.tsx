@@ -1,13 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Jost } from "next/font/google";
+import { Bodoni_Moda, Hanken_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
-const jost = Jost({
+const hanken = Hanken_Grotesk({
   subsets: ["latin"],
+  variable: "--font-hanken",
+  display: "swap",
+});
+
+// High-contrast display serif, headings only. One static weight keeps the download small.
+const bodoni = Bodoni_Moda({
+  subsets: ["latin"],
+  weight: "400",
   style: ["normal", "italic"],
-  variable: "--font-jost",
+  variable: "--font-bodoni",
   display: "swap",
 });
 
@@ -33,7 +41,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-PH" className={jost.variable}>
+    <html lang="en-PH" className={`${hanken.variable} ${bodoni.variable}`}>
       <body className="font-sans antialiased">
         {children}
         <Analytics />

@@ -77,7 +77,7 @@ export function Gallery({ section, business }: { section: SiteContent["gallery"]
 
       <dialog
         ref={dialog}
-        data-lenis-prevent
+       
         aria-label="Photo viewer"
         onClose={() => setIndex(null)}
         onKeyDown={(e) => {

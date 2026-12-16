@@ -68,7 +68,7 @@ export function Spaces({ section }: { section: SiteContent["spaces"] }) {
                     <Image src={s.image.src} alt={s.image.alt} fill sizes="100vw" quality={70} className="object-cover" />
                   </div>
                   <p className="text-sm text-gold">0{i + 1} / 0{spaces.length}</p>
-                  <h3 className="mt-2 text-2xl font-normal">{s.name}</h3>
+                  <h3 className="mt-2 text-3xl font-light">{s.name}</h3>
                   <p className="mt-3 max-w-md leading-relaxed text-muted">{s.description}</p>
                   <div className="mt-5 flex flex-wrap gap-2 text-xs">
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-moss/20 bg-cream px-3 py-1.5">

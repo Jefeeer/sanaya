@@ -76,7 +76,7 @@ export function SiteHeader({ business, nav }: { business: SiteContent["business"
         id="mobile-menu"
         hidden={!open}
         className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink/10 bg-cream px-5 pb-10 pt-6 sm:px-8 lg:hidden"
-        data-lenis-prevent
+       
       >
         <nav aria-label="Mobile">
           <ul className="divide-y divide-ink/10">
