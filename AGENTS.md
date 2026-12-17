@@ -41,8 +41,6 @@ labelled as demo, no real money or outbound messages until the owner approves go
 
 - Real venue photos (all current photos are Unsplash placeholders), space capacities, remaining FAQ answers
   (search `TODO(owner)` in `content/site.ts`).
-- Contact details differ between the site and the price sheets (site: 0993 119 7056, sanaya.eventplace@gmail.com;
-  sheets: 0905 408 4076 / 0906 414 2491, sanayas.eventplace@gmail.com). Confirm which is right.
 - Confirm partner suppliers may be listed with their prices.
 - `public/images/hero-sanaya-concept-v1.png` is AI-generated; not used, since an AI image could mislead clients about the real venue.
 

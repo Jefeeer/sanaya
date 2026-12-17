@@ -61,6 +61,11 @@ export function SiteFooter({ business, nav, footer }: { business: SiteContent["b
               <li>
                 <a href={business.phoneHref} className="flex gap-3 py-1.5 transition hover:text-cream"><Phone className="mt-0.5 size-4 shrink-0" aria-hidden /> {business.phoneDisplay} (Call / Viber)</a>
               </li>
+              {business.phoneAlt && (
+                <li>
+                  <a href={business.phoneAlt.href} className="flex gap-3 py-1.5 transition hover:text-cream"><Phone className="mt-0.5 size-4 shrink-0" aria-hidden /> {business.phoneAlt.display}</a>
+                </li>
+              )}
               <li>
                 <a href={`mailto:${business.email}`} className="flex gap-3 break-all py-1.5 transition hover:text-cream"><Mail className="mt-0.5 size-4 shrink-0" aria-hidden /> {business.email}</a>
               </li>

@@ -41,6 +41,8 @@ export const businessSchema = z.object({
   phoneDisplay: text(30),
   phoneHref: url,
   viberHref: url,
+  /** Second number, shown in the footer. */
+  phoneAlt: z.object({ display: text(30), href: url }).nullable(),
   email: z.email().max(160),
   facebook: url,
   messenger: url,
