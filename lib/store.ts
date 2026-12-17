@@ -4,13 +4,17 @@ import { randomUUID } from "node:crypto";
 import { defaultContent } from "@/content/site";
 import type { SiteContent } from "./content-schema";
 import type { Inquiry } from "./validators";
+import { demoInquiries } from "./demo-inquiries";
 
 /**
- * Demo persistence: JSON files on local disk (DATA_DIR, default ./.data).
- * ponytail: fine for one server with a writable disk (local dev, a VPS). Serverless hosts like
- * Vercel have a read-only, per-instance filesystem — swap these functions for a database there.
+ * Demo persistence: JSON files on local disk (DATA_DIR, default ./.data; /tmp on Vercel).
+ * Until the first save, inquiries come from lib/demo-inquiries.ts.
+ * ponytail: on Vercel /tmp is per instance and wiped on cold starts, so live changes reset to the
+ * demo data. Fine for demo mode; swap these functions for a database before going live.
  */
-const dir = process.env.DATA_DIR || path.join(/*turbopackIgnore: true*/ process.cwd(), ".data");
+const dir =
+  process.env.DATA_DIR ||
+  (process.env.VERCEL ? "/tmp/sanaya-data" : path.join(/*turbopackIgnore: true*/ process.cwd(), ".data"));
 const file = (name: string) => path.join(/*turbopackIgnore: true*/ dir, name);
 
 async function readJson<T>(name: string, fallback: T): Promise<T> {
@@ -58,7 +62,7 @@ export type InquiryRecord = Inquiry & {
 };
 
 export async function listInquiries(): Promise<InquiryRecord[]> {
-  const all = await readJson<InquiryRecord[]>("inquiries.json", []);
+  const all = await readJson<InquiryRecord[]>("inquiries.json", demoInquiries());
   return all.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
@@ -69,12 +73,12 @@ export async function getInquiry(id: string) {
 export async function addInquiry(data: Inquiry): Promise<InquiryRecord> {
   const now = new Date().toISOString();
   const record: InquiryRecord = { ...data, id: randomUUID(), createdAt: now, updatedAt: now, status: "new", notes: "" };
-  await mutateJson<InquiryRecord[]>("inquiries.json", [], (all) => ({ next: [...all, record] }));
+  await mutateJson<InquiryRecord[]>("inquiries.json", demoInquiries(), (all) => ({ next: [...all, record] }));
   return record;
 }
 
 export async function updateInquiry(id: string, patch: Partial<Pick<InquiryRecord, "status" | "notes">>) {
-  const found = await mutateJson<InquiryRecord[], boolean>("inquiries.json", [], (all) => {
+  const found = await mutateJson<InquiryRecord[], boolean>("inquiries.json", demoInquiries(), (all) => {
     const i = all.findIndex((r) => r.id === id);
     if (i !== -1) all[i] = { ...all[i], ...patch, updatedAt: new Date().toISOString() };
     return { next: all, result: i !== -1 };
@@ -83,5 +87,5 @@ export async function updateInquiry(id: string, patch: Partial<Pick<InquiryRecor
 }
 
 export async function deleteInquiry(id: string) {
-  await mutateJson<InquiryRecord[]>("inquiries.json", [], (all) => ({ next: all.filter((r) => r.id !== id) }));
+  await mutateJson<InquiryRecord[]>("inquiries.json", demoInquiries(), (all) => ({ next: all.filter((r) => r.id !== id) }));
 }

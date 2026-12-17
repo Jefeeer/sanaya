@@ -50,3 +50,14 @@ test("builds initials and groups bookings by month in order", () => {
   const groups = groupByMonth([{ date: "2027-01-09" }, { date: "2027-01-30" }, { date: "2027-02-14" }]);
   assert.deepEqual(groups.map((g) => [g.label, g.items.length]), [["January 2027", 2], ["February 2027", 1]]);
 });
+
+test("demo inquiries stay fresh relative to today", async () => {
+  const { demoInquiries } = await import("../lib/demo-inquiries.ts");
+  const now = new Date("2027-03-01T02:00:00Z"); // 10:00 in Manila
+  const all = demoInquiries(now);
+  assert.equal(new Set(all.map((i) => i.id)).size, all.length);
+  assert.ok(all.every((i) => /^\d{4}-\d{2}-\d{2}$/.test(i.date) && i.createdAt <= now.toISOString()));
+  const booked = all.filter((i) => i.status === "booked");
+  assert.ok(booked.some((i) => i.date >= "2027-03-01") && booked.some((i) => i.date < "2027-03-01"), "upcoming and past bookings");
+  assert.ok(all.some((i) => i.status === "new"));
+});
