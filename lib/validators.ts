@@ -30,8 +30,9 @@ export const inquirySchema = z.object({
   guests: z.coerce.number("Enter a number").int("Enter a whole number").min(1, "At least 1 guest").max(5000),
   budget: z.string().max(40).optional().default(""),
   contactVia: z.string().max(20).optional().default(""),
-  packageId: z.string().max(40).optional().default(""),
   message: z.string().trim().max(2000).optional().default(""),
+  /** Cart from the landing page as JSON lines; the server re-prices it with lib/offers.ts. */
+  cart: z.string().max(4000).optional().default(""),
 });
 
 export type Inquiry = z.infer<typeof inquirySchema>;

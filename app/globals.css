@@ -67,6 +67,9 @@
   p { text-wrap: pretty; }
 }
 
+/* Keep the page still behind an open dialog (the cart). */
+html:has(dialog[open]) { overflow: hidden; }
+
 /* Native smooth scrolling for in-page links (no JS library); off for reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

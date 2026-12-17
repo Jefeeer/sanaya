@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CheckCircle2, MessageCircle, Phone } from "lucide-react";
 import { getContent } from "@/lib/store";
 import { Logo } from "@/components/logo";
+import { ClearCart } from "@/components/cart/clear-cart";
 
 export const metadata: Metadata = {
   title: "Thank you | Sanaya Events Place",
@@ -14,6 +15,7 @@ export default async function ThankYou() {
   const bookingSteps = steps.items;
   return (
     <main id="main" className="grain flex min-h-svh items-center bg-linen px-5 py-16">
+      <ClearCart />
       <div className="mx-auto w-full max-w-xl rounded-3xl bg-cream p-7 shadow-[0_40px_100px_-50px_rgba(34,38,31,.5)] sm:p-10">
         <Link href="/" aria-label="Back to home" className="text-ink">
           <Logo variant="full" className="h-16 w-auto" />

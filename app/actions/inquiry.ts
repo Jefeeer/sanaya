@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { addInquiry, getContent } from "@/lib/store";
 import { inquirySchema, type Inquiry } from "@/lib/validators";
+import { parseCartLines, peso, resolveCart, type Selection } from "@/lib/offers";
 
 export type InquiryState =
   | { status: "idle" }
@@ -24,7 +25,7 @@ function rateLimited(ip: string) {
   return recent.length > MAX_PER_WINDOW;
 }
 
-function summary(d: Inquiry) {
+function summary(d: Inquiry, cart: { items: Selection[]; total: number }) {
   return [
     `Name: ${d.name}`,
     `Mobile: ${d.phone}`,
@@ -34,8 +35,9 @@ function summary(d: Inquiry) {
     d.altDate && `Alternate date: ${d.altDate}`,
     `Guests: ${d.guests}`,
     d.budget && `Budget: ${d.budget}`,
-    d.packageId && `Package: ${d.packageId}`,
     d.contactVia && `Preferred contact: ${d.contactVia}`,
+    cart.items.length > 0 &&
+      ["\nSelected on the website:", ...cart.items.map((i) => `- ${i.provider}: ${i.name}${i.detail ? ` (${i.detail})` : ""} — ${peso(i.amount)}`), `Estimate: ${peso(cart.total)}`].join("\n"),
     d.message && `\nMessage:\n${d.message}`,
   ]
     .filter(Boolean)
@@ -65,12 +67,14 @@ export async function submitInquiry(_prev: InquiryState, formData: FormData): Pr
   const d = parsed.data;
   const { business } = await getContent();
   const subject = `Inquiry: ${d.eventType} on ${d.date} (${d.guests} guests) — ${d.name}`;
-  const text = summary(d);
+  const cart = resolveCart(parseCartLines(d.cart), d.guests);
+  const text = summary(d, cart);
   const key = process.env.RESEND_API_KEY;
   let saved = false;
 
   try {
-    await addInquiry(d);
+    const { cart: _lines, ...details } = d;
+    await addInquiry(cart.items.length ? { ...details, selections: cart.items, estimate: cart.total } : details);
     saved = true;
     revalidatePath("/admin", "layout");
   } catch (error) {

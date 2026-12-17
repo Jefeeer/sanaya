@@ -1,6 +1,8 @@
 import { getContent } from "@/lib/store";
 import { siteUrl } from "@/lib/site-url";
 import { JsonLd } from "@/components/json-ld";
+import { CartProvider } from "@/components/cart/cart-context";
+import { CartBar, CartDrawer } from "@/components/cart/cart-drawer";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const { business, hero } = await getContent();
@@ -28,12 +30,14 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   };
 
   return (
-    <>
+    <CartProvider>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-cream">
         Skip to content
       </a>
       {children}
+      <CartDrawer />
+      <CartBar />
       <JsonLd data={venueLd} />
-    </>
+    </CartProvider>
   );
 }

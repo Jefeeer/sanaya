@@ -7,6 +7,7 @@ import { EventTypes } from "@/components/sections/event-types";
 import { Spaces } from "@/components/sections/spaces";
 import { MenuStory } from "@/components/sections/menu-story";
 import { Packages } from "@/components/sections/packages";
+import { Suppliers } from "@/components/sections/suppliers";
 import { WhySanaya } from "@/components/sections/why-sanaya";
 import { Gallery } from "@/components/sections/gallery";
 import { Faq } from "@/components/sections/faq";
@@ -26,9 +27,10 @@ export default async function Home() {
         <Spaces section={c.spaces} />
         <MenuStory section={c.menuStory} />
         <Packages section={c.packages} />
+        <Suppliers section={c.suppliers} />
         <Gallery section={c.gallery} business={business} />
         {/* TODO(owner): add a testimonials carousel once real reviews (with permission) are available */}
-        <InquiryForm section={c.inquiry} business={business} packages={c.packages.items} steps={c.bookingSteps.items} />
+        <InquiryForm section={c.inquiry} business={business} steps={c.bookingSteps.items} />
         <Faq section={c.faq} business={business} />
         <Location section={c.location} business={business} />
       </main>

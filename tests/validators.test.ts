@@ -17,7 +17,7 @@ test("manilaToday uses Asia/Manila", () => {
 
 const valid = {
   name: "Juan Dela Cruz", phone: "09171234567", email: "juan@example.com", eventType: "Wedding",
-  date: "2099-02-14", altDate: "", guests: "150", budget: "", contactVia: "Viber", packageId: "classic", message: "",
+  date: "2099-02-14", altDate: "", guests: "150", budget: "", contactVia: "Viber", message: "",
 };
 
 test("accepts a valid inquiry", () => {

@@ -1,5 +1,6 @@
-import { Mail, MessageCircle, Phone, CalendarDays, CalendarClock, Users, Wallet, Package, Send, Inbox, PenLine } from "lucide-react";
+import { Mail, MessageCircle, Phone, CalendarDays, CalendarClock, Users, Wallet, Calculator, Send, Inbox, PenLine } from "lucide-react";
 import type { InquiryRecord } from "@/lib/store";
+import { CATEGORIES, peso } from "@/lib/offers";
 import { card, panelTitle, Avatar, pill } from "@/components/admin/ui";
 import { InquiryEditor } from "./inquiry-editor";
 import { StatusBadge } from "./status-badge";
@@ -16,7 +17,7 @@ export function InquiryDetailView({ inquiry, today, stacked = false }: { inquiry
     { Icon: CalendarClock, label: "Alternate date", value: inquiry.altDate ? formatEventDate(inquiry.altDate) : "—" },
     { Icon: Users, label: "Guests", value: `${inquiry.guests.toLocaleString("en-PH")} expected` },
     { Icon: Wallet, label: "Budget", value: inquiry.budget || "Not shared" },
-    { Icon: Package, label: "Package", value: inquiry.packageId ? inquiry.packageId[0].toUpperCase() + inquiry.packageId.slice(1) : "Not sure yet" },
+    { Icon: Calculator, label: "Website estimate", value: inquiry.estimate ? peso(inquiry.estimate) : "Nothing selected" },
     { Icon: Send, label: "Prefers", value: inquiry.contactVia || "Any" },
   ];
 
@@ -81,6 +82,8 @@ export function InquiryDetailView({ inquiry, today, stacked = false }: { inquiry
             </dl>
           </section>
 
+          {inquiry.selections && inquiry.selections.length > 0 && <Selections inquiry={inquiry} />}
+
           <section className={`${card} p-5 sm:p-6`} aria-labelledby="msg-h">
             <h2 id="msg-h" className={panelTitle}>Their message</h2>
             {inquiry.message ? (
@@ -122,5 +125,43 @@ export function InquiryDetailView({ inquiry, today, stacked = false }: { inquiry
         </div>
       </div>
     </>
+  );
+}
+
+/** What the client added to their cart on the website, grouped like the landing page. */
+function Selections({ inquiry }: { inquiry: InquiryRecord }) {
+  const selections = inquiry.selections ?? [];
+  const groups = CATEGORIES.map((c) => ({ ...c, items: selections.filter((s) => s.category === c.id) })).filter((g) => g.items.length);
+  return (
+    <section className={`${card} p-5 sm:p-6`} aria-labelledby="sel-h">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="sel-h" className={panelTitle}>Selected on the website</h2>
+        <p className="text-xs text-muted">Priced when they sent the inquiry</p>
+      </div>
+      <div className="mt-4 space-y-4">
+        {groups.map((g) => (
+          <div key={g.id}>
+            <p className="text-xs text-muted">
+              {g.title} · {g.provider}
+            </p>
+            <ul className="mt-1.5 divide-y divide-ink/[.06] rounded-xl border border-ink/[.07]">
+              {g.items.map((i) => (
+                <li key={i.id} className="flex items-start justify-between gap-4 px-3.5 py-2.5 text-sm">
+                  <span className="min-w-0">
+                    <span className="block font-medium">{i.name}</span>
+                    {i.detail && <span className="block text-xs text-muted">{i.detail}</span>}
+                  </span>
+                  <span className="shrink-0 tabular-nums">{i.amount ? peso(i.amount) : "—"}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="mt-4 flex items-baseline justify-between border-t border-ink/[.07] pt-4">
+        <span className="text-sm text-muted">Estimated total</span>
+        <span className="font-serif text-2xl tabular-nums">{peso(inquiry.estimate ?? 0)}</span>
+      </div>
+    </section>
   );
 }

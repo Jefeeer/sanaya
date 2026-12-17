@@ -68,6 +68,7 @@ export const defaultContent: SiteContent = {
     { label: "Spaces", href: "#spaces" },
     { label: "Menu", href: "#menu" },
     { label: "Packages", href: "#packages" },
+    { label: "Suppliers", href: "#suppliers" },
     { label: "Gallery", href: "#gallery" },
     { label: "FAQ", href: "#faq" },
   ],
@@ -87,12 +88,11 @@ export const defaultContent: SiteContent = {
       title: "One venue, every *milestone* worth gathering for.",
       intro: "From a two-hundred-guest wedding to a quiet anniversary dinner, each event gets its own menu and plan.",
     },
-    // packageId: suggested package to preselect when a visitor clicks "Get a quote".
     items: [
-      { label: "Weddings", promise: "Ceremony, dinner and dancing in one unhurried highland evening.", image: photos.gardenAisle, inquiryType: "Wedding", packageId: "classic" },
-      { label: "Debuts & Birthdays", promise: "Eighteen roses, a grand entrance, and a buffet the titas will approve.", image: photos.dessertTable, inquiryType: "Debut / Birthday", packageId: "classic" },
-      { label: "Corporate & Team Events", promise: "Christmas parties, seminars and team days, an easy drive from Manila.", image: photos.functionRoom, inquiryType: "Corporate / Team event", packageId: "grand" },
-      { label: "Intimate Celebrations", promise: "Anniversaries, baptisms and reunions with family-style warmth.", image: photos.friendsDining, inquiryType: "Intimate celebration", packageId: "intimate" },
+      { label: "Weddings", promise: "Ceremony, dinner and dancing in one unhurried highland evening.", image: photos.gardenAisle, inquiryType: "Wedding" },
+      { label: "Debuts & Birthdays", promise: "Eighteen roses, a grand entrance, and a buffet the titas will approve.", image: photos.dessertTable, inquiryType: "Debut / Birthday" },
+      { label: "Corporate & Team Events", promise: "Christmas parties, seminars and team days, an easy drive from Manila.", image: photos.functionRoom, inquiryType: "Corporate / Team event" },
+      { label: "Intimate Celebrations", promise: "Anniversaries, baptisms and reunions with family-style warmth.", image: photos.friendsDining, inquiryType: "Intimate celebration" },
     ],
   },
 
@@ -137,30 +137,44 @@ export const defaultContent: SiteContent = {
       "Ask anyone what they remember about a celebration and they will tell you about the food. At Sanaya, the menu is not an add-on — it is where planning begins.",
       "Sit down with us for a food tasting, choose dishes that feel like your family, and we will build the whole evening around them.",
     ],
-    // TODO(owner): cuisine style and how the menu works (buffet / plated / family style, number of courses).
-    // Rendered as a menu card. Courses are a sample format, labelled as such on the page.
+    // A few dishes from the Sanaya Catering Co. menu (2026 price sheet). Clients choose theirs at the food tasting.
     sampleMenu: [
-      { course: "To start", detail: "Soup & fresh salad" },
-      { course: "From the kitchen", detail: "Choice of beef, pork, chicken & fish" },
-      { course: "Alongside", detail: "Pasta or noodles, steamed rice" },
-      { course: "To finish", detail: "Dessert & bottomless iced tea" },
+      { course: "Appetizers", detail: "Bruschetta, beef & mushroom croquettes, Vietnamese rolls" },
+      { course: "Soup", detail: "Cream of mushroom, chicken & corn, creamy potato" },
+      { course: "Mains", detail: "Beef kare-kare, honey-glazed pork, chicken à la king, baked salmon" },
+      { course: "Pasta", detail: "Truffle pasta with butter-seared salmon, Filipino-style spaghetti" },
+      { course: "Dessert", detail: "Banoffee, mango tapioca, buko pandan, coffee jelly" },
     ],
     images: [photos.platedDinner, photos.buffet, photos.sharedDishes, photos.greeneryTable],
   },
 
-  // TODO(owner): starting prices (₱), guests included, and only confirmed inclusions.
+  // Prices and inclusions: lib/offers.ts (from the owner's 2026 price sheets).
   packages: {
     heading: {
       eyebrow: "Packages",
-      title: "Clear starting points, *tailored* to your guest list.",
-      intro: "Choose the shape of your celebration. We will adjust the menu, styling and inclusions to fit your date and budget.",
+      title: "Pick a package, *add what you need*.",
+      intro: "Start with the venue on its own or the all-in Garnet package, add catering and suppliers, and see an estimate before you send your inquiry.",
     },
-    items: [
-      { id: "intimate", name: "Intimate", forWho: "Small gatherings, anniversaries & family milestones", startingPrice: null, pax: null, inclusions: ["Venue use", "Catered menu", "Tables, chairs & linens"], featured: false },
-      { id: "classic", name: "Classic", forWho: "Weddings & debuts with the full celebration", startingPrice: null, pax: null, inclusions: ["Venue use", "Catered menu with food tasting", "Tables, chairs & linens", "Basic styling"], featured: true },
-      { id: "grand", name: "Grand", forWho: "Large weddings & company events", startingPrice: null, pax: null, inclusions: ["Venue use", "Catered menu with food tasting", "Tables, chairs & linens", "Event coordination"], featured: false },
+    cateringHeading: {
+      eyebrow: "Catering by Sanaya Catering Co.",
+      title: "Catering, *priced per guest*.",
+      intro: "Every catering package comes with styling, waiters and the tables, plus rice, water and juice. Choose your dishes from our menu at the food tasting.",
+    },
+    paymentTerms: [
+      "A ₱20,000 non-refundable reservation fee secures your date.",
+      "Pay the balance in monthly installments, starting with a downpayment in the first month.",
+      "The full amount is settled one week before your event.",
     ],
-    note: "Prices are subject to date and guest count. Every package can be adjusted to your plans.",
+    note: "Package inclusions can be adjusted, upgraded or tailored to your event.",
+  },
+
+  suppliers: {
+    heading: {
+      eyebrow: "Partner suppliers",
+      title: "Photo, video, coffee and drinks from *suppliers we trust*.",
+      intro: "Add them to your event here and we will coordinate them with you, from the food tasting to the last song.",
+    },
+    note: "Crew meals for supplier teams are ₱200–220 per meal and quoted separately.",
   },
 
   // Only confirmed points. TODO(owner): confirm or add parking, backup power, styling support, etc.
@@ -198,7 +212,7 @@ export const defaultContent: SiteContent = {
     items: [
       { title: "Inquire", body: "Send your date, guest count and event type. We reply with availability and a quote." },
       { title: "Visit & taste", body: "Tour the venue on an ocular visit and sample the menu at a food tasting." },
-      { title: "Reserve", body: "Secure your date with a reservation fee. Your date is locked once confirmed." },
+      { title: "Reserve", body: "Secure your date with a ₱20,000 reservation fee, then pay the balance in installments until one week before the event." },
       { title: "Celebrate", body: "We handle the setup, the kitchen and the timeline. You enjoy the day." },
     ],
   },
@@ -213,22 +227,34 @@ export const defaultContent: SiteContent = {
     contactMethods: ["Call", "Viber", "Messenger", "Email"],
   },
 
-  // TODO(owner): fill in each answer. Empty answers show the fallback line.
+  // Answers come from the 2026 price sheets. TODO(owner): answer the empty ones; they show the fallback line.
   faq: {
     heading: { eyebrow: "FAQ", title: "Questions couples and planners *ask us*.", intro: "" },
     fallbackAnswer: "Message us for details and we will walk you through it.",
     items: [
-      "How many guests can Sanaya accommodate?",
-      "Can we hold the ceremony and reception in one place?",
-      "What is included in your packages?",
-      "Can we bring an outside caterer or suppliers? Is there a corkage fee?",
-      "What are the ingress, egress and event hours?",
-      "Is there parking for guests?",
-      "Do you have a bridal room or accommodations?",
-      "What happens if it rains?",
-      "How much is the reservation fee and what are the payment terms?",
-      "When can we schedule an ocular visit or food tasting?",
-    ].map((q) => ({ q, a: "" })),
+      {
+        q: "How many guests can Sanaya accommodate?",
+        a: "The fully air-conditioned venue fits up to 150 guests. The all-in Garnet package is priced for 70, 100 or 150 guests, with ₱1,400 for each additional guest.",
+      },
+      { q: "Can we hold the ceremony and reception in one place?", a: "" },
+      {
+        q: "What is included in your packages?",
+        a: "Opal is the venue on its own: up to 6 hours of private use, stage, ceiling treatment, basic backdrop, tables and chairs. Garnet is all-in: the venue plus catering with styling, photo and video, hair and makeup, coordination, emcee, cake, florists and a hotel stay. Open “Everything included” on each package above for the full list.",
+      },
+      { q: "Can we bring an outside caterer or suppliers? Is there a corkage fee?", a: "" },
+      { q: "What are the ingress, egress and event hours?", a: "Packages include up to 6 hours of private use of the venue. Message us for ingress and egress times on your date." },
+      { q: "Is there parking for guests?", a: "Yes, there is parking for up to 30 cars, and a lounge for your suppliers." },
+      {
+        q: "Do you have a bridal room or accommodations?",
+        a: "The Garnet package includes a couple room and a deluxe room, with use of the swimming pool, hot and cold shower, fresh towels, Wi-Fi and a Smart TV.",
+      },
+      { q: "What happens if it rains?", a: "" },
+      {
+        q: "How much is the reservation fee and what are the payment terms?",
+        a: "A ₱20,000 non-refundable reservation fee secures your date. The balance is paid in monthly installments, starting with a downpayment, and settled in full one week before your event.",
+      },
+      { q: "When can we schedule an ocular visit or food tasting?", a: "" },
+    ],
   },
 
   location: {
@@ -246,6 +272,3 @@ export const defaultContent: SiteContent = {
     image: photos.stringLights,
   },
 };
-
-export const formatPeso = (n: number) =>
-  new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP", maximumFractionDigits: 0 }).format(n);

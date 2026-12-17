@@ -5,7 +5,7 @@ import { INQUIRY_STATUSES, listInquiries, type InquiryRecord } from "@/lib/store
 import { manilaToday } from "@/lib/validators";
 import { PageHeader, card, panelTitle, Avatar, EmptyState, pill, DateTile } from "@/components/admin/ui";
 import { StatusBadge, statusStyle } from "@/components/admin-inquiries/status-badge";
-import { countdownLabel, daysBetween, formatEventDate, initials, splitBookings, statusCounts, timeAgo } from "@/components/admin-inquiries/inquiry-utils";
+import { countdownLabel, daysBetween, formatEventDate, initials, splitBookings, statusCounts, timeAgo, venuePackage } from "@/components/admin-inquiries/inquiry-utils";
 
 export const metadata = { title: "Overview" };
 
@@ -136,7 +136,7 @@ export default async function Overview() {
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-cream/10 px-2.5 py-1">
                     <Users className="size-3.5" aria-hidden /> {next.guests.toLocaleString("en-PH")} guests
                   </span>
-                  {next.packageId && <span className="rounded-full bg-cream/10 px-2.5 py-1 capitalize">{next.packageId} package</span>}
+                  {venuePackage(next) && <span className="rounded-full bg-cream/10 px-2.5 py-1">{venuePackage(next)} package</span>}
                 </div>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-sm text-cream/80 underline-offset-4 hover:underline">
                   Open booking <ArrowRight className="size-4" aria-hidden />

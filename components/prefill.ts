@@ -1,7 +1,7 @@
 "use client";
 
 
-export type Prefill = Partial<Record<"eventType" | "date" | "guests" | "packageId" | "message", string>>;
+export type Prefill = Partial<Record<"eventType" | "date" | "guests" | "message", string>>;
 
 export const PREFILL_EVENT = "sanaya:prefill";
 

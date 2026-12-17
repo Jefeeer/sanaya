@@ -12,7 +12,7 @@ Zod 4, lucide-react icons, motion. Run `npm run typecheck` and `npm test` before
 
 - Fonts: **Bodoni Moda** (headings, `font-serif`) + **Hanken Grotesk** (body, `font-sans`), set in `app/layout.tsx`.
   Avoid AI-default looks: no Inter/Fraunces/Playfair, no coloured accent word in every headline.
-- Landing page order follows how clients decide: hero → why → events → spaces → menu → packages → gallery → inquire (with booking steps) → FAQ → map.
+- Landing page order follows how clients decide: hero → why → events → spaces → menu → packages → suppliers → gallery → inquire (with booking steps) → FAQ → map.
 - Admin: dark sidebar on desktop, top bar + bottom tab bar on phones. Shared pieces in `components/admin/ui.tsx`
   (`card`, `PageHeader`, `Avatar`, `DateTile`, `EmptyState`, `pill`). Status colours in `components/admin-inquiries/status-badge.tsx`.
 - Check admin and site at 360, 390, 768, 1024 and 1440: no sideways scroll, tap targets ≥ 44px.
@@ -24,6 +24,10 @@ Zod 4, lucide-react icons, motion. Run `npm run typecheck` and `npm test` before
 - `lib/store.ts`: JSON-file persistence in `.data/` (gitignored: it holds inquiry PII). Not durable on Vercel.
   A **booking** is an inquiry with status `booked`.
 - `content/site.ts` (shape in `lib/content-schema.ts`): all landing-page copy and photos, edited in code.
+- `lib/offers.ts`: venue packages, catering and partner suppliers (Memoir Studio, Two in a Cup) with prices from the
+  owner's 2026 price sheets, plus the pricing rules. The cart (`components/cart/`, saved in localStorage) sends only ids
+  and tiers; `submitInquiry` re-prices with `resolveCart` and stores `selections` + `estimate` on the inquiry.
+  Tested by `tests/offers.test.ts`. Keep it import-free.
 - Pure helpers in `components/admin-inquiries/inquiry-utils.ts` are tested by `tests/inquiries.test.ts`
   (`node --experimental-strip-types --test`), so keep them free of `@/` imports and Next APIs.
 
@@ -35,8 +39,11 @@ labelled as demo, no real money or outbound messages until the owner approves go
 
 ## Open items (owner)
 
-- Real venue photos (all current photos are Unsplash placeholders), package prices, space capacities, FAQ answers
+- Real venue photos (all current photos are Unsplash placeholders), space capacities, remaining FAQ answers
   (search `TODO(owner)` in `content/site.ts`).
+- Contact details differ between the site and the price sheets (site: 0993 119 7056, sanaya.eventplace@gmail.com;
+  sheets: 0905 408 4076 / 0906 414 2491, sanayas.eventplace@gmail.com). Confirm which is right.
+- Confirm partner suppliers may be listed with their prices.
 - `public/images/hero-sanaya-concept-v1.png` is AI-generated; not used, since an AI image could mislead clients about the real venue.
 
 <!-- BEGIN:nextjs-agent-rules -->

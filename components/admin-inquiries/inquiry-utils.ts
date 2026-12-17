@@ -1,5 +1,8 @@
 import type { InquiryRecord, InquiryStatus } from "../../lib/store";
 
+/** Name of the venue package the client picked on the website, if any. */
+export const venuePackage = (i: { selections?: { category: string; name: string }[] }) => i.selections?.find((s) => s.category === "venue")?.name;
+
 export function filterInquiries(records: InquiryRecord[], status?: string, query = "") {
   const normalized = query.trim().toLowerCase();
   return records.filter((record) => {

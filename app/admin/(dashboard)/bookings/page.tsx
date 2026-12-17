@@ -4,7 +4,7 @@ import { requireAdmin } from "@/lib/auth";
 import { listInquiries, type InquiryRecord } from "@/lib/store";
 import { manilaToday } from "@/lib/validators";
 import { PageHeader, card, panelTitle, DateTile, EmptyState } from "@/components/admin/ui";
-import { countdownLabel, daysBetween, formatEventDate, groupByMonth, splitBookings } from "@/components/admin-inquiries/inquiry-utils";
+import { countdownLabel, daysBetween, formatEventDate, groupByMonth, splitBookings, venuePackage } from "@/components/admin-inquiries/inquiry-utils";
 
 export const metadata = { title: "Bookings" };
 
@@ -96,7 +96,7 @@ function BookingRow({ b, today }: { b: InquiryRecord; today: string }) {
       <Link href={`/admin/inquiries/${b.id}`} className="min-w-0 flex-1">
         <span className="block truncate font-medium">{b.name}</span>
         <span className="block truncate text-sm text-muted">
-          {b.eventType} · {b.guests.toLocaleString("en-PH")} guests{b.packageId ? ` · ${b.packageId[0].toUpperCase()}${b.packageId.slice(1)}` : ""}
+          {b.eventType} · {b.guests.toLocaleString("en-PH")} guests{venuePackage(b) ? ` · ${venuePackage(b)}` : ""}
         </span>
         <span className={`mt-1 inline-block text-xs ${days >= 0 && days <= 14 ? "font-semibold text-terracotta-deep" : "text-muted"}`}>{countdownLabel(days)}</span>
       </Link>

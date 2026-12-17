@@ -38,7 +38,7 @@ export function EventTypes({ section }: { section: SiteContent["eventTypes"] }) 
                     <p className="mt-2 text-sm leading-relaxed text-white/80">{e.promise}</p>
                     <button
                       type="button"
-                      onClick={() => prefillInquiry({ eventType: e.inquiryType, packageId: e.packageId })}
+                      onClick={() => prefillInquiry({ eventType: e.inquiryType })}
                       className="mt-2 inline-flex items-center gap-1.5 py-2.5 text-sm text-[#f3d3b8] underline-offset-4 hover:underline"
                     >
                       Get a quote

@@ -6,7 +6,7 @@ import { countdownLabel, daysBetween, filterInquiries, groupByMonth, initials, s
 const record = (overrides: Partial<InquiryRecord> = {}): InquiryRecord => ({
   id: "00000000-0000-4000-8000-000000000001", createdAt: "2026-10-20T01:00:00.000Z", updatedAt: "2026-10-20T01:00:00.000Z",
   status: "new", notes: "", name: "Ana Santos", phone: "+639171234567", email: "ana@example.com",
-  eventType: "Wedding", date: "2026-12-10", altDate: "", guests: 120, budget: "", contactVia: "", packageId: "classic", message: "",
+  eventType: "Wedding", date: "2026-12-10", altDate: "", guests: 120, budget: "", contactVia: "", message: "",
   ...overrides,
 });
 

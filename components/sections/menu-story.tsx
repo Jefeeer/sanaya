@@ -28,7 +28,7 @@ export function MenuStory({ section: menuStory }: { section: SiteContent["menuSt
           <Reveal delay={0.15} className="mt-10">
             <div className="grain relative max-w-md rotate-[-1.2deg] rounded-sm bg-cream px-7 py-8 text-ink shadow-[0_40px_80px_-30px_rgba(0,0,0,.7)] transition duration-700 hover:rotate-0">
               <div className="pointer-events-none absolute inset-2.5 border border-gold/50" aria-hidden />
-              <p className="text-center text-xs uppercase tracking-[0.3em] text-gold">Sample menu</p>
+              <p className="text-center text-xs uppercase tracking-[0.3em] text-gold">From our menu</p>
               <p className="mt-1 text-center font-serif text-2xl font-light italic">An evening at Sanaya</p>
               <dl className="mt-6 space-y-3.5 text-sm">
                 {menuStory.sampleMenu.map((m, i) => (

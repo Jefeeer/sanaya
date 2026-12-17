@@ -71,7 +71,6 @@ export const contentSchema = z.object({
           promise: text(200),
           image: photoSchema,
           inquiryType: z.enum(EVENT_TYPES),
-          packageId: optionalText(40),
         }),
       )
       .max(8),
@@ -98,21 +97,15 @@ export const contentSchema = z.object({
     sampleMenu: z.array(z.object({ course: text(40), detail: text(80) })).max(8),
     images: z.array(photoSchema).length(4, "Exactly 4 photos"),
   }),
+  /** Prices and inclusions live in lib/offers.ts (shared with the cart and the server). */
   packages: z.object({
     heading: headingSchema,
-    items: z
-      .array(
-        z.object({
-          id: text(40).regex(/^[a-z0-9-]+$/, "Lowercase letters, numbers and dashes"),
-          name: text(40),
-          forWho: text(120),
-          startingPrice: z.number().int().positive().nullable(),
-          pax: z.number().int().positive().nullable(),
-          inclusions: z.array(text(80)).max(12),
-          featured: z.boolean(),
-        }),
-      )
-      .max(6),
+    cateringHeading: headingSchema,
+    paymentTerms: z.array(text(160)).max(4),
+    note: optionalText(240),
+  }),
+  suppliers: z.object({
+    heading: headingSchema,
     note: optionalText(240),
   }),
   whySanaya: z.object({

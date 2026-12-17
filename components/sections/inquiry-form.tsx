@@ -1,10 +1,12 @@
 "use client";
 
 import { startTransition, useActionState, useEffect, useRef } from "react";
-import { Phone, MessageCircle, Mail, Send, Loader2, AlertCircle } from "lucide-react";
+import { Phone, MessageCircle, Mail, Send, Loader2, AlertCircle, ShoppingBag } from "lucide-react";
 import { submitInquiry, type InquiryState } from "@/app/actions/inquiry";
 import type { SiteContent } from "@/lib/content-schema";
 import { EVENT_TYPES } from "@/lib/validators";
+import { peso } from "@/lib/offers";
+import { useCart } from "../cart/cart-context";
 import { PREFILL_EVENT, type Prefill } from "../prefill";
 import { useToday } from "../use-today";
 import { SectionHeading } from "../ui";
@@ -16,12 +18,10 @@ const input =
 export function InquiryForm({
   section,
   business,
-  packages,
   steps,
 }: {
   section: SiteContent["inquiry"];
   business: SiteContent["business"];
-  packages: SiteContent["packages"]["items"];
   steps: SiteContent["bookingSteps"]["items"];
 }) {
   const { budgetRanges, contactMethods } = section;
@@ -29,6 +29,8 @@ export function InquiryForm({
   const form = useRef<HTMLFormElement>(null);
   const today = useToday();
   const errors = state.status === "error" ? (state.fieldErrors ?? {}) : {};
+  const cart = useCart();
+  const { setGuests } = cart;
 
   // Accept choices made elsewhere on the page (hero date checker, package buttons…)
   useEffect(() => {
@@ -37,6 +39,11 @@ export function InquiryForm({
       const f = form.current;
       if (!f) return;
       for (const [name, value] of Object.entries(detail)) {
+        // Guests is shared with the cart (it prices per-guest catering), so it goes through the cart.
+        if (name === "guests") {
+          if (value) setGuests(Number(value));
+          continue;
+        }
         const el = f.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null;
         if (el && value) el.value = value;
       }
@@ -44,7 +51,7 @@ export function InquiryForm({
     };
     window.addEventListener(PREFILL_EVENT, onPrefill);
     return () => window.removeEventListener(PREFILL_EVENT, onPrefill);
-  }, []);
+  }, [setGuests]);
 
   useEffect(() => {
     if (state.status === "fallback") window.location.href = state.mailto;
@@ -165,7 +172,18 @@ export function InquiryForm({
               </label>
               <label className="block text-sm" htmlFor="f-guests">
                 Estimated guests *
-                <input {...fieldProps("guests")} required type="number" min={1} max={5000} inputMode="numeric" className={input} placeholder="150" />
+                <input
+                  {...fieldProps("guests")}
+                  required
+                  type="number"
+                  min={1}
+                  max={5000}
+                  inputMode="numeric"
+                  className={input}
+                  placeholder="150"
+                  value={cart.guests ?? ""}
+                  onChange={(e) => setGuests(e.target.value ? Number(e.target.value) : null)}
+                />
                 <Err name="guests" />
               </label>
               <label className="block text-sm" htmlFor="f-date">
@@ -178,7 +196,7 @@ export function InquiryForm({
                 <input {...fieldProps("altDate")} type="date" min={today} className={input} />
                 <Err name="altDate" />
               </label>
-              <label className="block text-sm" htmlFor="f-budget">
+              <label className="block text-sm sm:col-span-2" htmlFor="f-budget">
                 Budget range
                 <select {...fieldProps("budget")} defaultValue="" className={input}>
                   <option value="">Select a range</option>
@@ -187,17 +205,38 @@ export function InquiryForm({
                   ))}
                 </select>
               </label>
-              <label className="block text-sm" htmlFor="f-packageId">
-                Package of interest
-                <select {...fieldProps("packageId")} defaultValue="" className={input}>
-                  <option value="">Not sure yet</option>
-                  {packages.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <div className="sm:col-span-2">
+                <input type="hidden" name="cart" value={JSON.stringify(cart.lines)} />
+                <p className="text-sm">Your selections</p>
+                {cart.items.length ? (
+                  <div className="mt-1.5 rounded-xl border border-ink/15 bg-white/80 p-3.5">
+                    <ul className="space-y-1.5 text-sm">
+                      {cart.items.map((i) => (
+                        <li key={i.id} className="flex justify-between gap-3">
+                          <span className="min-w-0">
+                            {i.name} <span className="text-xs text-muted">· {i.provider}</span>
+                          </span>
+                          <span className="shrink-0 tabular-nums text-muted">{i.amount ? peso(i.amount) : "—"}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-3 flex items-center justify-between gap-3 border-t border-ink/10 pt-3">
+                      <button type="button" onClick={() => cart.setOpen(true)} className="min-h-11 text-sm text-terracotta-deep underline underline-offset-4">
+                        Review or change
+                      </button>
+                      <span className="text-sm">
+                        Estimate <strong className="font-serif text-lg font-normal tabular-nums">{peso(cart.total)}</strong>
+                      </span>
+                    </div>
+                  </div>
+                ) : (
+                  <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-dashed border-ink/20 p-3.5 text-sm text-muted">
+                    <ShoppingBag className="size-4 shrink-0" aria-hidden />
+                    Want an estimate? Add a package, catering or suppliers.
+                    <a href="#packages" className="text-terracotta-deep underline underline-offset-4">See packages</a>
+                  </p>
+                )}
+              </div>
               <fieldset className="sm:col-span-2">
                 <legend className="text-sm">Best way to reach you</legend>
                 <div className="mt-2 flex flex-wrap gap-2">

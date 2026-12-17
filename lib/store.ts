@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { defaultContent } from "@/content/site";
 import type { SiteContent } from "./content-schema";
 import type { Inquiry } from "./validators";
+import type { Selection } from "./offers";
 import { demoInquiries } from "./demo-inquiries";
 
 /**
@@ -53,7 +54,10 @@ export async function getContent(): Promise<SiteContent> {
 export const INQUIRY_STATUSES = ["new", "contacted", "booked", "closed"] as const;
 export type InquiryStatus = (typeof INQUIRY_STATUSES)[number];
 
-export type InquiryRecord = Inquiry & {
+export type InquiryRecord = Omit<Inquiry, "cart"> & {
+  /** Packages and suppliers the client added on the website, priced when they sent the inquiry. */
+  selections?: Selection[];
+  estimate?: number;
   id: string;
   createdAt: string;
   updatedAt: string;
@@ -70,7 +74,7 @@ export async function getInquiry(id: string) {
   return (await listInquiries()).find((i) => i.id === id) ?? null;
 }
 
-export async function addInquiry(data: Inquiry): Promise<InquiryRecord> {
+export async function addInquiry(data: Omit<InquiryRecord, "id" | "createdAt" | "updatedAt" | "status" | "notes">): Promise<InquiryRecord> {
   const now = new Date().toISOString();
   const record: InquiryRecord = { ...data, id: randomUUID(), createdAt: now, updatedAt: now, status: "new", notes: "" };
   await mutateJson<InquiryRecord[]>("inquiries.json", demoInquiries(), (all) => ({ next: [...all, record] }));

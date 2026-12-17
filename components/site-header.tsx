@@ -5,6 +5,7 @@ import { Menu, X, MessageCircle, Phone } from "lucide-react";
 import type { SiteContent } from "@/lib/content-schema";
 import { btn } from "./ui";
 import { Logo } from "./logo";
+import { CartButton } from "./cart/cart-drawer";
 
 export function SiteHeader({ business, nav }: { business: SiteContent["business"]; nav: SiteContent["nav"] }) {
   const [scrolled, setScrolled] = useState(false);
@@ -59,6 +60,7 @@ export function SiteHeader({ business, nav }: { business: SiteContent["business"
               Check your date
             </a>
           </span>
+          <CartButton />
           <button
             type="button"
             className="grid size-11 place-items-center rounded-full lg:hidden"
