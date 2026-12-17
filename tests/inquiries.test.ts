@@ -56,6 +56,8 @@ test("demo inquiries stay fresh relative to today", async () => {
   const now = new Date("2027-03-01T02:00:00Z"); // 10:00 in Manila
   const all = demoInquiries(now);
   assert.equal(new Set(all.map((i) => i.id)).size, all.length);
+  const { z } = await import("zod");
+  assert.ok(all.every((i) => z.string().uuid().safeParse(i.id).success), "ids must pass the UUID check in the admin actions");
   assert.ok(all.every((i) => /^\d{4}-\d{2}-\d{2}$/.test(i.date) && i.createdAt <= now.toISOString()));
   const booked = all.filter((i) => i.status === "booked");
   assert.ok(booked.some((i) => i.date >= "2027-03-01") && booked.some((i) => i.date < "2027-03-01"), "upcoming and past bookings");
