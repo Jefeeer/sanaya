@@ -110,6 +110,8 @@ export const contentSchema = z.object({
     heading: headingSchema,
     note: optionalText(240),
   }),
+  /** Options and prices: lib/offers.ts. */
+  builder: z.object({ heading: headingSchema }),
   whySanaya: z.object({
     heading: headingSchema,
     items: z

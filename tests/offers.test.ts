@@ -56,3 +56,14 @@ test("cart JSON from the browser is parsed defensively", () => {
   assert.deepEqual(parseCartLines('{"id":"opal"}'), []);
   assert.deepEqual(parseCartLines(""), []);
 });
+
+test("Event Builder preferences: priced in the quote, one per category, kept in the cart", () => {
+  assert.deepEqual(priceLine(offer("style-garden"), undefined, 100), { amount: 0, detail: "Priced in your quote" });
+  assert.equal(priceLine(offer("chairs-tiffany"), undefined, 100).detail, "Included with Sanaya catering");
+  const { items, total } = resolveCart([{ id: "style-garden" }, { id: "style-modern" }, { id: "chairs-ghost" }, { id: "motif-sage" }, { id: "opal" }], 100);
+  assert.deepEqual(
+    items.map((i) => i.id),
+    ["opal", "style-modern", "chairs-ghost", "motif-sage"],
+  );
+  assert.equal(total, 70_000);
+});

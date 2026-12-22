@@ -71,6 +71,9 @@ export function CartDrawer() {
               <ShoppingBag className="mx-auto size-8 text-ink/25" aria-hidden />
               <p className="mt-3 text-sm text-muted">Add a venue package, catering or partner suppliers to see an estimate.</p>
               <div className="mt-5 flex flex-wrap justify-center gap-2">
+                <button type="button" onClick={() => goTo("builder")} className="min-h-11 rounded-full bg-moss px-5 text-sm text-cream hover:bg-moss-deep">
+                  Build your event
+                </button>
                 <button type="button" onClick={() => goTo("packages")} className="min-h-11 rounded-full border border-ink/20 px-5 text-sm hover:bg-ink hover:text-cream">
                   Packages
                 </button>
@@ -189,7 +192,8 @@ export function CartBar() {
     <button
       type="button"
       onClick={() => cart.setOpen(true)}
-      className="fixed bottom-6 right-6 z-40 hidden items-center gap-3 rounded-full bg-night py-2.5 pl-3 pr-5 text-sm text-cream shadow-2xl transition hover:-translate-y-0.5 lg:inline-flex animate-[fade-in_.3s_ease]"
+      // Hidden while the Event Builder (which has its own total bar) is on screen: it sets data-builder on <html>.
+      className="fixed bottom-6 right-6 z-40 hidden items-center gap-3 rounded-full bg-night py-2.5 pl-3 pr-5 text-sm text-cream shadow-2xl transition hover:-translate-y-0.5 lg:inline-flex lg:[[data-builder=in]_&]:hidden animate-[fade-in_.3s_ease]"
     >
       <span className="grid size-9 place-items-center rounded-full bg-terracotta">
         <ShoppingBag className="size-4" aria-hidden />

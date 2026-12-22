@@ -8,7 +8,9 @@
 export type Price =
   | { type: "fixed"; amount: number }
   | { type: "perGuest"; amount: number }
-  | { type: "tiers"; unit: "guests" | "cups"; tiers: { qty: number; amount: number }[]; extraPerGuest?: number };
+  | { type: "tiers"; unit: "guests" | "cups"; tiers: { qty: number; amount: number }[]; extraPerGuest?: number }
+  /** A preference with no list price yet (style, chairs, motif): Sanaya prices it in the quote. */
+  | { type: "quote"; note: string };
 
 export type Offer = {
   id: string;
@@ -18,9 +20,11 @@ export type Offer = {
   highlights: string[];
   includes: { title?: string; items: string[] }[];
   featured?: boolean;
+  /** Colours shown on the Event Builder tile (styles and motifs). */
+  swatch?: string[];
 };
 
-export type CategoryId = "venue" | "catering" | "photo" | "photoAddOns" | "coffee" | "bar";
+export type CategoryId = "venue" | "style" | "chairs" | "motif" | "catering" | "photo" | "photoAddOns" | "coffee" | "bar";
 
 export type Category = {
   id: CategoryId;
@@ -46,6 +50,17 @@ const barTiers = (for50: number, for100: number): Price => ({
   ],
 });
 const addOn = (id: string, name: string, amount: number): Offer => ({ id, name, tagline: "", price: fixed(amount), highlights: [], includes: [] });
+
+const inQuote: Price = { type: "quote", note: "Priced in your quote" };
+const pref = (id: string, name: string, tagline: string, swatch?: string[], price: Price = inQuote): Offer => ({
+  id,
+  name,
+  tagline,
+  price,
+  highlights: [],
+  includes: [],
+  ...(swatch ? { swatch } : {}),
+});
 
 const cateringStyling = ["Stage backdrop", "Buffet setup", "Table napkins", "Round tables for guests", "Rectangular table for VIPs"];
 
@@ -131,6 +146,44 @@ export const CATEGORIES: Category[] = [
           },
         ],
       },
+    ],
+  },
+  // TODO(owner): confirm these styles, chairs and motifs, and give prices for any that cost extra.
+  {
+    id: "style",
+    title: "Venue style",
+    provider: "Sanaya Events Place",
+    pick: "one",
+    offers: [
+      pref("style-garden", "Garden romance", "Greenery, soft florals and warm string lights", ["#5f7a52", "#e9efe1", "#f3e3c3"]),
+      pref("style-classic", "Classic elegance", "White linens, candles and crystal touches", ["#f7f3ec", "#d9c7a1", "#2b2b2b"]),
+      pref("style-rustic", "Rustic warmth", "Wood, dried flowers and earthy tones", ["#8a5a3b", "#d8bf9f", "#efe4d3"]),
+      pref("style-modern", "Modern minimal", "Clean lines, neutral tones and statement lighting", ["#1f2320", "#c9c4ba", "#ffffff"]),
+    ],
+  },
+  {
+    id: "chairs",
+    title: "Chairs",
+    provider: "Sanaya Events Place",
+    pick: "one",
+    offers: [
+      pref("chairs-tiffany", "Tiffany chairs", "The classic, with seat cushions", undefined, { type: "quote", note: "Included with Sanaya catering" }),
+      pref("chairs-crossback", "Crossback wooden chairs", "Natural wood for a garden or rustic look"),
+      pref("chairs-ghost", "Ghost chairs", "Clear acrylic, light and modern"),
+      pref("chairs-phoenix", "Phoenix chairs", "Elegant backs, often used for VIP tables"),
+    ],
+  },
+  {
+    id: "motif",
+    title: "Colour motif",
+    provider: "Sanaya Events Place",
+    pick: "one",
+    offers: [
+      pref("motif-sage", "Sage & cream", "Fresh and calm", ["#a7b49e", "#f7f3ec", "#3f4f3a"]),
+      pref("motif-blush", "Blush & gold", "Soft and romantic", ["#e8c4bf", "#b8975a", "#fbf3ef"]),
+      pref("motif-dusty-blue", "Dusty blue & white", "Cool and airy", ["#8aa1b8", "#ffffff", "#d6dee6"]),
+      pref("motif-burgundy", "Burgundy & champagne", "Rich and formal", ["#6d1f2b", "#e5d3b3", "#2b1a1c"]),
+      pref("motif-earth", "Earth tones", "Terracotta, olive and sand", ["#c0754d", "#7d7a4f", "#e6d6bd"]),
     ],
   },
   {
@@ -429,6 +482,7 @@ export function suggestTier(price: Extract<Price, { type: "tiers" }>, guests: nu
 export function priceLine(offer: Offer, qty: number | undefined, guests: number | null): { amount: number; detail: string; qty?: number } {
   const p = offer.price;
   if (p.type === "fixed") return { amount: p.amount, detail: "" };
+  if (p.type === "quote") return { amount: 0, detail: p.note };
   if (p.type === "perGuest") {
     return guests ? { amount: p.amount * guests, detail: `${guests} guests × ${peso(p.amount)}` } : { amount: 0, detail: `${peso(p.amount)} per guest` };
   }

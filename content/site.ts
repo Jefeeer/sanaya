@@ -71,6 +71,7 @@ export const defaultContent: SiteContent = {
     { label: "Menu", href: "#menu" },
     { label: "Packages", href: "#packages" },
     { label: "Suppliers", href: "#suppliers" },
+    { label: "Build your event", href: "#builder" },
     { label: "Gallery", href: "#gallery" },
     { label: "FAQ", href: "#faq" },
   ],
@@ -177,6 +178,14 @@ export const defaultContent: SiteContent = {
       intro: "Add them to your event here and we will coordinate them with you, from the food tasting to the last song.",
     },
     note: "Crew meals for supplier teams are ₱200–220 per meal and quoted separately.",
+  },
+
+  builder: {
+    heading: {
+      eyebrow: "Build your event",
+      title: "Plan your celebration, one choice at a time.",
+      intro: "Pick your venue, style, chairs, food and suppliers, and watch your estimate update as you go. Nothing is booked until we confirm with you.",
+    },
   },
 
   // Only confirmed points. TODO(owner): confirm or add parking, backup power, styling support, etc.

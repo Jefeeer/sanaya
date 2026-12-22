@@ -232,8 +232,8 @@ export function InquiryForm({
                 ) : (
                   <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-dashed border-ink/20 p-3.5 text-sm text-muted">
                     <ShoppingBag className="size-4 shrink-0" aria-hidden />
-                    Want an estimate? Add a package, catering or suppliers.
-                    <a href="#packages" className="text-terracotta-deep underline underline-offset-4">See packages</a>
+                    Want an estimate? Build your event or add a package.
+                    <a href="#builder" className="text-terracotta-deep underline underline-offset-4">Build your event</a>
                   </p>
                 )}
               </div>

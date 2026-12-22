@@ -10,6 +10,7 @@ import { Packages } from "@/components/sections/packages";
 import { Suppliers } from "@/components/sections/suppliers";
 import { WhySanaya } from "@/components/sections/why-sanaya";
 import { Gallery } from "@/components/sections/gallery";
+import { EventBuilder } from "@/components/sections/event-builder";
 import { Faq } from "@/components/sections/faq";
 import { InquiryForm } from "@/components/sections/inquiry-form";
 import { Location } from "@/components/sections/location";
@@ -29,6 +30,7 @@ export default async function Home() {
         <Packages section={c.packages} />
         <Suppliers section={c.suppliers} />
         <Gallery section={c.gallery} business={business} />
+        <EventBuilder section={c.builder} />
         {/* TODO(owner): add a testimonials carousel once real reviews (with permission) are available */}
         <InquiryForm section={c.inquiry} business={business} steps={c.bookingSteps.items} />
         <Faq section={c.faq} business={business} />
