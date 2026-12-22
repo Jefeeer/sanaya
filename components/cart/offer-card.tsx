@@ -82,7 +82,7 @@ export function OfferCard({ offer, badge }: { offer: Offer; badge?: string }) {
   );
 }
 
-function TierPicker({ offer, value, onChange, dark }: { offer: Offer; value: number; onChange: (qty: number) => void; dark?: boolean }) {
+export function TierPicker({ offer, value, onChange, dark }: { offer: Offer; value: number; onChange: (qty: number) => void; dark?: boolean }) {
   if (offer.price.type !== "tiers") return null;
   const { tiers, unit } = offer.price;
   const label = unit === "cups" ? "Cups" : "Guests";

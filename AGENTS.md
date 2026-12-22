@@ -12,7 +12,7 @@ Zod 4, lucide-react icons, motion. Run `npm run typecheck` and `npm test` before
 
 - Fonts: **Bodoni Moda** (headings, `font-serif`) + **Hanken Grotesk** (body, `font-sans`), set in `app/layout.tsx`.
   Avoid AI-default looks: no Inter/Fraunces/Playfair, no coloured accent word in every headline.
-- Landing page order follows how clients decide: hero → why → events → spaces → menu → packages → suppliers → gallery → event builder → inquire (with booking steps) → FAQ → map.
+- Landing page order follows how clients decide: hero → why → events → spaces → menu → packages → suppliers → gallery → inquire (with booking steps) → FAQ → map.
 - Admin: dark sidebar on desktop, top bar + bottom tab bar on phones. Shared pieces in `components/admin/ui.tsx`
   (`card`, `PageHeader`, `Avatar`, `DateTile`, `EmptyState`, `pill`). Status colours in `components/admin-inquiries/status-badge.tsx`.
 - Check admin and site at 360, 390, 768, 1024 and 1440: no sideways scroll, tap targets ≥ 44px.
@@ -28,9 +28,11 @@ Zod 4, lucide-react icons, motion. Run `npm run typecheck` and `npm test` before
   owner's 2026 price sheets, plus the pricing rules. The cart (`components/cart/`, saved in localStorage) sends only ids
   and tiers; `submitInquiry` re-prices with `resolveCart` and stores `selections` + `estimate` on the inquiry.
   Tested by `tests/offers.test.ts`. Keep it import-free.
-- Event Builder (`components/sections/event-builder.tsx`, `#builder`): kiosk-style 7-step planner over the same cart.
-  Venue style, chairs and colour motif are `offers.ts` categories priced `{ type: "quote" }` (no list price yet,
-  `TODO(owner)`). Event type, date and step are kept in localStorage (`sanaya:builder:v1`); "Send" prefills the inquiry form.
+- Kiosk (`/customize`, `components/sections/event-builder.tsx`): start screen (`components/kiosk/kiosk-choices.tsx`, also at the top
+  of Packages), then `?view=wedding` (7 steps) or `?view=all` (every option), over the same cart. A tile opens its details first;
+  "Add to my event" is in that sheet. `components/kiosk/scene.tsx` draws the room from the picked offer ids: a new style or chair in
+  `offers.ts` needs a drawing there. Style, chairs and motif are priced `{ type: "quote" }` (`TODO(owner)`). Event type, date and
+  step are kept in localStorage (`sanaya:builder:v1`); "Send" prefills the inquiry form, which is also on this page.
 - Pure helpers in `components/admin-inquiries/inquiry-utils.ts` are tested by `tests/inquiries.test.ts`
   (`node --experimental-strip-types --test`), so keep them free of `@/` imports and Next APIs.
 

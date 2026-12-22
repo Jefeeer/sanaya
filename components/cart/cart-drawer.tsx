@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { ArrowRight, ShoppingBag, Trash2, X } from "lucide-react";
 import { CATEGORIES, RESERVATION_FEE, findOffer, peso, priceLine } from "@/lib/offers";
 import { useCart } from "./cart-context";
@@ -25,7 +26,9 @@ export function CartDrawer() {
 
   const goTo = (hash: string) => {
     cart.setOpen(false);
-    document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
+    const section = document.getElementById(hash);
+    if (section) section.scrollIntoView({ behavior: "smooth" });
+    else window.location.href = `/#${hash}`; // e.g. "Packages" from the /customize page
   };
 
   return (
@@ -71,9 +74,9 @@ export function CartDrawer() {
               <ShoppingBag className="mx-auto size-8 text-ink/25" aria-hidden />
               <p className="mt-3 text-sm text-muted">Add a venue package, catering or partner suppliers to see an estimate.</p>
               <div className="mt-5 flex flex-wrap justify-center gap-2">
-                <button type="button" onClick={() => goTo("builder")} className="min-h-11 rounded-full bg-moss px-5 text-sm text-cream hover:bg-moss-deep">
-                  Build your event
-                </button>
+                <Link href="/customize" onClick={() => cart.setOpen(false)} className="inline-flex min-h-11 items-center rounded-full bg-moss px-5 text-sm text-cream hover:bg-moss-deep">
+                  Customize your event
+                </Link>
                 <button type="button" onClick={() => goTo("packages")} className="min-h-11 rounded-full border border-ink/20 px-5 text-sm hover:bg-ink hover:text-cream">
                   Packages
                 </button>

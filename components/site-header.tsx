@@ -7,7 +7,8 @@ import { btn } from "./ui";
 import { Logo } from "./logo";
 import { CartButton } from "./cart/cart-drawer";
 
-export function SiteHeader({ business, nav }: { business: SiteContent["business"]; nav: SiteContent["nav"] }) {
+/** overHero: starts transparent with white text, for pages that open on a full-width photo. */
+export function SiteHeader({ business, nav, overHero = true }: { business: SiteContent["business"]; nav: SiteContent["nav"]; overHero?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -29,7 +30,7 @@ export function SiteHeader({ business, nav }: { business: SiteContent["business"
     };
   }, [open]);
 
-  const solid = scrolled || open;
+  const solid = !overHero || scrolled || open;
 
   return (
     <header
@@ -38,7 +39,7 @@ export function SiteHeader({ business, nav }: { business: SiteContent["business"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:h-[72px]">
-        <a href="#top" className="shrink-0" aria-label={`${business.name} — back to top`}>
+        <a href="/#top" className="shrink-0" aria-label={`${business.name} home`}>
           <Logo tone={solid ? "dark" : "light"} preload className="h-10 w-auto lg:h-11" />
         </a>
 

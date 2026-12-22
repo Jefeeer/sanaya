@@ -4,6 +4,7 @@ import { CalendarCheck } from "lucide-react";
 import { CATEGORIES } from "@/lib/offers";
 import type { SiteContent } from "@/lib/content-schema";
 import { OfferCard } from "../cart/offer-card";
+import { KioskChoices } from "../kiosk/kiosk-choices";
 import { Reveal } from "../reveal";
 import { SectionHeading } from "../ui";
 
@@ -15,6 +16,10 @@ export function Packages({ section }: { section: SiteContent["packages"] }) {
   return (
     <section id="packages" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
       <SectionHeading align="center" heading={section.heading} />
+
+      <Reveal className="mt-12">
+        <KioskChoices />
+      </Reveal>
 
       <h3 className="sr-only">{venue.title}</h3>
       <ul className="mx-auto mt-14 grid max-w-5xl items-stretch gap-6 md:grid-cols-2">

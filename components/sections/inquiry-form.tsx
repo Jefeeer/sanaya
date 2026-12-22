@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { startTransition, useActionState, useEffect, useRef } from "react";
 import { Phone, MessageCircle, Mail, Send, Loader2, AlertCircle, ShoppingBag } from "lucide-react";
 import { submitInquiry, type InquiryState } from "@/app/actions/inquiry";
@@ -232,8 +233,8 @@ export function InquiryForm({
                 ) : (
                   <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-dashed border-ink/20 p-3.5 text-sm text-muted">
                     <ShoppingBag className="size-4 shrink-0" aria-hidden />
-                    Want an estimate? Build your event or add a package.
-                    <a href="#builder" className="text-terracotta-deep underline underline-offset-4">Build your event</a>
+                    Want an estimate?
+                    <Link href="/customize" className="text-terracotta-deep underline underline-offset-4">Customize your event</Link>
                   </p>
                 )}
               </div>

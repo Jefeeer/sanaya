@@ -478,6 +478,15 @@ export function suggestTier(price: Extract<Price, { type: "tiers" }>, guests: nu
   return (price.tiers.find((t) => t.qty >= guests) ?? price.tiers[price.tiers.length - 1]).qty;
 }
 
+/** Short list price for a tile or menu line. */
+export function priceLabel(o: Offer) {
+  const p = o.price;
+  if (p.type === "fixed") return peso(p.amount);
+  if (p.type === "perGuest") return `${peso(p.amount)} / guest`;
+  if (p.type === "tiers") return `from ${peso(p.tiers[0].amount)}`;
+  return p.note;
+}
+
 /** Price of one offer. Per-guest prices need a guest count; without one the amount is 0 and the detail says so. */
 export function priceLine(offer: Offer, qty: number | undefined, guests: number | null): { amount: number; detail: string; qty?: number } {
   const p = offer.price;

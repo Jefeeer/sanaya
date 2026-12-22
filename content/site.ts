@@ -66,14 +66,14 @@ export const defaultContent: SiteContent = {
   },
 
   nav: [
-    { label: "Events", href: "#events" },
-    { label: "Spaces", href: "#spaces" },
-    { label: "Menu", href: "#menu" },
-    { label: "Packages", href: "#packages" },
-    { label: "Suppliers", href: "#suppliers" },
-    { label: "Build your event", href: "#builder" },
-    { label: "Gallery", href: "#gallery" },
-    { label: "FAQ", href: "#faq" },
+    { label: "Events", href: "/#events" },
+    { label: "Spaces", href: "/#spaces" },
+    { label: "Menu", href: "/#menu" },
+    { label: "Packages", href: "/#packages" },
+    { label: "Suppliers", href: "/#suppliers" },
+    { label: "Customize", href: "/customize" },
+    { label: "Gallery", href: "/#gallery" },
+    { label: "FAQ", href: "/#faq" },
   ],
 
   hero: {
