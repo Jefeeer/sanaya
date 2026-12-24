@@ -1,6 +1,6 @@
-# Sanaya Events Place — landing page
+# Sanaya Catering website
 
-Single-page marketing site for Sanaya Events Place (Tagaytay City), built to turn visitors into booking inquiries.
+Landing page and event-building kiosk (`/customize`) for Sanaya Catering and its venue, Sanaya Events Place (Tagaytay City), built to turn visitors into booking inquiries.
 
 Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Motion · Lenis smooth scroll · Zod · Vercel Analytics. One typeface: Jost.
 

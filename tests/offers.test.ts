@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { findOffer, parseCartLines, priceLine, resolveCart, suggestTier } from "../lib/offers.ts";
+import { CATEGORIES, SETS, findOffer, parseCartLines, priceLine, resolveCart, suggestTier } from "../lib/offers.ts";
 
 const offer = (id: string) => findOffer(id)!.offer;
 
@@ -41,7 +41,7 @@ test("cart: one per category, add-ons stack, junk is dropped, total adds up", ()
   );
   assert.deepEqual(
     items.map((i) => i.id),
-    ["garnet", "amethyst", "memoir-reels", "memoir-standee", "bar-classic"],
+    ["amethyst", "garnet", "memoir-reels", "memoir-standee", "bar-classic"],
   );
   assert.equal(total, 435_000 + 134_900 + 15_000 + 8_000 + 35_000);
 });
@@ -66,4 +66,14 @@ test("Event Builder preferences: priced in the quote, one per category, kept in 
     ["opal", "style-modern", "chairs-ghost", "motif-sage"],
   );
   assert.equal(total, 70_000);
+});
+
+test("ready-made sets: every id exists, one per category, and the total is the sum of its parts", () => {
+  for (const set of SETS) assert.equal(resolveCart(set.ids.map((id) => ({ id })), 100).items.length, set.ids.length, set.id);
+  const simple = resolveCart(SETS[0].ids.map((id) => ({ id })), 100);
+  assert.equal(simple.total, 119_900 + 70_000);
+});
+
+test("sample suppliers never add an invented price", () => {
+  for (const c of CATEGORIES.filter((c) => c.sample)) for (const o of c.offers) assert.equal(o.price.type, "quote", o.id);
 });

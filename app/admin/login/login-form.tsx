@@ -24,7 +24,7 @@ export function LoginForm() {
       </label>
       <button
         disabled={pending}
-        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-moss px-5 text-sm font-medium text-cream transition hover:bg-moss-deep disabled:opacity-70"
+        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-leaf px-5 text-sm font-medium text-paper transition hover:bg-leaf-deep disabled:opacity-70"
       >
         {pending ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <LogIn className="size-4" aria-hidden />}
         Sign in

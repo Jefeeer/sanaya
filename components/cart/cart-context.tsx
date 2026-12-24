@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, use, useEffect, useMemo, useState } from "react";
-import { findOffer, parseCartLines, resolveCart, type CartLine, type Selection } from "@/lib/offers";
+import { TO_QUOTE, findOffer, parseCartLines, resolveCart, type CartLine, type Selection } from "@/lib/offers";
 
 type Stored = { lines: CartLine[]; guests: number | null };
 
@@ -10,11 +10,17 @@ type Cart = {
   guests: number | null;
   items: Selection[];
   total: number;
+  /** Picks that still need a price from Sanaya, so the total does not include them. */
+  toQuote: number;
+  /** False until the saved cart has been read from this browser. */
+  ready: boolean;
   open: boolean;
   setOpen: (open: boolean) => void;
   has: (id: string) => boolean;
   qtyOf: (id: string) => number | undefined;
   add: (id: string, qty?: number) => void;
+  /** Replace everything with a ready-made set. */
+  load: (ids: string[]) => void;
   remove: (id: string) => void;
   setQty: (id: string, qty: number) => void;
   setGuests: (guests: number | null) => void;
@@ -63,18 +69,21 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       guests: state.guests,
       items,
       total,
+      toQuote: items.filter((i) => i.detail === TO_QUOTE).length,
+      ready: loaded,
       open,
       setOpen,
       has: (id) => state.lines.some((l) => l.id === id),
       qtyOf: (id) => state.lines.find((l) => l.id === id)?.qty,
       // Venue, catering, photo package, coffee and bar are one-per-event: a new pick replaces the old one.
       add: (id, qty) => setState((s) => ({ ...s, lines: [...s.lines.filter((l) => !sameSlot(id, l.id)), qty ? { id, qty } : { id }] })),
+      load: (ids) => setState((s) => ({ ...s, lines: ids.map((id) => ({ id })) })),
       remove: (id) => setState((s) => ({ ...s, lines: s.lines.filter((l) => l.id !== id) })),
       setQty: (id, qty) => setState((s) => ({ ...s, lines: s.lines.map((l) => (l.id === id ? { id, qty } : l)) })),
       setGuests: (guests) => setState((s) => ({ ...s, guests: guests && guests > 0 ? Math.min(Math.round(guests), 5000) : null })),
       clear: () => setState({ lines: [], guests: null }),
     };
-  }, [state, open]);
+  }, [state, open, loaded]);
 
   return <CartContext value={cart}>{children}</CartContext>;
 }

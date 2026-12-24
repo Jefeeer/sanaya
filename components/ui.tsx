@@ -1,42 +1,20 @@
 import { Reveal } from "./reveal";
 import type { Heading } from "@/lib/content-schema";
 
+const base = "inline-flex min-h-12 items-center justify-center gap-2 rounded-sm px-6 py-3 text-base font-semibold transition-colors duration-200";
 export const btn = {
-  primary:
-    "inline-flex items-center justify-center gap-2 rounded-full bg-terracotta px-6 py-3.5 text-sm font-medium text-white shadow-[0_10px_30px_-12px_rgba(166,93,55,.8)] transition duration-300 hover:-translate-y-0.5 hover:bg-terracotta-deep",
-  ghostLight:
-    "inline-flex items-center justify-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3.5 text-sm font-medium text-white backdrop-blur transition duration-300 hover:bg-white/20",
-  outline:
-    "inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 px-6 py-3.5 text-sm font-medium text-ink transition duration-300 hover:border-ink hover:bg-ink hover:text-cream",
+  primary: `${base} bg-leaf text-white hover:bg-leaf-deep`,
+  dark: `${base} bg-ink text-paper hover:bg-leaf-deep`,
+  outline: `${base} border border-ink/30 text-ink hover:border-ink hover:bg-ink hover:text-paper`,
+  light: `${base} bg-paper text-ink hover:bg-marigold`,
+  outlineLight: `${base} border border-paper/50 text-paper hover:bg-paper hover:text-ink`,
 };
 
-/** Renders "plain *accent* plain": words between asterisks become the accent italic. */
-export function Emph({ text, className }: { text: string; className?: string }) {
-  return text.split(/\*([^*]+)\*/).map((part, i) => (i % 2 ? <em key={i} className={className}>{part}</em> : part));
-}
-
-export function SectionHeading({
-  heading,
-  showIntro = true,
-  align = "left",
-  tone = "light",
-}: {
-  heading: Heading;
-  showIntro?: boolean;
-  align?: "left" | "center";
-  tone?: "light" | "dark";
-}) {
-  const { eyebrow, title, intro } = heading;
-  const center = align === "center";
+export function SectionHeading({ heading, tone = "light" }: { heading: Heading; tone?: "light" | "dark" }) {
   return (
-    <Reveal className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <p className={`eyebrow flex items-center gap-3 ${center ? "justify-center" : ""} ${tone === "dark" ? "text-gold" : "text-terracotta-deep"}`}>
-        {eyebrow}
-      </p>
-      <h2 className={`mt-5 text-title font-light ${tone === "dark" ? "text-cream" : "text-ink"}`}>
-        <Emph text={title} />
-      </h2>
-      {showIntro && intro && <p className={`mt-5 max-w-xl text-base leading-relaxed sm:text-[1.05rem] ${tone === "dark" ? "text-cream/75" : "text-muted"}`}>{intro}</p>}
+    <Reveal className="max-w-3xl">
+      <h2 className={`text-title ${tone === "dark" ? "text-paper" : "text-ink"}`}>{heading.title}</h2>
+      {heading.intro && <p className={`mt-4 max-w-xl text-lg leading-relaxed ${tone === "dark" ? "text-paper/80" : "text-muted"}`}>{heading.intro}</p>}
     </Reveal>
   );
 }

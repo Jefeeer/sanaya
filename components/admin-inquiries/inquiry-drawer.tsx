@@ -79,7 +79,7 @@ function InquiryDrawer({ title, fullHref, onClose, children }: { title: string; 
       <div
         ref={panel}
         tabIndex={-1}
-        className="absolute inset-y-0 right-0 flex w-full animate-[drawer-in_.32s_var(--ease-soft)] flex-col bg-[#f4f1ea] shadow-[-30px_0_80px_-30px_rgba(26,32,24,.5)] outline-none sm:w-[min(640px,92vw)] sm:rounded-l-3xl"
+        className="absolute inset-y-0 right-0 flex w-full animate-[drawer-in_.32s_var(--ease-soft)] flex-col bg-[#f3f5f0] shadow-[-30px_0_80px_-30px_rgba(26,32,24,.5)] outline-none sm:w-[min(640px,92vw)] sm:rounded-l-3xl"
       >
         <div className="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-ink/[.07] px-3 sm:px-5">
           <p className="truncate pl-1 text-sm font-medium text-muted">Inquiry details</p>

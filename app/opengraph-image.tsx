@@ -1,30 +1,26 @@
 import { ImageResponse } from "next/og";
-import { siteUrl } from "@/lib/site-url";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { getContent } from "@/lib/store";
 
-export const alt = "Sanaya Events Place — weddings and events venue in Tagaytay";
+export const alt = "Sanaya Catering: catering and events venue in Tagaytay";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpengraphImage() {
-  const { business, hero } = await getContent();
-  // Relative paths need the full origin for the image renderer.
-  const src = hero.image.src.startsWith("/") ? `${siteUrl}${hero.image.src}` : hero.image.src.replace("w=1600", "w=1200");
+  const { business } = await getContent();
+  const logo = `data:image/png;base64,${(await readFile(join(process.cwd(), "public/images/logo-mark-dark.png"))).toString("base64")}`;
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#1a2018" }}>
-        <img
-          src={src}
-          alt=""
-          width={1200}
-          height={630}
-          style={{ position: "absolute", inset: 0, objectFit: "cover", opacity: 0.55 }}
-        />
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: 72, color: "#f7f3ec", width: "100%" }}>
-          <div style={{ fontSize: 22, letterSpacing: 6, textTransform: "uppercase", color: "#d9bf8c" }}>Tagaytay City · Events Place</div>
-          <div style={{ fontSize: 76, marginTop: 16, lineHeight: 1.05 }}>{business.name}</div>
-          <div style={{ fontSize: 32, marginTop: 18, fontStyle: "italic", color: "#f3d3b8" }}>{business.tagline}</div>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#eef1ea", color: "#1b2a23" }}>
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1, padding: "56px 72px" }}>
+          <div style={{ display: "flex", alignItems: "center", alignSelf: "flex-start", background: "#fbfbf8", borderRadius: 20, padding: "20px 30px" }}>
+            <img src={logo} alt="" width={240} height={59} />
+            <div style={{ fontSize: 34, marginLeft: 22 }}>Catering</div>
+          </div>
+          <div style={{ fontSize: 104, lineHeight: 1, letterSpacing: -3 }}>{business.tagline}</div>
         </div>
+        <div style={{ display: "flex", alignItems: "center", height: 110, padding: "0 72px", background: "#24503f", color: "#fbfbf8", fontSize: 32 }}>Weddings, debuts, company events and family celebrations</div>
       </div>
     ),
     size,

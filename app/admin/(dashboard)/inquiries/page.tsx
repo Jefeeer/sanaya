@@ -45,12 +45,12 @@ export default async function InquiriesPage({ searchParams }: { searchParams: Se
                     href={href(status)}
                     aria-current={active ? "page" : undefined}
                     className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-3.5 text-sm transition ${
-                      active ? "bg-night text-cream" : "text-muted hover:bg-linen/70 hover:text-ink"
+                      active ? "bg-night text-paper" : "text-muted hover:bg-mist/70 hover:text-ink"
                     }`}
                   >
                     {status !== "all" && <span aria-hidden className={`size-1.5 rounded-full ${statusStyle[status].dot}`} />}
                     {status === "all" ? "All" : statusStyle[status].label}
-                    <span className={`rounded-md px-1.5 text-xs tabular-nums ${active ? "bg-cream/15" : "bg-ink/[.05]"}`}>{counts[status]}</span>
+                    <span className={`rounded-md px-1.5 text-xs tabular-nums ${active ? "bg-paper/15" : "bg-ink/[.05]"}`}>{counts[status]}</span>
                   </Link>
                 </li>
               );
@@ -67,7 +67,7 @@ export default async function InquiriesPage({ searchParams }: { searchParams: Se
               name="q"
               type="search"
               defaultValue={query}
-              className="min-h-11 w-full rounded-xl bg-linen/50 pl-10 pr-3 text-sm outline-none ring-moss/20 transition placeholder:text-ink/40 focus:bg-white focus:ring-4"
+              className="min-h-11 w-full rounded-xl bg-mist/50 pl-10 pr-3 text-sm outline-none ring-leaf/20 transition placeholder:text-ink/40 focus:bg-white focus:ring-4"
               placeholder="Search name, email or phone"
             />
           </label>
@@ -77,7 +77,7 @@ export default async function InquiriesPage({ searchParams }: { searchParams: Se
       {query && (
         <p className="mb-4 flex flex-wrap items-center gap-2 text-sm text-muted">
           {filtered.length} result{filtered.length === 1 ? "" : "s"} for <span className="font-medium text-ink">“{query}”</span>
-          <Link href={href(validStatus, "")} className="inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-terracotta-deep hover:underline">
+          <Link href={href(validStatus, "")} className="inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-leaf-deep hover:underline">
             <X className="size-3.5" aria-hidden /> Clear
           </Link>
         </p>
@@ -96,7 +96,7 @@ export default async function InquiriesPage({ searchParams }: { searchParams: Se
             <ul className="divide-y divide-ink/[.06] sm:hidden">
               {filtered.map((i) => (
                 <li key={i.id}>
-                  <a href={openHref(i.id)} data-drawer className="flex items-start gap-3 p-4 transition active:bg-linen/50">
+                  <a href={openHref(i.id)} data-drawer className="flex items-start gap-3 p-4 transition active:bg-mist/50">
                     <Avatar name={i.name} initials={initials(i.name)} />
                     <span className="min-w-0 flex-1">
                       <span className="flex items-start justify-between gap-2">
@@ -134,7 +134,7 @@ export default async function InquiriesPage({ searchParams }: { searchParams: Se
                   {filtered.map((i) => {
                     const days = daysBetween(today, i.date);
                     return (
-                      <tr key={i.id} className="group relative transition hover:bg-linen/40">
+                      <tr key={i.id} className="group relative transition hover:bg-mist/40">
                         <td className="px-5 py-3.5">
                           <a href={openHref(i.id)} data-drawer className="flex items-center gap-3 after:absolute after:inset-0">
                             <Avatar name={i.name} initials={initials(i.name)} className="size-9 text-xs" />
@@ -147,7 +147,7 @@ export default async function InquiriesPage({ searchParams }: { searchParams: Se
                         <td className="px-4 py-3.5">{i.eventType}</td>
                         <td className="whitespace-nowrap px-4 py-3.5">
                           <span className="block">{formatEventDate(i.date)}</span>
-                          <span className={`block text-xs ${days < 0 ? "text-muted" : days <= 30 ? "font-medium text-terracotta-deep" : "text-muted"}`}>{countdownLabel(days)}</span>
+                          <span className={`block text-xs ${days < 0 ? "text-muted" : days <= 30 ? "font-medium text-leaf-deep" : "text-muted"}`}>{countdownLabel(days)}</span>
                         </td>
                         <td className="px-4 py-3.5 text-right tabular-nums">{i.guests.toLocaleString("en-PH")}</td>
                         <td className="px-4 py-3.5">

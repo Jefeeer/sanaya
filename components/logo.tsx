@@ -1,23 +1,23 @@
 import Image from "next/image";
-import headerDark from "@/public/images/logo-header-dark.png";
-import headerLight from "@/public/images/logo-header-light.png";
-import fullDark from "@/public/images/logo-full-dark.png";
-import fullLight from "@/public/images/logo-full-light.png";
+import markDark from "@/public/images/logo-mark-dark.png";
+import markLight from "@/public/images/logo-mark-light.png";
 
-// Sanaya's own logo, taken from their Facebook profile and cut onto a transparent background.
-const files = { header: { dark: headerDark, light: headerLight }, full: { dark: fullDark, light: fullLight } };
+const marks = { dark: markDark, light: markLight };
 
-export function Logo({
-  variant = "header",
-  tone = "dark",
-  className = "h-9 w-auto",
-  preload,
-}: {
-  variant?: "header" | "full";
-  tone?: "dark" | "light";
-  className?: string;
-  preload?: boolean;
-}) {
-  // Rendered at most ~180px wide; next/image serves a small WebP/AVIF instead of the 120–165 KB source PNG.
-  return <Image src={files[variant][tone]} alt="Sanaya Events Place" className={className} preload={preload} sizes="180px" quality={80} />;
+/**
+ * Sanaya's own wordmark (from their Facebook profile) with "Catering" set beneath it.
+ * TODO(owner): replace with the official Sanaya Catering logo when there is one.
+ * Sized by font-size, so set a text-* class to scale the whole lockup.
+ */
+export function Logo({ tone = "dark", className = "text-[1rem]", preload }: { tone?: "dark" | "light"; className?: string; preload?: boolean }) {
+  return (
+    <span className={`inline-flex w-[6.6em] flex-col items-stretch ${tone === "dark" ? "text-ink" : "text-paper"} ${className}`}>
+      <Image src={marks[tone]} alt="Sanaya" className="h-auto w-full" preload={preload} sizes="220px" quality={80} />
+      <span className="mt-[.3em] flex items-center gap-[.5em] leading-none">
+        <span aria-hidden className="h-px flex-1 bg-marigold" />
+        <span className="font-display text-[.72em] font-medium uppercase tracking-[.2em]">Catering</span>
+        <span aria-hidden className="h-px flex-1 bg-marigold" />
+      </span>
+    </span>
+  );
 }

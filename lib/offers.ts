@@ -1,6 +1,6 @@
 /**
- * What clients can add to their event on the landing page, with prices from the owner's 2026 price sheets:
- * Sanaya Events Place venue packages, Sanaya Catering Co., and partner suppliers Memoir Studio and Two in a Cup.
+ * Everything a client can put in their event on /customize, with prices from the owner's 2026 price sheets:
+ * Sanaya Catering, the Sanaya venue, and partner suppliers.
  * Also the pricing rules, used by the cart (estimate) and the server (which re-prices, never trusting the browser).
  * No imports, so tests can load it directly.
  */
@@ -9,7 +9,7 @@ export type Price =
   | { type: "fixed"; amount: number }
   | { type: "perGuest"; amount: number }
   | { type: "tiers"; unit: "guests" | "cups"; tiers: { qty: number; amount: number }[]; extraPerGuest?: number }
-  /** A preference with no list price yet (style, chairs, motif): Sanaya prices it in the quote. */
+  /** No list price yet (style, chairs, hosts…): Sanaya prices it in the quote. */
   | { type: "quote"; note: string };
 
 export type Offer = {
@@ -22,9 +22,13 @@ export type Offer = {
   featured?: boolean;
   /** Colours shown on the Event Builder tile (styles and motifs). */
   swatch?: string[];
+  /** A Facebook reel/video, YouTube link or /videos/*.mp4, played in the details sheet. */
+  video?: string;
+  /** Hosts: opening lines, shown by the animated sample until the host's own video is added. */
+  script?: string[];
 };
 
-export type CategoryId = "venue" | "style" | "chairs" | "motif" | "catering" | "photo" | "photoAddOns" | "coffee" | "bar";
+export type CategoryId = "catering" | "venue" | "style" | "chairs" | "motif" | "host" | "photo" | "photoAddOns" | "coffee" | "bar" | "makeup" | "coordination" | "lights";
 
 export type Category = {
   id: CategoryId;
@@ -32,6 +36,8 @@ export type Category = {
   provider: string;
   /** "one": choosing another option replaces the first (one venue package, one caterer…). */
   pick: "one" | "many";
+  /** Placeholder options, labelled as samples on the page until the owner sends the real ones. */
+  sample?: boolean;
   offers: Offer[];
 };
 
@@ -51,7 +57,9 @@ const barTiers = (for50: number, for100: number): Price => ({
 });
 const addOn = (id: string, name: string, amount: number): Offer => ({ id, name, tagline: "", price: fixed(amount), highlights: [], includes: [] });
 
-const inQuote: Price = { type: "quote", note: "Priced in your quote" };
+/** Detail on lines whose price Sanaya still has to quote. */
+export const TO_QUOTE = "Priced in your quote";
+const inQuote: Price = { type: "quote", note: TO_QUOTE };
 const pref = (id: string, name: string, tagline: string, swatch?: string[], price: Price = inQuote): Offer => ({
   id,
   name,
@@ -66,15 +74,67 @@ const cateringStyling = ["Stage backdrop", "Buffet setup", "Table napkins", "Rou
 
 export const CATEGORIES: Category[] = [
   {
+    id: "catering",
+    title: "Catering",
+    provider: "Sanaya Catering",
+    pick: "one",
+    offers: [
+      {
+        id: "spinel",
+        name: "Spinel",
+        tagline: "3 main courses: fish, chicken & pork",
+        price: { type: "perGuest", amount: 1_199 },
+        highlights: ["3 main courses, 1 pasta, 1 dessert", "Rice, purified water & juice", "7 waiters, plated service for VIPs", "Tiffany chairs & table centerpieces"],
+        includes: [
+          { title: "Food", items: ["3 main courses (fish, chicken, pork)", "1 pasta", "1 dessert", "Steamed rice", "Purified water", "1 juice drink"] },
+          { title: "Styling", items: [...cateringStyling, "Tiffany chairs for all guests", "Artificial flower centerpieces for all tables", "Table numbers"] },
+          { title: "Service", items: ["7 professional waiters", "Buffet service for guests", "Plated service for VIPs"] },
+          { title: "Also included", items: ["1 bottle of wine", "Cake table", "Gift table", "Registration table", "Ceiling treatment"] },
+        ],
+      },
+      {
+        id: "amethyst",
+        name: "Amethyst",
+        tagline: "4 main courses: fish, chicken, pork & beef",
+        featured: true,
+        price: { type: "perGuest", amount: 1_349 },
+        highlights: ["4 main courses, 1 pasta, 1 dessert", "Rice, purified water & juice", "8 waiters, plated service for VIPs", "Entrance arc & fresh flowers for the VIP table"],
+        includes: [
+          { title: "Food", items: ["4 main courses (fish, chicken, pork, beef)", "1 pasta", "1 dessert", "Steamed rice", "Purified water", "1 juice drink"] },
+          {
+            title: "Styling",
+            items: [...cateringStyling, "Tiffany chairs for all guests", "Artificial flower centerpieces for all tables", "Mixed fresh & artificial flowers for the VIP table", "Table numbers"],
+          },
+          { title: "Service", items: ["8 professional waiters", "Buffet service for guests", "Plated service for VIPs"] },
+          { title: "Also included", items: ["1 bottle of wine", "Cake table", "Gift table", "Registration table", "Entrance arc", "Ceiling treatment"] },
+        ],
+      },
+      {
+        id: "emerald",
+        name: "Emerald",
+        tagline: "5 main courses: beef, fish, chicken, pork & vegetables",
+        price: { type: "perGuest", amount: 1_499 },
+        highlights: ["5 main courses, 1 pasta, 1 dessert", "Rice, purified water & juice", "10 waiters, plated service for VIPs", "Fresh flowers on every table, Phoenix chairs for VIPs"],
+        includes: [
+          { title: "Food", items: ["5 main courses (beef, fish, chicken, pork, vegetables)", "1 pasta", "1 dessert", "Steamed rice", "Purified water", "1 juice drink"] },
+          { title: "Styling", items: [...cateringStyling, "Tiffany chairs for all guests", "Phoenix chairs for VIPs", "Fresh flowers for all tables", "Table numbers"] },
+          { title: "Service", items: ["10 professional waiters", "Buffet service for guests", "Plated service for VIPs"] },
+          { title: "Also included", items: ["1 bottle of wine", "Cake table", "Gift table", "Registration table", "Entrance arc", "Ceiling treatment"] },
+        ],
+      },
+    ],
+  },
+  {
     id: "venue",
     title: "Venue packages",
-    provider: "Sanaya Events Place",
+    provider: "Sanaya Venue",
     pick: "one",
     offers: [
       {
         id: "opal",
         name: "Opal",
         tagline: "The venue, ready for your own suppliers",
+        video: "https://www.facebook.com/reel/1395873542680824/",
         price: fixed(70_000),
         highlights: ["Air-conditioned venue, up to 150 guests", "Up to 6 hours of private use", "Stage, ceiling treatment & basic backdrop", "Tables & chairs"],
         includes: [
@@ -93,6 +153,7 @@ export const CATEGORIES: Category[] = [
         id: "garnet",
         name: "Garnet",
         tagline: "All-in: venue, catering, suppliers and a hotel stay",
+        video: "https://www.facebook.com/reel/996165376910211/",
         featured: true,
         price: {
           type: "tiers",
@@ -152,7 +213,7 @@ export const CATEGORIES: Category[] = [
   {
     id: "style",
     title: "Venue style",
-    provider: "Sanaya Events Place",
+    provider: "Sanaya Venue",
     pick: "one",
     offers: [
       pref("style-garden", "Garden romance", "Greenery, soft florals and warm string lights", ["#5f7a52", "#e9efe1", "#f3e3c3"]),
@@ -164,7 +225,7 @@ export const CATEGORIES: Category[] = [
   {
     id: "chairs",
     title: "Chairs",
-    provider: "Sanaya Events Place",
+    provider: "Sanaya Venue",
     pick: "one",
     offers: [
       pref("chairs-tiffany", "Tiffany chairs", "The classic, with seat cushions", undefined, { type: "quote", note: "Included with Sanaya catering" }),
@@ -176,7 +237,7 @@ export const CATEGORIES: Category[] = [
   {
     id: "motif",
     title: "Colour motif",
-    provider: "Sanaya Events Place",
+    provider: "Sanaya Venue",
     pick: "one",
     offers: [
       pref("motif-sage", "Sage & cream", "Fresh and calm", ["#a7b49e", "#f7f3ec", "#3f4f3a"]),
@@ -186,54 +247,40 @@ export const CATEGORIES: Category[] = [
       pref("motif-earth", "Earth tones", "Terracotta, olive and sand", ["#c0754d", "#7d7a4f", "#e6d6bd"]),
     ],
   },
+  // TODO(owner): replace these sample profiles with your real hosts: name, rate (price: fixed(…)) and video link.
   {
-    id: "catering",
-    title: "Catering",
-    provider: "Sanaya Catering Co.",
+    id: "host",
+    title: "Host / emcee",
+    provider: "Partner host",
     pick: "one",
+    sample: true,
     offers: [
       {
-        id: "spinel",
-        name: "Spinel",
-        tagline: "3 main courses: fish, chicken & pork",
-        price: { type: "perGuest", amount: 1_199 },
-        highlights: ["3 main courses, 1 pasta, 1 dessert", "Rice, purified water & juice", "7 waiters, plated service for VIPs", "Tiffany chairs & table centerpieces"],
-        includes: [
-          { title: "Food", items: ["3 main courses (fish, chicken, pork)", "1 pasta", "1 dessert", "Steamed rice", "Purified water", "1 juice drink"] },
-          { title: "Styling", items: [...cateringStyling, "Tiffany chairs for all guests", "Artificial flower centerpieces for all tables", "Table numbers"] },
-          { title: "Service", items: ["7 professional waiters", "Buffet service for guests", "Plated service for VIPs"] },
-          { title: "Also included", items: ["1 bottle of wine", "Cake table", "Gift table", "Registration table", "Ceiling treatment"] },
-        ],
+        id: "host-storyteller",
+        name: "The Storyteller",
+        tagline: "Warm and unhurried, for weddings and anniversaries",
+        price: inQuote,
+        highlights: ["Taglish, at an easy pace", "Tells the couple's story between parts of the program", "Gentle with shy families and long guest lists"],
+        includes: [{ title: "Usually covers", items: ["Program flow planned with you before the day", "Grand entrance, toasts, first dance and cake", "Cues for the band, caterer and photographers"] }],
+        script: ["Magandang gabi po sa inyong lahat!", "Tonight is about two families and one long table.", "Please raise your glasses to the couple."],
       },
       {
-        id: "amethyst",
-        name: "Amethyst",
-        tagline: "4 main courses: fish, chicken, pork & beef",
-        featured: true,
-        price: { type: "perGuest", amount: 1_349 },
-        highlights: ["4 main courses, 1 pasta, 1 dessert", "Rice, purified water & juice", "8 waiters, plated service for VIPs", "Entrance arc & fresh flowers for the VIP table"],
-        includes: [
-          { title: "Food", items: ["4 main courses (fish, chicken, pork, beef)", "1 pasta", "1 dessert", "Steamed rice", "Purified water", "1 juice drink"] },
-          {
-            title: "Styling",
-            items: [...cateringStyling, "Tiffany chairs for all guests", "Artificial flower centerpieces for all tables", "Mixed fresh & artificial flowers for the VIP table", "Table numbers"],
-          },
-          { title: "Service", items: ["8 professional waiters", "Buffet service for guests", "Plated service for VIPs"] },
-          { title: "Also included", items: ["1 bottle of wine", "Cake table", "Gift table", "Registration table", "Entrance arc", "Ceiling treatment"] },
-        ],
+        id: "host-hype",
+        name: "The Hype Host",
+        tagline: "High energy, for debuts and birthdays",
+        price: inQuote,
+        highlights: ["Games that get every table playing", "18 roses, 18 candles and surprise numbers", "Works closely with the DJ"],
+        includes: [{ title: "Usually covers", items: ["Program flow planned with you before the day", "Two or three games with a prize list", "Raffles and table contests"] }],
+        script: ["Are we ready to party, Tagaytay?", "Table seven, I can't hear you!", "Make some noise for our debutante!"],
       },
       {
-        id: "emerald",
-        name: "Emerald",
-        tagline: "5 main courses: beef, fish, chicken, pork & vegetables",
-        price: { type: "perGuest", amount: 1_499 },
-        highlights: ["5 main courses, 1 pasta, 1 dessert", "Rice, purified water & juice", "10 waiters, plated service for VIPs", "Fresh flowers on every table, Phoenix chairs for VIPs"],
-        includes: [
-          { title: "Food", items: ["5 main courses (beef, fish, chicken, pork, vegetables)", "1 pasta", "1 dessert", "Steamed rice", "Purified water", "1 juice drink"] },
-          { title: "Styling", items: [...cateringStyling, "Tiffany chairs for all guests", "Phoenix chairs for VIPs", "Fresh flowers for all tables", "Table numbers"] },
-          { title: "Service", items: ["10 professional waiters", "Buffet service for guests", "Plated service for VIPs"] },
-          { title: "Also included", items: ["1 bottle of wine", "Cake table", "Gift table", "Registration table", "Entrance arc", "Ceiling treatment"] },
-        ],
+        id: "host-classic",
+        name: "The Classic Emcee",
+        tagline: "Polished and on time, for company events",
+        price: inQuote,
+        highlights: ["English-led, formal program", "Keeps speeches and awards on schedule", "Clear introductions for guests of honour"],
+        includes: [{ title: "Usually covers", items: ["Script reviewed with your team", "Awards, speeches and acknowledgments", "Timekeeping through the whole program"] }],
+        script: ["Good evening, ladies and gentlemen.", "It is my pleasure to welcome you tonight.", "May I now call on our guest of honour."],
       },
     ],
   },
@@ -455,9 +502,54 @@ export const CATEGORIES: Category[] = [
       },
     ],
   },
+  // Names from Sanaya's December 2026 food-tasting poster. TODO(owner): confirm the names, packages, rates and videos.
+  {
+    id: "makeup",
+    title: "Hair & makeup",
+    provider: "KM Modern Beauty by Khai",
+    pick: "one",
+    sample: true,
+    offers: [
+      pref("makeup-soft", "Soft and natural", "Light base, fresh skin, loose hair"),
+      pref("makeup-classic", "Classic bridal", "Defined eyes, polished updo, made to last"),
+      pref("makeup-glam", "Full glam", "Bold eyes and volume for debuts and evening parties"),
+    ],
+  },
+  {
+    id: "coordination",
+    title: "Coordination",
+    provider: "BD Seamless Events Management",
+    pick: "one",
+    sample: true,
+    offers: [
+      pref("coord-day", "On-the-day coordination", "You plan it, they run it on the day"),
+      pref("coord-full", "Full planning", "From the first supplier call to the last song"),
+    ],
+  },
+  {
+    id: "lights",
+    title: "Lights & sounds",
+    provider: "Partner supplier",
+    pick: "one",
+    sample: true,
+    offers: [
+      pref("lights-basic", "Basic lights & sounds", "Speakers, microphones and simple stage lighting"),
+      pref("lights-party", "Party rig", "Truss towers, moving heads and a full sound system"),
+    ],
+  },
 ];
 
 export const RESERVATION_FEE = 20_000;
+
+/** Garnet already includes these, so picks here are upgrades. */
+export const GARNET_COVERS = new Set<CategoryId>(["catering", "host", "photo", "coffee", "bar", "makeup", "coordination", "lights"]);
+
+/** Ready-made events: a starting cart the client can change. Prices come from the offers themselves. */
+export const SETS: { id: string; name: string; tagline: string; ids: string[] }[] = [
+  { id: "set-simple", name: "Food and venue", tagline: "Three mains, the hall, and tables ready to sit at", ids: ["spinel", "opal", "chairs-tiffany"] },
+  { id: "set-full", name: "The full table", tagline: "Four mains, the hall, photo and video, and a coffee bar", ids: ["amethyst", "opal", "chairs-tiffany", "memoir-elite", "coffee-classic"] },
+  { id: "set-garnet", name: "Garnet all-in", tagline: "Venue, catering, host, photo, makeup, cake and a hotel stay", ids: ["garnet"] },
+];
 
 const index = new Map(CATEGORIES.flatMap((c) => c.offers.map((o) => [o.id, { offer: o, category: c }] as const)));
 export const findOffer = (id: string) => index.get(id);

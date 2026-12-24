@@ -60,15 +60,15 @@ export default async function Overview() {
       <ul className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {stats.map(({ label, value, note, Icon, href, accent }) => (
           <li key={label}>
-            <Link href={href} className={`${card} group flex h-full flex-col p-4 transition hover:-translate-y-0.5 hover:border-moss/25 sm:p-5`}>
+            <Link href={href} className={`${card} group flex h-full flex-col p-4 transition hover:-translate-y-0.5 hover:border-leaf/25 sm:p-5`}>
               <span className="flex items-center justify-between">
                 <span className="text-xs font-medium text-muted sm:text-sm">{label}</span>
-                <span className={`grid size-8 place-items-center rounded-full ${accent ? "bg-terracotta text-white" : "bg-linen text-moss"}`}>
+                <span className={`grid size-8 place-items-center rounded-full ${accent ? "bg-leaf text-white" : "bg-mist text-leaf"}`}>
                   <Icon className="size-4" aria-hidden />
                 </span>
               </span>
-              <span className="mt-4 font-serif text-[2.4rem] leading-none tabular-nums sm:text-5xl">{value}</span>
-              <span className={`mt-2 text-xs ${accent ? "font-medium text-terracotta-deep" : "text-muted"}`}>{note}</span>
+              <span className="mt-4 font-display text-[2.4rem] leading-none tabular-nums sm:text-5xl">{value}</span>
+              <span className={`mt-2 text-xs ${accent ? "font-medium text-leaf-deep" : "text-muted"}`}>{note}</span>
             </Link>
           </li>
         ))}
@@ -95,7 +95,7 @@ export default async function Overview() {
               <ul className="divide-y divide-ink/[.06]">
                 {inquiries.slice(0, 6).map((i) => (
                   <li key={i.id}>
-                    <Link href={`/admin/inquiries/${i.id}`} className="flex items-center gap-3 px-5 py-3.5 transition hover:bg-linen/40">
+                    <Link href={`/admin/inquiries/${i.id}`} className="flex items-center gap-3 px-5 py-3.5 transition hover:bg-mist/40">
                       <Avatar name={i.name} initials={initials(i.name)} className="size-9 text-xs" />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-medium">{i.name}</span>
@@ -117,33 +117,33 @@ export default async function Overview() {
 
         <div className="space-y-6">
           {/* Next event spotlight */}
-          <section aria-labelledby="next-h" className="relative overflow-hidden rounded-2xl bg-moss-deep p-5 text-cream sm:p-6">
-            <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-gold/20 blur-3xl" />
-            <p id="next-h" className="relative text-xs font-medium uppercase tracking-[0.14em] text-gold">Next event</p>
+          <section aria-labelledby="next-h" className="relative overflow-hidden rounded-2xl bg-leaf-deep p-5 text-paper sm:p-6">
+            <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-marigold/20 blur-3xl" />
+            <p id="next-h" className="relative text-xs font-medium uppercase tracking-[0.14em] text-marigold">Next event</p>
             {next ? (
               <Link href={`/admin/inquiries/${next.id}`} className="relative mt-4 block">
                 <div className="flex items-start gap-4">
                   <DateTile ymd={next.date} dark />
                   <div className="min-w-0">
-                    <p className="font-serif text-2xl leading-tight">{next.name}</p>
-                    <p className="mt-1 text-sm text-cream/70">{next.eventType}</p>
+                    <p className="font-display text-2xl leading-tight">{next.name}</p>
+                    <p className="mt-1 text-sm text-paper/70">{next.eventType}</p>
                   </div>
                 </div>
                 <div className="mt-5 flex flex-wrap gap-2 text-xs">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-gold px-2.5 py-1 font-semibold text-night">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-marigold px-2.5 py-1 font-semibold text-night">
                     <Clock className="size-3.5" aria-hidden /> {countdownLabel(daysBetween(today, next.date))}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-cream/10 px-2.5 py-1">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-paper/10 px-2.5 py-1">
                     <Users className="size-3.5" aria-hidden /> {next.guests.toLocaleString("en-PH")} guests
                   </span>
-                  {venuePackage(next) && <span className="rounded-full bg-cream/10 px-2.5 py-1">{venuePackage(next)} package</span>}
+                  {venuePackage(next) && <span className="rounded-full bg-paper/10 px-2.5 py-1">{venuePackage(next)} package</span>}
                 </div>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm text-cream/80 underline-offset-4 hover:underline">
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm text-paper/80 underline-offset-4 hover:underline">
                   Open booking <ArrowRight className="size-4" aria-hidden />
                 </span>
               </Link>
             ) : (
-              <p className="relative mt-3 text-sm text-cream/70">No upcoming bookings. Mark an inquiry as booked and it shows up here.</p>
+              <p className="relative mt-3 text-sm text-paper/70">No upcoming bookings. Mark an inquiry as booked and it shows up here.</p>
             )}
           </section>
 
@@ -157,7 +157,7 @@ export default async function Overview() {
             <ul className="mt-4 grid grid-cols-2 gap-2">
               {INQUIRY_STATUSES.map((s) => (
                 <li key={s}>
-                  <Link href={`/admin/inquiries?status=${s}`} className="flex min-h-11 items-center gap-2 rounded-xl px-2.5 text-sm transition hover:bg-linen/60">
+                  <Link href={`/admin/inquiries?status=${s}`} className="flex min-h-11 items-center gap-2 rounded-xl px-2.5 text-sm transition hover:bg-mist/60">
                     <span aria-hidden className={`size-2 rounded-full ${statusStyle[s].dot}`} />
                     {statusStyle[s].label}
                     <span className="ml-auto font-medium tabular-nums">{counts[s]}</span>
@@ -174,7 +174,7 @@ export default async function Overview() {
               <ul className="divide-y divide-ink/[.06]">
                 {later.slice(0, 4).map((b) => (
                   <li key={b.id}>
-                    <Link href={`/admin/inquiries/${b.id}`} className="flex items-center gap-3 px-5 py-3 transition hover:bg-linen/40">
+                    <Link href={`/admin/inquiries/${b.id}`} className="flex items-center gap-3 px-5 py-3 transition hover:bg-mist/40">
                       <DateTile ymd={b.date} small />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-medium">{b.name}</span>
@@ -204,7 +204,7 @@ function PanelHead({ id, title, sub, href }: { id: string; title: string; sub?: 
         <h2 id={id} className={panelTitle}>{title}</h2>
         {sub && <p className="text-xs text-muted">{sub}</p>}
       </div>
-      <Link href={href} className="inline-flex min-h-11 shrink-0 items-center gap-1 text-sm text-terracotta-deep hover:underline">
+      <Link href={href} className="inline-flex min-h-11 shrink-0 items-center gap-1 text-sm text-leaf-deep hover:underline">
         View all <ArrowRight className="size-4" aria-hidden />
       </Link>
     </div>
@@ -224,13 +224,13 @@ function WaitingRow({ i }: { i: InquiryRecord }) {
           </span>
         </span>
       </Link>
-      <span className={`hidden shrink-0 rounded-full px-2 py-0.5 text-xs sm:inline ${hours > 24 ? "bg-terracotta/10 font-medium text-terracotta-deep" : "text-muted"}`}>
+      <span className={`hidden shrink-0 rounded-full px-2 py-0.5 text-xs sm:inline ${hours > 24 ? "bg-leaf/10 font-medium text-leaf-deep" : "text-muted"}`}>
         {timeAgo(i.createdAt)}
       </span>
-      <a href={`tel:${i.phone}`} className="grid size-11 shrink-0 place-items-center rounded-full text-moss transition hover:bg-moss/10" aria-label={`Call ${i.name}`}>
+      <a href={`tel:${i.phone}`} className="grid size-11 shrink-0 place-items-center rounded-full text-leaf transition hover:bg-leaf/10" aria-label={`Call ${i.name}`}>
         <Phone className="size-4" aria-hidden />
       </a>
-      <a href={`mailto:${i.email}`} className="hidden size-11 shrink-0 place-items-center rounded-full text-moss transition hover:bg-moss/10 sm:grid" aria-label={`Email ${i.name}`}>
+      <a href={`mailto:${i.email}`} className="hidden size-11 shrink-0 place-items-center rounded-full text-leaf transition hover:bg-leaf/10 sm:grid" aria-label={`Email ${i.name}`}>
         <Mail className="size-4" aria-hidden />
       </a>
     </li>

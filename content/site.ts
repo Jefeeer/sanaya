@@ -1,4 +1,4 @@
-import type { Photo, SiteContent } from "@/lib/content-schema";
+import type { SiteContent } from "@/lib/content-schema";
 
 /**
  * Landing-page content. Edit it here; the page reads it through getContent() in lib/store.ts.
@@ -6,39 +6,12 @@ import type { Photo, SiteContent } from "@/lib/content-schema";
  * Leave a value empty (or `null`) and the page shows a graceful "on request" fallback instead.
  */
 
-// Placeholder photography (Unsplash). TODO(owner): replace with Sanaya's own photos in /public/images.
-const u = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1600&q=80`;
-
-const photos = {
-  heroArch: { src: u("photo-1529636798458-92182e662485"), alt: "Floral ceremony arch with white drapes overlooking green highland hills" },
-  greeneryTable: { src: u("photo-1522413452208-996ff3f3e740"), alt: "Wooden banquet table dressed with eucalyptus garland, white plates and glassware" },
-  coupleDusk: { src: u("photo-1532712938310-34cb3982ef74"), alt: "Couple walking hand in hand across a misty hilltop at dusk" },
-  stringLights: { src: u("photo-1517457373958-b7bdd4587205"), alt: "Guests mingling under warm string lights at an evening party" },
-  dessertTable: { src: u("photo-1478146059778-26028b07395a"), alt: "Celebration dessert table with cake, candles and fresh flowers" },
-  drapedHall: { src: u("photo-1510076857177-7470076d4098"), alt: "Reception hall with draped ceiling fabric and warm fairy lights" },
-  gardenGazebo: { src: u("photo-1523438885200-e635ba2c371e"), alt: "White garden gazebo with flower garlands set for a ceremony" },
-  holdingHands: { src: u("photo-1520854221256-17451cc331bf"), alt: "Bride and groom holding hands on the lawn" },
-  longTable: { src: u("photo-1519225421980-715cb0215aed"), alt: "Long reception table with linen, flowers and wooden chairs" },
-  floralTable: { src: u("photo-1511795409834-ef04bbd61622"), alt: "Table set with wine glasses and a colorful floral centerpiece" },
-  balloons: { src: u("photo-1530103862676-de8c9debad1d"), alt: "Bunch of pastel balloons floating for a birthday celebration" },
-  gardenAisle: { src: u("photo-1469371670807-013ccf25f16a"), alt: "Garden ceremony aisle lined with rose arrangements and white chairs" },
-  platedDinner: { src: u("photo-1414235077428-338989a2e8c0"), alt: "Plated dinner course served at a candlelit table" },
-  buffet: { src: u("photo-1555244162-803834f70033"), alt: "Catered buffet spread in chafing dishes with garnishes" },
-  sharedDishes: { src: u("photo-1504674900247-0877df9cc836"), alt: "Overhead view of grilled meat and fresh salad dishes" },
-  seminar: { src: u("photo-1540575467063-178a50c2df87"), alt: "Audience seated for a company talk in a darkened hall" },
-  functionRoom: { src: u("photo-1511578314322-379afb476865"), alt: "Function room with round tables and projector screens set for a company event" },
-  bouquet: { src: u("photo-1519741497674-611481863552"), alt: "Bride holding a white bouquet in soft golden light" },
-  friendsDining: { src: u("photo-1528605248644-14dd04022da1"), alt: "Friends laughing and sharing food around a long table" },
-  cocktail: { src: u("photo-1470337458703-46ad1756a187"), alt: "Bartender pouring a drink over a large ice cube" },
-} satisfies Record<string, Photo>;
-
 export const defaultContent: SiteContent = {
   business: {
-    name: "Sanaya Events Place",
-    shortName: "Sanaya",
-    tagline: "Your special event starts with the perfect menu.",
-    description:
-      "An events place in Tagaytay for weddings, debuts, corporate gatherings and private celebrations — where the food is the highlight.",
+    name: "Sanaya Catering",
+    venueName: "Sanaya Events Place",
+    tagline: "Wedding and event catering in Tagaytay",
+    description: "Catering for weddings, debuts, company events and family celebrations in Tagaytay, with our own venue, Sanaya Events Place.",
     address: {
       street: "582 Maitim 2nd East",
       city: "Tagaytay City",
@@ -48,7 +21,7 @@ export const defaultContent: SiteContent = {
       full: "582 Maitim 2nd East, Tagaytay City, 4120 Cavite, Philippines",
     },
     geo: { lat: 14.1307004, lng: 120.9570701 },
-    // From the 2026 price sheets.
+    // From the 2026 price sheets. TODO(owner): the Facebook page intro shows 0906 234 7800 and sanaya.eventplace@gmail.com. Which are right?
     phoneDisplay: "0905 408 4076",
     phoneHref: "tel:+639054084076",
     viberHref: "viber://chat?number=%2B639054084076",
@@ -67,159 +40,92 @@ export const defaultContent: SiteContent = {
 
   nav: [
     { label: "Events", href: "/#events" },
-    { label: "Spaces", href: "/#spaces" },
     { label: "Menu", href: "/#menu" },
-    { label: "Packages", href: "/#packages" },
+    { label: "Packages", href: "/#catering" },
+    { label: "Venue", href: "/#venue" },
     { label: "Suppliers", href: "/#suppliers" },
-    { label: "Customize", href: "/customize" },
-    { label: "Gallery", href: "/#gallery" },
     { label: "FAQ", href: "/#faq" },
   ],
 
   hero: {
-    eyebrow: "Events place · Tagaytay City",
-    title: "Where Tagaytay celebrations *begin at the table.*",
-    subtitle:
-      "Weddings, debuts and company events in the cool highland air of Maitim 2nd East, with warm Filipino hospitality and a menu your guests will remember.",
-    image: photos.heroArch,
-    trust: ["Weddings", "Debuts", "Corporate", "Private parties"],
+    title: "Wedding and event catering in Tagaytay",
+    subtitle: "We cook, style the tables and serve your guests. If you still need a place, we have our own venue too.",
+    // Stock photo (CC0). TODO(owner): a wide, high-resolution photo of a table Sanaya styled.
+    image: { src: "/images/events/table.webp", alt: "Round table set with white linen, gold-ribboned napkins and a tall white flower centerpiece" },
+    // The lowest catering price is added in front of these by the hero.
+    facts: [
+      { value: "Styling included", label: "tables, flowers and backdrop" },
+      { value: "7 to 10 waiters", label: "depending on the package" },
+      { value: "Our own venue", label: "air-conditioned, up to 150 guests" },
+    ],
   },
 
-  eventTypes: {
-    heading: {
-      eyebrow: "Celebrations we host",
-      title: "One venue, every *milestone* worth gathering for.",
-      intro: "From a two-hundred-guest wedding to a quiet anniversary dinner, each event gets its own menu and plan.",
-    },
+  // Stock photos (CC0). TODO(owner): replace with photos of events Sanaya catered.
+  occasions: {
+    heading: { title: "Events we cater", intro: "" },
     items: [
-      { label: "Weddings", promise: "Ceremony, dinner and dancing in one unhurried highland evening.", image: photos.gardenAisle, inquiryType: "Wedding" },
-      { label: "Debuts & Birthdays", promise: "Eighteen roses, a grand entrance, and a buffet the titas will approve.", image: photos.dessertTable, inquiryType: "Debut / Birthday" },
-      { label: "Corporate & Team Events", promise: "Christmas parties, seminars and team days, an easy drive from Manila.", image: photos.functionRoom, inquiryType: "Corporate / Team event" },
-      { label: "Intimate Celebrations", promise: "Anniversaries, baptisms and reunions with family-style warmth.", image: photos.friendsDining, inquiryType: "Intimate celebration" },
+      { title: "Weddings", eventType: "Wedding", body: "Buffet for your guests, plated service for the VIP table.", image: { src: "/images/events/wedding.webp", alt: "Long wedding table with white linen, folded napkins and flower arrangements" } },
+      { title: "Debuts and birthdays", eventType: "Debut / Birthday", body: "Stage backdrop, cake table and a styled hall.", image: { src: "/images/events/debut.webp", alt: "Ballroom with round tables and tall pink rose centerpieces under purple light" } },
+      { title: "Company events", eventType: "Corporate / Team event", body: "Year-end parties, launches and team dinners.", image: { src: "/images/events/company.webp", alt: "Waiter in black holding a silver tray of sparkling wine" } },
+      { title: "Family celebrations", eventType: "Intimate celebration", body: "Smaller gatherings, with the same care at every table.", image: { src: "/images/events/family.webp", alt: "Small table with a blue runner, white plates and a green hydrangea arrangement" } },
     ],
   },
 
-  // TODO(owner): confirm the real spaces, their names, indoor/outdoor, capacity and features.
-  spaces: {
+  catering: {
     heading: {
-      eyebrow: "The venue",
-      title: "Garden air, a sheltered hall, and a *long table* in between.",
-      intro: "Walk through the spaces where your day happens. Book an ocular visit to see them in person.",
+      title: "Catering packages",
+      intro: "Every package comes with rice, dessert, waiters, table styling and Tiffany chairs. Set your guest count to see the price.",
     },
-    items: [
-      {
-        name: "The Garden",
-        setting: null,
-        capacity: "",
-        description: "Say your vows in the cool Tagaytay air, then let the evening unfold under warm lights as dinner is served.",
-        features: [], // TODO(owner) e.g. "Ceremony arch", "String lights", "Lawn for cocktails"
-        image: photos.gardenGazebo,
-      },
-      {
-        name: "The Hall",
-        setting: null,
-        capacity: "",
-        description: "A sheltered space for receptions, debuts and company programs — styled to your theme, whatever the weather.",
-        features: [], // TODO(owner) e.g. "Air-conditioned", "Stage", "Sound system & projector"
-        image: photos.drapedHall,
-      },
-      {
-        name: "The Table",
-        setting: null,
-        capacity: "",
-        description: "Every Sanaya celebration is planned around the meal — from cocktail hour bites to the last plate of dessert.",
-        features: [], // TODO(owner) e.g. "In-house catering", "Food tasting", "Buffet or plated"
-        image: photos.longTable,
-      },
+  },
+
+  menu: {
+    heading: { title: "The menu", intro: "A selection from our 2026 catering menu." },
+    // From the 2026 catering menu. TODO(owner): send the full dish list.
+    courses: [
+      { course: "To start", dishes: ["Bruschetta", "Beef and mushroom croquettes", "Vietnamese rolls"] },
+      { course: "Soup", dishes: ["Cream of mushroom", "Chicken and corn", "Creamy potato"] },
+      { course: "Mains", dishes: ["Beef kare-kare", "Honey-glazed pork", "Chicken à la king", "Baked salmon"] },
+      { course: "Pasta", dishes: ["Truffle pasta with butter-seared salmon", "Filipino-style spaghetti"] },
+      { course: "Dessert", dishes: ["Banoffee", "Mango tapioca", "Buko pandan", "Coffee jelly"] },
+    ],
+    // Stock photos (CC0). TODO(owner): replace with photos of Sanaya's own food.
+    images: [
+      { src: "/images/food/plate-salmon.webp", alt: "Salmon fillet on greens with a diced vegetable salsa" },
+      { src: "/images/food/plate-beef.webp", alt: "Beef tenderloin in gravy with asparagus and baked tomato" },
+      { src: "/images/food/plate-pasta.webp", alt: "Pesto farfalle with cherry tomatoes" },
+      { src: "/images/food/dessert.webp", alt: "Small jars of cream dessert topped with strawberries" },
     ],
   },
 
-  menuStory: {
-    heading: { eyebrow: "The Sanaya table", title: "Your special event starts with the *perfect menu.*", intro: "" },
-    body: [
-      "Ask anyone what they remember about a celebration and they will tell you about the food. At Sanaya, the menu is not an add-on — it is where planning begins.",
-      "Sit down with us for a food tasting, choose dishes that feel like your family, and we will build the whole evening around them.",
-    ],
-    // A few dishes from the Sanaya Catering Co. menu (2026 price sheet). Clients choose theirs at the food tasting.
-    sampleMenu: [
-      { course: "Appetizers", detail: "Bruschetta, beef & mushroom croquettes, Vietnamese rolls" },
-      { course: "Soup", detail: "Cream of mushroom, chicken & corn, creamy potato" },
-      { course: "Mains", detail: "Beef kare-kare, honey-glazed pork, chicken à la king, baked salmon" },
-      { course: "Pasta", detail: "Truffle pasta with butter-seared salmon, Filipino-style spaghetti" },
-      { course: "Dessert", detail: "Banoffee, mango tapioca, buko pandan, coffee jelly" },
-    ],
-    images: [photos.platedDinner, photos.buffet, photos.sharedDishes, photos.greeneryTable],
-  },
-
-  // Prices and inclusions: lib/offers.ts (from the owner's 2026 price sheets).
-  packages: {
+  create: {
     heading: {
-      eyebrow: "Packages",
-      title: "Pick a package, *add what you need*.",
-      intro: "Start with the venue on its own or the all-in Garnet package, add catering and suppliers, and see an estimate before you send your inquiry.",
+      title: "Plan it yourself, see the full price",
+      intro: "Choose the food, hall, chairs, host and photographer. The room changes as you pick, and the total adds up as you go.",
     },
-    cateringHeading: {
-      eyebrow: "Catering by Sanaya Catering Co.",
-      title: "Catering, *priced per guest*.",
-      intro: "Every catering package comes with styling, waiters and the tables, plus rice, water and juice. Choose your dishes from our menu at the food tasting.",
+  },
+
+  // Photos from Sanaya's own Facebook reels. TODO(owner): send the originals for sharper copies.
+  venue: {
+    heading: {
+      title: "Sanaya Events Place, our own venue",
+      intro: "A hall in Maitim 2nd East with draped ceilings and hanging wisteria, and a pool outside for the ceremony.",
     },
-    paymentTerms: [
-      "A ₱20,000 non-refundable reservation fee secures your date.",
-      "Pay the balance in monthly installments, starting with a downpayment in the first month.",
-      "The full amount is settled one week before your event.",
+    photos: [
+      { src: "/images/venue/hall.webp", alt: "Hall entrance with hanging greenery and lamps, a lit glass floor and a red carpet to the stage" },
+      { src: "/images/venue/pool.webp", alt: "Glass-topped aisle built across the swimming pool, with white chairs on both sides" },
+      { src: "/images/venue/cottages.webp", alt: "A-frame cottages under coconut palms during an outdoor ceremony" },
     ],
-    note: "Package inclusions can be adjusted, upgraded or tailored to your event.",
+    facts: ["Up to 150 guests", "Fully air-conditioned", "6 hours of private use", "Parking for 30 cars", "Suppliers' lounge"],
+    reel: "https://www.facebook.com/reel/1395873542680824/",
   },
 
   suppliers: {
-    heading: {
-      eyebrow: "Partner suppliers",
-      title: "Photo, video, coffee and drinks from *suppliers we trust*.",
-      intro: "Add them to your event here and we will coordinate them with you, from the food tasting to the last song.",
-    },
+    heading: { title: "Suppliers we work with", intro: "Add any of them to your event. We coordinate them for you." },
     note: "Crew meals for supplier teams are ₱200–220 per meal and quoted separately.",
   },
 
-  builder: {
-    heading: {
-      eyebrow: "Build your event",
-      title: "Plan your celebration, one choice at a time.",
-      intro: "Pick your venue, style, chairs, food and suppliers, and watch your estimate update as you go. Nothing is booked until we confirm with you.",
-    },
-  },
-
-  // Only confirmed points. TODO(owner): confirm or add parking, backup power, styling support, etc.
-  whySanaya: {
-    heading: { eyebrow: "Why Sanaya", title: "Tagaytay has many venues. Few put the *table* first.", intro: "" },
-    items: [
-      { title: "Catering-first", body: "Your menu is planned with you from the very first visit — the food is the highlight, not an afterthought.", icon: "utensils" },
-      { title: "Cool highland setting", body: "Tagaytay's breezy climate makes long celebrations comfortable for guests of every age.", icon: "mountain" },
-      { title: "Easy to reach", body: "In Maitim 2nd East, Tagaytay — a straightforward drive from Manila and the rest of Cavite.", icon: "map" },
-      { title: "Personal & warm", body: "Talk to real people who answer your messages and walk you through every detail.", icon: "heart" },
-    ],
-  },
-
-  // TODO(owner): replace with real Sanaya events.
-  gallery: {
-    heading: { eyebrow: "Gallery", title: "Moments from the *highlands*.", intro: "" },
-    items: [
-      { ...photos.bouquet, category: "Weddings", tall: true },
-      { ...photos.greeneryTable, category: "Food", tall: false },
-      { ...photos.balloons, category: "Debuts", tall: false },
-      { ...photos.drapedHall, category: "Venue", tall: true },
-      { ...photos.holdingHands, category: "Weddings", tall: false },
-      { ...photos.seminar, category: "Corporate", tall: false },
-      { ...photos.floralTable, category: "Food", tall: true },
-      { ...photos.stringLights, category: "Venue", tall: false },
-      { ...photos.dessertTable, category: "Debuts", tall: false },
-      { ...photos.coupleDusk, category: "Weddings", tall: true },
-      { ...photos.functionRoom, category: "Corporate", tall: false },
-      { ...photos.cocktail, category: "Food", tall: false },
-    ],
-  },
-
   bookingSteps: {
-    heading: { eyebrow: "How booking works", title: "From first message to *last dance*, in four steps.", intro: "" },
+    heading: { title: "How booking works", intro: "" },
     items: [
       { title: "Inquire", body: "Send your date, guest count and event type. We reply with availability and a quote." },
       { title: "Visit & taste", body: "Tour the venue on an ocular visit and sample the menu at a food tasting." },
@@ -230,27 +136,25 @@ export const defaultContent: SiteContent = {
 
   inquiry: {
     heading: {
-      eyebrow: "Check your date",
-      title: "Tell us about your *celebration*.",
+      title: "Check your date",
       intro: "Share a few details and we will reply with availability, a quote, and a schedule for your ocular visit and food tasting.",
     },
     budgetRanges: ["Below ₱100k", "₱100k – ₱200k", "₱200k – ₱350k", "₱350k and up", "Not sure yet"],
     contactMethods: ["Call", "Viber", "Messenger", "Email"],
   },
 
-  // Answers come from the 2026 price sheets. TODO(owner): answer the empty ones; they show the fallback line.
+  // Answers come from the 2026 price sheets. TODO(owner): answer the empty ones; they stay hidden until then.
   faq: {
-    heading: { eyebrow: "FAQ", title: "Questions couples and planners *ask us*.", intro: "" },
-    fallbackAnswer: "Message us for details and we will walk you through it.",
+    heading: { title: "Common questions", intro: "" },
     items: [
       {
-        q: "How many guests can Sanaya accommodate?",
+        q: "How many guests fit in the venue?",
         a: "The fully air-conditioned venue fits up to 150 guests. The all-in Garnet package is priced for 70, 100 or 150 guests, with ₱1,400 for each additional guest.",
       },
       { q: "Can we hold the ceremony and reception in one place?", a: "" },
       {
         q: "What is included in your packages?",
-        a: "Opal is the venue on its own: up to 6 hours of private use, stage, ceiling treatment, basic backdrop, tables and chairs. Garnet is all-in: the venue plus catering with styling, photo and video, hair and makeup, coordination, emcee, cake, florists and a hotel stay. Open “Everything included” on each package above for the full list.",
+        a: "Opal is the venue on its own: up to 6 hours of private use, stage, ceiling treatment, basic backdrop, tables and chairs. Garnet is all-in: the venue plus catering with styling, photo and video, hair and makeup, coordination, emcee, cake, florists and a hotel stay. Open a package on the Create your event page for the full list.",
       },
       { q: "Can we bring an outside caterer or suppliers? Is there a corkage fee?", a: "" },
       { q: "What are the ingress, egress and event hours?", a: "Packages include up to 6 hours of private use of the venue. Message us for ingress and egress times on your date." },
@@ -269,7 +173,7 @@ export const defaultContent: SiteContent = {
   },
 
   location: {
-    heading: { eyebrow: "Find us", title: "Up in the cool air of *Tagaytay*.", intro: "" },
+    heading: { title: "Find us in Tagaytay", intro: "" },
     // TODO(owner): confirm landmarks and typical travel times.
     directions: [
       "Located at 582 Maitim 2nd East, Tagaytay City.",
@@ -278,8 +182,6 @@ export const defaultContent: SiteContent = {
   },
 
   footer: {
-    ctaTitle: "Your table is waiting. *Let’s plan the menu.*",
-    ctaButton: "Check your date",
-    image: photos.stringLights,
+    ctaTitle: "Let’s plan your event.",
   },
 };

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Phone, MessageCircle, CalendarCheck, ShoppingBag } from "lucide-react";
+import { Phone, MessageCircle, Sparkles, ShoppingBag } from "lucide-react";
+import Link from "next/link";
 import { useCart } from "./cart/cart-context";
 import type { SiteContent } from "@/lib/content-schema";
 
@@ -21,7 +22,7 @@ export function MobileActionBar({ business }: { business: SiteContent["business"
   return (
     <nav
       aria-label="Quick actions"
-      className={`fixed inset-x-3 bottom-3 z-40 flex overflow-hidden rounded-2xl border border-white/10 bg-night/90 text-cream shadow-2xl backdrop-blur-xl transition duration-500 pb-[env(safe-area-inset-bottom)] lg:hidden ${
+      className={`fixed inset-x-3 bottom-3 z-40 flex overflow-hidden rounded-2xl border border-white/10 bg-night text-paper transition duration-500 pb-[env(safe-area-inset-bottom)] lg:hidden ${
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-[130%] opacity-0"
       }`}
     >
@@ -34,14 +35,14 @@ export function MobileActionBar({ business }: { business: SiteContent["business"
       {cart.items.length > 0 && (
         <button type="button" onClick={() => cart.setOpen(true)} className={`${item} relative border-r border-white/10`} tabIndex={show ? 0 : -1}>
           <ShoppingBag className="size-[18px]" aria-hidden /> My event
-          <span className="absolute right-[calc(50%-1.35rem)] top-1.5 grid min-w-4 place-items-center rounded-full bg-terracotta px-1 text-[0.6rem] font-semibold leading-4">
+          <span className="absolute right-[calc(50%-1.35rem)] top-1.5 grid min-w-4 place-items-center rounded-full bg-leaf px-1 text-[0.6rem] font-semibold leading-4">
             {cart.items.length}
           </span>
         </button>
       )}
-      <a href="#inquire" className={`${item} bg-terracotta font-medium`} tabIndex={show ? 0 : -1}>
-        <CalendarCheck className="size-[18px]" aria-hidden /> Check date
-      </a>
+      <Link href="/customize" className={`${item} bg-leaf font-semibold`} tabIndex={show ? 0 : -1}>
+        <Sparkles className="size-[18px]" aria-hidden /> Create event
+      </Link>
     </nav>
   );
 }

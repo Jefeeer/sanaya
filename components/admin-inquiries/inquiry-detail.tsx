@@ -34,7 +34,7 @@ export function InquiryDetailView({ inquiry, today, stacked = false }: { inquiry
                 <StatusBadge status={inquiry.status} />
               </div>
               <p className="mt-1 text-sm text-muted">
-                {inquiry.eventType} · {formatEventDate(inquiry.date)} · <span className={days >= 0 && days <= 30 ? "font-medium text-terracotta-deep" : ""}>{countdownLabel(days)}</span>
+                {inquiry.eventType} · {formatEventDate(inquiry.date)} · <span className={days >= 0 && days <= 30 ? "font-medium text-leaf-deep" : ""}>{countdownLabel(days)}</span>
               </p>
             </div>
           </div>
@@ -68,14 +68,14 @@ export function InquiryDetailView({ inquiry, today, stacked = false }: { inquiry
             <h2 id="event-h" className={panelTitle}>Event details</h2>
             <dl className="mt-5 grid gap-3 sm:grid-cols-2">
               {details.map(({ Icon, label, value, sub }) => (
-                <div key={label} className="flex items-start gap-3 rounded-xl bg-linen/40 p-3.5">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white text-moss shadow-sm">
+                <div key={label} className="flex items-start gap-3 rounded-xl bg-mist/40 p-3.5">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white text-leaf shadow-sm">
                     <Icon className="size-4" aria-hidden />
                   </span>
                   <div className="min-w-0">
                     <dt className="text-xs text-muted">{label}</dt>
                     <dd className="mt-0.5 break-words text-sm font-medium">{value}</dd>
-                    {sub && <dd className="text-xs text-terracotta-deep">{sub}</dd>}
+                    {sub && <dd className="text-xs text-leaf-deep">{sub}</dd>}
                   </div>
                 </div>
               ))}
@@ -87,7 +87,7 @@ export function InquiryDetailView({ inquiry, today, stacked = false }: { inquiry
           <section className={`${card} p-5 sm:p-6`} aria-labelledby="msg-h">
             <h2 id="msg-h" className={panelTitle}>Their message</h2>
             {inquiry.message ? (
-              <blockquote className="mt-4 border-l-2 border-gold pl-4 font-serif text-lg italic leading-relaxed text-ink/85">{inquiry.message}</blockquote>
+              <blockquote className="mt-4 border-l-2 border-marigold pl-4 text-lg leading-relaxed text-ink/85">{inquiry.message}</blockquote>
             ) : (
               <p className="mt-3 text-sm text-muted">{firstName} didn&rsquo;t add a message.</p>
             )}
@@ -97,7 +97,7 @@ export function InquiryDetailView({ inquiry, today, stacked = false }: { inquiry
             <h2 id="time-h" className={panelTitle}>Timeline</h2>
             <ol className="mt-4 space-y-4 border-l border-ink/10 pl-5">
               <li className="relative">
-                <span className="absolute -left-[1.85rem] grid size-5 place-items-center rounded-full bg-terracotta text-white">
+                <span className="absolute -left-[1.85rem] grid size-5 place-items-center rounded-full bg-leaf text-white">
                   <Inbox className="size-3" aria-hidden />
                 </span>
                 <p className="text-sm">Inquiry received from the website</p>
@@ -107,7 +107,7 @@ export function InquiryDetailView({ inquiry, today, stacked = false }: { inquiry
               </li>
               {inquiry.updatedAt !== inquiry.createdAt && (
                 <li className="relative">
-                  <span className="absolute -left-[1.85rem] grid size-5 place-items-center rounded-full bg-moss text-white">
+                  <span className="absolute -left-[1.85rem] grid size-5 place-items-center rounded-full bg-leaf text-white">
                     <PenLine className="size-3" aria-hidden />
                   </span>
                   <p className="text-sm">Status or notes last updated</p>
@@ -160,7 +160,7 @@ function Selections({ inquiry }: { inquiry: InquiryRecord }) {
       </div>
       <div className="mt-4 flex items-baseline justify-between border-t border-ink/[.07] pt-4">
         <span className="text-sm text-muted">Estimated total</span>
-        <span className="font-serif text-2xl tabular-nums">{peso(inquiry.estimate ?? 0)}</span>
+        <span className="font-display text-2xl tabular-nums">{peso(inquiry.estimate ?? 0)}</span>
       </div>
     </section>
   );

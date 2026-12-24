@@ -38,8 +38,8 @@ export default async function BookingsPage({ searchParams }: { searchParams: Pro
           { label: "Guests expected", value: guests.toLocaleString("en-PH"), Icon: Users },
         ].map(({ label, value, Icon }) => (
           <li key={label} className={`${card} p-4 sm:p-5`}>
-            <Icon className="size-4 text-terracotta-deep" aria-hidden />
-            <p className="mt-3 font-serif text-3xl leading-none tabular-nums sm:text-4xl">{value}</p>
+            <Icon className="size-4 text-leaf-deep" aria-hidden />
+            <p className="mt-3 font-display text-3xl leading-none tabular-nums sm:text-4xl">{value}</p>
             <p className="mt-1.5 text-xs text-muted sm:text-sm">{label}</p>
           </li>
         ))}
@@ -98,13 +98,13 @@ function BookingRow({ b, today }: { b: InquiryRecord; today: string }) {
         <span className="block truncate text-sm text-muted">
           {b.eventType} · {b.guests.toLocaleString("en-PH")} guests{venuePackage(b) ? ` · ${venuePackage(b)}` : ""}
         </span>
-        <span className={`mt-1 inline-block text-xs ${days >= 0 && days <= 14 ? "font-semibold text-terracotta-deep" : "text-muted"}`}>{countdownLabel(days)}</span>
+        <span className={`mt-1 inline-block text-xs ${days >= 0 && days <= 14 ? "font-semibold text-leaf-deep" : "text-muted"}`}>{countdownLabel(days)}</span>
       </Link>
       <div className="flex shrink-0 flex-col gap-1 sm:flex-row">
-        <a href={`tel:${b.phone}`} className="grid size-11 place-items-center rounded-full text-moss transition hover:bg-moss/10" aria-label={`Call ${b.name}`}>
+        <a href={`tel:${b.phone}`} className="grid size-11 place-items-center rounded-full text-leaf transition hover:bg-leaf/10" aria-label={`Call ${b.name}`}>
           <Phone className="size-4" aria-hidden />
         </a>
-        <a href={`mailto:${b.email}`} className="hidden size-11 place-items-center rounded-full text-moss transition hover:bg-moss/10 sm:grid" aria-label={`Email ${b.name}`}>
+        <a href={`mailto:${b.email}`} className="hidden size-11 place-items-center rounded-full text-leaf transition hover:bg-leaf/10 sm:grid" aria-label={`Email ${b.name}`}>
           <Mail className="size-4" aria-hidden />
         </a>
       </div>
@@ -127,15 +127,15 @@ function MonthCalendar({ month, today, booked }: { month: string; today: string;
       <div className="flex items-center justify-between">
         <h2 id="cal-h" className={panelTitle}>{label}</h2>
         <div className="flex items-center">
-          <Link href={`/admin/bookings?month=${shiftMonth(month, -1)}`} className="grid size-11 place-items-center rounded-full hover:bg-linen" aria-label="Previous month">
+          <Link href={`/admin/bookings?month=${shiftMonth(month, -1)}`} className="grid size-11 place-items-center rounded-full hover:bg-mist" aria-label="Previous month">
             <ChevronLeft className="size-4" aria-hidden />
           </Link>
           {month !== today.slice(0, 7) && (
-            <Link href="/admin/bookings" className="min-h-11 content-center rounded-full px-2 text-xs text-terracotta-deep hover:underline">
+            <Link href="/admin/bookings" className="min-h-11 content-center rounded-full px-2 text-xs text-leaf-deep hover:underline">
               Today
             </Link>
           )}
-          <Link href={`/admin/bookings?month=${shiftMonth(month, 1)}`} className="grid size-11 place-items-center rounded-full hover:bg-linen" aria-label="Next month">
+          <Link href={`/admin/bookings?month=${shiftMonth(month, 1)}`} className="grid size-11 place-items-center rounded-full hover:bg-mist" aria-label="Next month">
             <ChevronRight className="size-4" aria-hidden />
           </Link>
         </div>
@@ -160,14 +160,14 @@ function MonthCalendar({ month, today, booked }: { month: string; today: string;
                 <Link
                   href={`/admin/inquiries/${events[0].id}`}
                   title={events.map((e) => `${e.name} · ${e.eventType}`).join("\n")}
-                  className={`${base} font-semibold transition hover:scale-105 ${isPast ? "bg-moss/25 text-moss-deep" : "bg-moss text-cream"} ${isToday ? "ring-2 ring-terracotta ring-offset-2" : ""}`}
+                  className={`${base} font-semibold transition hover:scale-105 ${isPast ? "bg-leaf/25 text-leaf-deep" : "bg-leaf text-paper"} ${isToday ? "ring-2 ring-leaf ring-offset-2" : ""}`}
                 >
                   {dayNum}
                   <span className="sr-only">: {events.map((e) => e.name).join(", ")}</span>
                   {events.length > 1 && <span className="absolute right-1 top-0.5 text-[0.55rem]">{events.length}</span>}
                 </Link>
               ) : (
-                <span className={`${base} ${isToday ? "font-semibold text-terracotta-deep ring-1 ring-terracotta" : isPast ? "text-ink/30" : "text-ink/75"}`}>{dayNum}</span>
+                <span className={`${base} ${isToday ? "font-semibold text-leaf-deep ring-1 ring-leaf" : isPast ? "text-ink/30" : "text-ink/75"}`}>{dayNum}</span>
               )}
             </li>
           );
@@ -179,7 +179,7 @@ function MonthCalendar({ month, today, booked }: { month: string; today: string;
           <ul className="space-y-1">
             {inMonth.map((b) => (
               <li key={b.id}>
-                <Link href={`/admin/inquiries/${b.id}`} className="flex min-h-11 items-center gap-3 rounded-lg px-2 text-sm hover:bg-linen/50">
+                <Link href={`/admin/inquiries/${b.id}`} className="flex min-h-11 items-center gap-3 rounded-lg px-2 text-sm hover:bg-mist/50">
                   <span className="w-20 shrink-0 text-xs text-muted">{formatEventDate(b.date).replace(/, \d{4}$/, "")}</span>
                   <span className="truncate">{b.name}</span>
                 </Link>

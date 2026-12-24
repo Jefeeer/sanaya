@@ -1,16 +1,9 @@
 import { z } from "zod";
 import { EVENT_TYPES } from "./validators";
 
-/**
- * Shape of the landing-page content in content/site.ts.
- * Titles accept *asterisks* around words to render them in the accent italic.
- */
+/** Shape of the landing-page content in content/site.ts. */
 
-// next/image only serves local files and the hosts allowed in next.config.ts.
-const imageSrc = z
-  .string()
-  .trim()
-  .refine((s) => s.startsWith("/") || s.startsWith("https://images.unsplash.com/"), "Use /images/… or an images.unsplash.com URL");
+const imageSrc = z.string().trim().startsWith("/images/", "Put the photo in public/images");
 
 const text = (max = 200) => z.string().trim().min(1, "Required").max(max);
 const optionalText = (max = 200) => z.string().trim().max(max);
@@ -19,14 +12,14 @@ const url = z.string().trim().min(1, "Required").max(400);
 export const photoSchema = z.object({ src: imageSrc, alt: text(240) });
 
 export const headingSchema = z.object({
-  eyebrow: text(60),
   title: text(160),
   intro: optionalText(400),
 });
 
 export const businessSchema = z.object({
   name: text(80),
-  shortName: text(40),
+  /** The venue is a part of Sanaya Catering and keeps its own name on maps and Facebook. */
+  venueName: text(80),
   tagline: text(160),
   description: text(400),
   address: z.object({
@@ -58,83 +51,32 @@ export const contentSchema = z.object({
   business: businessSchema,
   nav: z.array(z.object({ label: text(30), href: text(60) })).max(10),
   hero: z.object({
-    eyebrow: text(60),
-    title: text(160),
-    subtitle: text(400),
+    title: text(80),
+    subtitle: text(300),
     image: photoSchema,
-    trust: z.array(text(30)).max(6),
+    facts: z.array(z.object({ value: text(40), label: text(60) })).length(3),
   }),
-  eventTypes: z.object({
+  occasions: z.object({
     heading: headingSchema,
-    items: z
-      .array(
-        z.object({
-          label: text(60),
-          promise: text(200),
-          image: photoSchema,
-          inquiryType: z.enum(EVENT_TYPES),
-        }),
-      )
-      .max(8),
+    items: z.array(z.object({ title: text(40), eventType: z.enum(EVENT_TYPES), body: text(160), image: photoSchema })).length(4),
   }),
-  spaces: z.object({
+  catering: z.object({ heading: headingSchema }),
+  /** Dishes from the menu. Prices and inclusions live in lib/offers.ts. */
+  menu: z.object({
     heading: headingSchema,
-    items: z
-      .array(
-        z.object({
-          name: text(60),
-          setting: z.enum(["Indoor", "Outdoor", "Indoor & outdoor"]).nullable(),
-          capacity: optionalText(60),
-          description: text(400),
-          features: z.array(text(60)).max(10),
-          image: photoSchema,
-        }),
-      )
-      .min(1)
-      .max(8),
+    courses: z.array(z.object({ course: text(40), dishes: z.array(text(80)).min(1).max(8) })).max(8),
+    images: z.array(photoSchema).length(4),
   }),
-  menuStory: z.object({
+  /** Teaser that opens the kiosk at /customize. */
+  create: z.object({ heading: headingSchema }),
+  venue: z.object({
     heading: headingSchema,
-    body: z.array(text(600)).max(4),
-    sampleMenu: z.array(z.object({ course: text(40), detail: text(80) })).max(8),
-    images: z.array(photoSchema).length(4, "Exactly 4 photos"),
+    /** The first one is the large one. */
+    photos: z.array(photoSchema).length(3),
+    facts: z.array(text(60)).max(8),
+    reel: url,
   }),
-  /** Prices and inclusions live in lib/offers.ts (shared with the cart and the server). */
-  packages: z.object({
-    heading: headingSchema,
-    cateringHeading: headingSchema,
-    paymentTerms: z.array(text(160)).max(4),
-    note: optionalText(240),
-  }),
-  suppliers: z.object({
-    heading: headingSchema,
-    note: optionalText(240),
-  }),
-  /** Options and prices: lib/offers.ts. */
-  builder: z.object({ heading: headingSchema }),
-  whySanaya: z.object({
-    heading: headingSchema,
-    items: z
-      .array(
-        z.object({
-          title: text(60),
-          body: text(240),
-          icon: z.enum(["utensils", "mountain", "map", "heart", "car", "zap"]),
-        }),
-      )
-      .max(8),
-  }),
-  gallery: z.object({
-    heading: headingSchema,
-    items: z
-      .array(
-        photoSchema.extend({
-          category: z.enum(["Weddings", "Debuts", "Corporate", "Venue", "Food"]),
-          tall: z.boolean(),
-        }),
-      )
-      .max(40),
-  }),
+  suppliers: z.object({ heading: headingSchema, note: optionalText(240) }),
   bookingSteps: z.object({
     heading: headingSchema,
     items: z.array(z.object({ title: text(40), body: text(240) })).min(1).max(6),
@@ -146,7 +88,6 @@ export const contentSchema = z.object({
   }),
   faq: z.object({
     heading: headingSchema,
-    fallbackAnswer: text(240),
     items: z.array(z.object({ q: text(200), a: optionalText(1200) })).max(30),
   }),
   location: z.object({
@@ -155,8 +96,6 @@ export const contentSchema = z.object({
   }),
   footer: z.object({
     ctaTitle: text(120),
-    ctaButton: text(40),
-    image: photoSchema,
   }),
 });
 
@@ -164,4 +103,3 @@ export type SiteContent = z.infer<typeof contentSchema>;
 export type SectionKey = keyof SiteContent;
 export type Photo = z.infer<typeof photoSchema>;
 export type Heading = z.infer<typeof headingSchema>;
-export type GalleryCategory = SiteContent["gallery"]["items"][number]["category"];

@@ -1,47 +1,37 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Hanken_Grotesk } from "next/font/google";
+import { Albert_Sans, Reem_Kufi } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
-const hanken = Hanken_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-hanken",
-  display: "swap",
-});
+const albert = Albert_Sans({ subsets: ["latin"], variable: "--font-albert", display: "swap" });
 
-// High-contrast display serif, headings only. One static weight keeps the download small.
-const bodoni = Bodoni_Moda({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-bodoni",
-  display: "swap",
-});
+// Headings: round, drawn-with-a-compass letters that sit well next to the Sanaya logo.
+const kufi = Reem_Kufi({ subsets: ["latin"], variable: "--font-kufi", display: "swap" });
 
-const title = "Sanaya Events Place | Wedding & Events Venue in Tagaytay";
+const title = "Sanaya Catering | Catering and Events Venue in Tagaytay";
 const description =
-  "Events place in Tagaytay for weddings, debuts, corporate events and private parties, with catering at the heart of every celebration. 582 Maitim 2nd East, Tagaytay City.";
+  "Catering for weddings, debuts and company events in Tagaytay from ₱1,199 per guest, with our own air-conditioned venue. Build your event and see the price as you go.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
   description,
   alternates: { canonical: "/" },
-  keywords: ["events place in Tagaytay", "Tagaytay wedding venue", "debut venue Tagaytay", "corporate events Tagaytay", "catering Tagaytay"],
-  openGraph: { title, description, url: "/", siteName: "Sanaya Events Place", locale: "en_PH", type: "website" },
+  keywords: ["catering in Tagaytay", "Tagaytay wedding catering", "Sanaya Events Place", "Tagaytay wedding venue", "debut venue Tagaytay", "corporate events Tagaytay"],
+  openGraph: { title, description, url: "/", siteName: "Sanaya Catering", locale: "en_PH", type: "website" },
   twitter: { card: "summary_large_image", title, description },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f7f3ec",
+  themeColor: "#fbfbf8",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-PH" className={`${hanken.variable} ${bodoni.variable}`}>
+    <html lang="en-PH" className={`${albert.variable} ${kufi.variable}`}>
       <body className="font-sans antialiased">
         {children}
         <Analytics />

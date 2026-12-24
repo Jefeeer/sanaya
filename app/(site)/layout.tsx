@@ -5,15 +5,16 @@ import { CartProvider } from "@/components/cart/cart-context";
 import { CartBar, CartDrawer } from "@/components/cart/cart-drawer";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const { business, hero } = await getContent();
-  const venueLd = {
+  const { business, venue } = await getContent();
+  const businessLd = {
     "@context": "https://schema.org",
-    "@type": ["EventVenue", "LocalBusiness"],
+    "@type": ["LocalBusiness", "EventVenue"],
     name: business.name,
+    alternateName: business.venueName,
     description: business.description,
     slogan: business.tagline,
     url: siteUrl,
-    image: hero.image.src,
+    image: `${siteUrl}${venue.photos[0].src}`,
     telephone: business.phoneHref.replace(/^tel:/, ""),
     email: business.email,
     address: {
@@ -31,13 +32,13 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
 
   return (
     <CartProvider>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-cream">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
         Skip to content
       </a>
       {children}
       <CartDrawer />
       <CartBar />
-      <JsonLd data={venueLd} />
+      <JsonLd data={businessLd} />
     </CartProvider>
   );
 }

@@ -29,7 +29,7 @@ export function InquiryEditor({ inquiry }: { inquiry: InquiryRecord }) {
             {options.map(({ value, hint }) => (
               <label key={value} className="cursor-pointer">
                 <input type="radio" name="status" value={value} defaultChecked={inquiry.status === value} className="peer sr-only" />
-                <span className="flex min-h-14 flex-col justify-center rounded-xl border border-ink/10 px-3 py-2 transition hover:border-ink/25 peer-checked:border-moss peer-checked:bg-moss/[.06] peer-checked:ring-1 peer-checked:ring-moss peer-focus-visible:ring-2 peer-focus-visible:ring-terracotta">
+                <span className="flex min-h-14 flex-col justify-center rounded-xl border border-ink/10 px-3 py-2 transition hover:border-ink/25 peer-checked:border-leaf peer-checked:bg-leaf/[.06] peer-checked:ring-1 peer-checked:ring-leaf peer-focus-visible:ring-2 peer-focus-visible:ring-leaf">
                   <span className="flex items-center gap-1.5 text-sm font-medium">
                     <span aria-hidden className={`size-1.5 rounded-full ${statusStyle[value].dot}`} />
                     {statusStyle[value].label}
@@ -55,7 +55,7 @@ export function InquiryEditor({ inquiry }: { inquiry: InquiryRecord }) {
         <p className="mt-1 text-xs text-muted">Only your team sees these.</p>
 
         <div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className={`flex items-center gap-1.5 text-sm ${state.status === "error" ? "text-red-800" : "text-moss"}`} aria-live="polite">
+          <p className={`flex items-center gap-1.5 text-sm ${state.status === "error" ? "text-red-800" : "text-leaf"}`} aria-live="polite">
             {state.status === "saved" && <Check className="size-4" aria-hidden />}
             {state.message}
           </p>

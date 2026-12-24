@@ -1,71 +1,41 @@
 import Image from "next/image";
-import { MessageCircle, ArrowDown } from "lucide-react";
+import Link from "next/link";
+import { CATEGORIES, peso } from "@/lib/offers";
 import type { SiteContent } from "@/lib/content-schema";
-import { btn, Emph } from "../ui";
-import { QuickCheck } from "./quick-check";
+import { btn } from "../ui";
 
-export function Hero({ hero, business }: { hero: SiteContent["hero"]; business: SiteContent["business"] }) {
+const lowest = Math.min(...CATEGORIES.find((c) => c.id === "catering")!.offers.flatMap((o) => (o.price.type === "perGuest" ? [o.price.amount] : [])));
+
+/** Words on leaf green, the table beside them, and the facts people ask for first underneath. */
+export function Hero({ hero }: { hero: SiteContent["hero"] }) {
+  const facts = [{ value: `From ${peso(lowest)}`, label: "per guest" }, ...hero.facts];
   return (
-    <section id="top" className="relative isolate">
-      <div className="relative min-h-[88svh] overflow-hidden lg:min-h-[100svh]">
-        <Image
-          src={hero.image.src}
-          alt={hero.image.alt}
-          fill
-          preload
-          quality={80}
-          sizes="100vw"
-          className="animate-kenburns object-cover object-[50%_40%]"
-        />
-        {/* Mist + dusk wash for legible type */}
-        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(26,32,24,.55)_0%,rgba(26,32,24,.05)_30%,rgba(26,32,24,.25)_55%,rgba(26,32,24,.88)_100%)]" />
-        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(26,32,24,.5)_0%,rgba(26,32,24,.15)_45%,transparent_70%)]" />
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(80%_60%_at_85%_20%,rgba(184,151,90,.28),transparent_60%)] mix-blend-soft-light" />
-
-        <div className="relative mx-auto flex min-h-[88svh] max-w-7xl flex-col justify-end px-5 pb-24 pt-28 sm:px-8 lg:min-h-[100svh] lg:pb-20">
-          <div className="grid items-end gap-10 lg:grid-cols-[1fr_400px] lg:gap-16">
-            <div className="max-w-3xl text-white">
-              <p className="eyebrow flex items-center gap-3 text-[0.68rem] text-white/80">
-                {hero.eyebrow}
-              </p>
-              <h1 className="mt-6 text-display font-light">
-                <Emph text={hero.title} />
-              </h1>
-              <p className="mt-6 max-w-lg text-base leading-relaxed text-white/85 sm:text-lg">{hero.subtitle}</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#inquire" className={btn.primary}>Check your date</a>
-                <a href={business.messenger} target="_blank" rel="noopener" className={btn.ghostLight}>
-                  <MessageCircle className="size-4" aria-hidden /> Message us on Messenger
-                </a>
-              </div>
-              <div className="mt-10 flex flex-wrap items-center gap-2 text-xs text-white/80">
-                {hero.trust.map((t) => (
-                  <span key={t} className="rounded-full border border-white/25 bg-white/5 px-3 py-1.5 backdrop-blur-sm">{t}</span>
-                ))}
-                {business.listedOn && (
-                  <span className="ml-1 basis-full pt-2 text-white/70 sm:basis-auto sm:pt-0">
-                    Listed on <span className="text-white">{business.listedOn}</span>
-                  </span>
-                )}
-              </div>
-            </div>
-            <div className="hidden lg:block">
-              <QuickCheck />
-            </div>
+    <section id="top" className="pt-16 lg:pt-20">
+      <div className="grid bg-leaf-deep text-paper lg:min-h-[min(calc(100svh-12rem),44rem)] lg:grid-cols-[1fr_1.2fr]">
+        <div className="relative aspect-[4/3] sm:aspect-[2/1] lg:order-2 lg:aspect-auto">
+          <Image src={hero.image.src} alt={hero.image.alt} fill preload sizes="(min-width:1024px) 55vw, 100vw" quality={80} className="object-cover" />
+        </div>
+        <div className="flex flex-col justify-center px-5 py-12 sm:px-8 lg:py-16 lg:pl-[max(2rem,calc((100vw-1320px)/2+2rem))] lg:pr-14">
+          <h1 className="max-w-lg text-display">{hero.title}</h1>
+          <p className="mt-5 max-w-md text-lg leading-relaxed text-paper/85">{hero.subtitle}</p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link href="/customize" className={btn.light}>
+              Create your event
+            </Link>
+            <a href="#inquire" className={btn.outlineLight}>
+              Check your date
+            </a>
           </div>
         </div>
-
-        <a href="#events" aria-label="Scroll to event types" className="absolute bottom-6 right-6 hidden size-11 place-items-center rounded-full border border-white/30 text-white/80 transition hover:bg-white/10 lg:grid">
-          <ArrowDown className="size-4 animate-bounce [animation-duration:2.4s]" aria-hidden />
-        </a>
       </div>
-
-      {/* On smaller screens the date checker sits just under the photo */}
-      <div className="relative z-10 -mt-16 px-5 sm:px-8 lg:hidden">
-        <div className="mx-auto max-w-xl">
-          <QuickCheck />
-        </div>
-      </div>
+      <dl className="mx-auto grid max-w-[1320px] grid-cols-2 gap-x-6 gap-y-6 px-5 py-8 sm:px-8 lg:grid-cols-4">
+        {facts.map((f) => (
+          <div key={f.label} className="flex flex-col-reverse justify-end border-l border-marigold pl-4">
+            <dt className="text-muted">{f.label}</dt>
+            <dd className="font-display text-xl font-medium">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

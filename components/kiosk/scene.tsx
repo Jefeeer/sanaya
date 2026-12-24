@@ -25,6 +25,7 @@ function palette(motif?: string) {
   return { cloth, main, accent };
 }
 type Colours = ReturnType<typeof palette>;
+export const NEUTRAL = palette("motif-burgundy");
 
 export function Scene({ ids, className = "", label }: { ids: string[]; className?: string; label?: string }) {
   const pick = (prefix: string) => ids.find((id) => id.startsWith(prefix));
@@ -70,6 +71,9 @@ export function Scene({ ids, className = "", label }: { ids: string[]; className
       {pick("bar-") && <Bar c={c} />}
       {(pick("coffee-") || garnet) && <Coffee c={c} />}
       {(pick("memoir-") || garnet) && <Tripod />}
+
+      {(pick("lights-") || garnet) && <Towers party={ids.includes("lights-party")} />}
+      {(pick("host-") || garnet) && <Host />}
 
       <Table x={205} y={418} c={c} chairs={chairs} food={food} />
       <Table x={595} y={418} c={c} chairs={chairs} food={food} />
@@ -297,7 +301,7 @@ function Buffet({ c }: { c: Colours }) {
   );
 }
 
-function Bar({ c }: { c: Colours }) {
+export function Bar({ c }: { c: Colours }) {
   return (
     <g className={enter}>
       <path d="M170 236H254V242H170Z" fill="#4c3222" />
@@ -311,7 +315,7 @@ function Bar({ c }: { c: Colours }) {
   );
 }
 
-function Coffee({ c }: { c: Colours }) {
+export function Coffee({ c }: { c: Colours }) {
   return (
     <g className={enter}>
       <path d="M660 234V300M772 234V300" stroke="#4c3222" strokeWidth="5" />
@@ -329,12 +333,49 @@ function Coffee({ c }: { c: Colours }) {
   );
 }
 
-function Tripod() {
+export function Tripod() {
   return (
     <g className={enter}>
       <path d="M612 286L594 356M612 286L630 356M612 286V350" stroke="#23271f" strokeWidth="4" strokeLinecap="round" />
       <path d="M592 262H630V286H592ZM600 255H614V262H600Z" fill="#23271f" />
       <circle cx="590" cy="274" r="9" fill="#3c443b" stroke="#c9c4ba" strokeWidth="2" />
+    </g>
+  );
+}
+
+function Host() {
+  return (
+    <g transform="translate(272 300)">
+      {/* The entrance animation sets transform, so it needs its own group */}
+      <g className={enter}>
+      <path d="M-15 58L-13 8Q0 -2 13 8L15 58Z" fill="#fbf6e6" />
+      <path d="M0 6V40" stroke="#d9c48f" strokeWidth="2.5" />
+      <path d="M-12 56H12V92H3V64H-3V92H-12Z" fill="#23271f" transform="translate(0 -16)" />
+      <circle cy="-9" r="11" fill="#c0855c" />
+      <path d="M-11 -8C-13 -26 13 -26 11 -8C6 -16 -6 -17 -11 -8Z" fill="#1c1512" />
+      <path d="M13 16L20 10L11 0" stroke="#fbf6e6" strokeWidth="6" fill="none" strokeLinecap="round" />
+      <circle cx="10" cy="-1" r="3.6" fill="#333b36" />
+      </g>
+    </g>
+  );
+}
+
+function Towers({ party }: { party: boolean }) {
+  return (
+    <g className={enter}>
+      {[214, 586].map((x, i) => (
+        <g key={x} transform={`translate(${x} 0)`}>
+          {party && (
+            <g opacity=".34">
+              <path d="M0 150L-90 0H-20Z" fill="#e8c884" transform={i ? "scale(-1 1)" : undefined} />
+              <path d="M0 150L70 0H150Z" fill="#b9a0cc" transform={i ? "scale(-1 1)" : undefined} />
+            </g>
+          )}
+          <path d="M-9 350V160M9 350V160M-9 160L9 184L-9 208L9 232L-9 256L9 280L-9 304L9 328L-9 350" stroke="#7d8984" strokeWidth="3" fill="none" />
+          <path d="M-13 138H13V160H-13Z" fill="#23271f" />
+          <circle cy="148" r="7" fill={party ? "#ffd27a" : "#fff3cf"} />
+        </g>
+      ))}
     </g>
   );
 }
