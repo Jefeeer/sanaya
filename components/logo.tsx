@@ -12,7 +12,7 @@ const marks = { dark: markDark, light: markLight };
 export function Logo({ tone = "dark", className = "text-[1rem]", preload }: { tone?: "dark" | "light"; className?: string; preload?: boolean }) {
   return (
     <span className={`inline-flex w-[6.6em] flex-col items-stretch ${tone === "dark" ? "text-ink" : "text-paper"} ${className}`}>
-      <Image src={marks[tone]} alt="Sanaya" className="h-auto w-full" preload={preload} sizes="220px" quality={80} />
+      <Image src={marks[tone]} alt="Sanaya" className="h-auto w-full" preload={preload} sizes="150px" quality={80} />
       <span className="mt-[.3em] flex items-center gap-[.5em] leading-none">
         <span aria-hidden className="h-px flex-1 bg-marigold" />
         <span className="font-display text-[.72em] font-medium uppercase tracking-[.2em]">Catering</span>

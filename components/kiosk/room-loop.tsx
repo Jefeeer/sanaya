@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { peso, resolveCart } from "@/lib/offers";
 import { Scene } from "./scene";
@@ -17,14 +17,21 @@ const priced = LOOKS.map((ids) => resolveCart(ids.map((id) => ({ id })), 100));
 export function RoomLoop({ className = "" }: { className?: string }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    io.observe(box.current!);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (paused || !visible || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setInterval(() => setI((n) => (n + 1) % LOOKS.length), 3600);
     return () => clearInterval(timer);
-  }, [paused]);
+  }, [paused, visible]);
   const { items, total } = priced[i];
   return (
-    <div className={`relative ${className}`}>
+    <div ref={box} className={`relative ${className}`}>
       <button
         type="button"
         data-motion={paused ? "off" : "on"}

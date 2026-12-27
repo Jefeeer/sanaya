@@ -17,7 +17,7 @@ export function LeafTable({ className }: { className: string }) {
                     i % 2 ? "translate-y-[5cqh]" : "-translate-y-[7cqh]"
                   }`}
                 >
-                  <Image src={`/images/food/${p}.webp`} alt="" fill sizes="520px" quality={70} className="rounded-full object-cover" loading="eager" />
+                  <Image src={`/images/food/${p}.webp`} alt="" fill sizes="230px" quality={70} className="rounded-full object-cover" loading="eager" />
                 </span>
                 <Calamansi className={`mx-[5cqh] size-[20cqh] shrink-0 ${i % 2 ? "-translate-y-[22cqh] rotate-12" : "translate-y-[24cqh] -rotate-12"}`} />
               </div>

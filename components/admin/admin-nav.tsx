@@ -74,7 +74,7 @@ export function AdminNav({ adminName, newCount, upcomingCount }: { adminName: st
           <span className="grid size-10 shrink-0 place-items-center rounded-full bg-marigold/90 text-sm font-semibold text-night">{initials}</span>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm text-paper">{adminName}</p>
-            <p className="text-xs text-paper/70">Demo account</p>
+            <p className="text-xs text-paper/70">Admin</p>
           </div>
           <form action={logout}>
             <button className="grid size-11 place-items-center rounded-full text-paper/70 transition hover:bg-paper/10 hover:text-paper" aria-label="Sign out" title="Sign out">

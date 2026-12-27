@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { Armchair, ArrowLeft, ArrowRight, Camera, Check, Coffee, House, Mic, Minus, Palette, Plus, Sparkles, Trash2, UtensilsCrossed, type LucideIcon } from "lucide-react";
 import { CATEGORIES, GARNET_COVERS, RESERVATION_FEE, SETS, findOffer, peso, priceLabel, priceLine, resolveCart, type Category, type CategoryId } from "@/lib/offers";
 import type { SiteContent } from "@/lib/content-schema";
-import { EVENT_TYPES } from "@/lib/validators";
+import { EVENT_TYPES } from "@/lib/inquiry-basics";
 import { useCart } from "../cart/cart-context";
 import { LeafTable } from "../leaf-table";
 import { Logo } from "../logo";

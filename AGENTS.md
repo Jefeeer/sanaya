@@ -25,9 +25,10 @@ Zod 4, lucide-react icons, motion. Run `npm run typecheck` and `npm test` before
 
 ## Contracts
 
-- `lib/auth.ts`: demo login. `requireAdmin()` at the top of **every** admin page and admin server action.
-  Demo credentials: `admin@sanaya.ph` / `sanaya2026`.
-- `lib/store.ts`: JSON-file persistence in `.data/` (gitignored: it holds inquiry PII). Not durable on Vercel.
+- `lib/auth.ts`: one admin account. `requireAdmin()` at the top of **every** admin page and admin server action.
+  On Vercel the password is `ADMIN_PASSWORD` and the cookie key `ADMIN_SESSION_SECRET`; without both nobody can sign in. Locally: `admin@sanaya.ph` / `sanaya2026`.
+- `lib/store.ts`: inquiries in Supabase once `SUPABASE_URL` and `SUPABASE_SECRET_KEY` are set (table in `supabase/migrations`; the owner supplies the project).
+  Without them it is demo mode: sample data and JSON files in `.data/` (gitignored: it holds inquiry PII). On Vercel an inquiry that cannot be saved falls back to a prefilled email, never a false thank-you.
   A **booking** is an inquiry with status `booked`.
 - `content/site.ts` (shape in `lib/content-schema.ts`): all landing-page copy and photos, edited in code.
 - `lib/offers.ts`: venue packages, catering and partner suppliers (Memoir Studio, Two in a Cup) with prices from the
@@ -43,6 +44,8 @@ Zod 4, lucide-react icons, motion. Run `npm run typecheck` and `npm test` before
   `public/videos` (H.264, faststart, under about 12 MB). `tests/media.test.ts` fails if a referenced file is missing. `components/clip.tsx` loads a video only when pressed.
 - Supplier photos and videos: set `image` and `video` on an offer (Facebook reel, YouTube link or a local mp4). Categories with `sample: true` are placeholders, labelled
   as samples and priced `{ type: "quote" }`; a test stops invented prices. Ready-made events are `SETS` in `offers.ts`.
+- Phone speed: client components import `EVENT_TYPES` and `manilaToday` from `lib/inquiry-basics.ts`, never `lib/validators.ts` (it ships Zod; `tests/client-bundle.test.ts`).
+  Landing sections below the first screens use `content-visibility` (`globals.css`), so jump to them with a real `#hash` link, never `scrollIntoView` or `next/link`.
 - Pure helpers in `components/admin-inquiries/inquiry-utils.ts` are tested by `tests/inquiries.test.ts`
   (`node --experimental-strip-types --test`), so keep them free of `@/` imports and Next APIs.
 

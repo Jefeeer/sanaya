@@ -25,7 +25,8 @@ export function CartDrawer() {
   const garnetOverlap = cart.has("garnet") && cart.items.some((i) => GARNET_COVERS.has(i.category));
 
   // The kiosk has its own "send" step; everywhere else the form is on the landing page.
-  const sendHref = usePathname() === "/customize" ? "/customize?at=send" : "/#inquire";
+  const inKiosk = usePathname() === "/customize";
+  const send = { onClick: () => cart.setOpen(false), className: `${btn.primary} mt-4 w-full`, children: "Send these to Sanaya" };
 
   return (
     <dialog
@@ -142,9 +143,7 @@ export function CartDrawer() {
             An estimate only: we confirm prices and availability for your date. A {peso(RESERVATION_FEE)} reservation fee secures your date.
           </p>
           {cart.items.length > 0 && (
-            <Link href={sendHref} onClick={() => cart.setOpen(false)} className={`${btn.primary} mt-4 w-full`}>
-              Send these to Sanaya
-            </Link>
+            inKiosk ? <Link href="/customize?at=send" {...send} /> : <a href="/#inquire" {...send} />
           )}
         </div>
       </div>

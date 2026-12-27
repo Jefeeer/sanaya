@@ -19,7 +19,7 @@ export default async function Home() {
   return (
     <>
       <SiteHeader business={business} nav={c.nav} />
-      <main id="main">
+      <main id="main" className="landing">
         <Hero hero={c.hero} />
         <Occasions section={c.occasions} />
         <MenuBoard section={c.menu} />

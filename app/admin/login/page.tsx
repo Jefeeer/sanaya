@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { redirect } from "next/navigation";
-import { getAdmin, DEMO_ADMIN } from "@/lib/auth";
+import { demoLogin, getAdmin } from "@/lib/auth";
 import { getContent } from "@/lib/store";
 import { Logo } from "@/components/logo";
 import { LoginForm } from "./login-form";
@@ -29,15 +29,15 @@ export default async function LoginPage() {
           <h1 className="mt-2 text-[2.2rem] font-normal leading-tight">Welcome back.</h1>
           <p className="mt-2 text-sm text-muted">Sign in to manage inquiries and bookings.</p>
           <LoginForm />
-          <div className="mt-8 rounded-2xl border border-dashed border-marigold/60 bg-mist/50 p-4 text-xs text-muted">
+          {demoLogin && <div className="mt-8 rounded-2xl border border-dashed border-marigold/60 bg-mist/50 p-4 text-xs text-muted">
             <p className="font-medium text-ink">Demo account</p>
             <p className="mt-1.5">
-              Email: <code className="text-ink">{DEMO_ADMIN.email}</code>
+              Email: <code className="text-ink">{demoLogin.email}</code>
             </p>
             <p>
-              Password: <code className="text-ink">{DEMO_ADMIN.password}</code>
+              Password: <code className="text-ink">{demoLogin.password}</code>
             </p>
-          </div>
+          </div>}
         </div>
       </div>
     </main>

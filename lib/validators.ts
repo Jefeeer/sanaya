@@ -1,17 +1,13 @@
 import { z } from "zod";
+import { EVENT_TYPES, manilaToday } from "./inquiry-basics.ts";
 
-export const EVENT_TYPES = ["Wedding", "Debut / Birthday", "Corporate / Team event", "Intimate celebration", "Other"] as const;
+export { EVENT_TYPES, manilaToday };
 
 /** Accepts 09xx xxx xxxx, 9xx..., +639xx / 639xx with spaces or dashes. Returns +639XXXXXXXXX or null. */
 export function normalizePhPhone(input: string): string | null {
   const digits = input.replace(/[\s\-().]/g, "");
   const m = digits.match(/^(?:\+?63|0)?(9\d{9})$/);
   return m ? `+63${m[1]}` : null;
-}
-
-/** Today's date in Manila as YYYY-MM-DD (the venue's calendar, not the server's). */
-export function manilaToday(now = new Date()): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Manila" }).format(now);
 }
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Pick a date");

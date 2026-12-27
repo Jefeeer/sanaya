@@ -6,7 +6,7 @@ import { startTransition, useActionState, useEffect, useRef } from "react";
 import { Phone, MessageCircle, Mail, Send, Loader2, AlertCircle, ShoppingBag } from "lucide-react";
 import { submitInquiry, type InquiryState } from "@/app/actions/inquiry";
 import type { SiteContent } from "@/lib/content-schema";
-import { EVENT_TYPES } from "@/lib/validators";
+import { EVENT_TYPES } from "@/lib/inquiry-basics";
 import { peso } from "@/lib/offers";
 import { useCart } from "../cart/cart-context";
 import { PREFILL_EVENT, type Prefill } from "../prefill";
