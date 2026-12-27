@@ -94,8 +94,11 @@ html:has(dialog[open]) { overflow: hidden; }
    So jump to landing sections with a real #hash, never scrollIntoView or next/link. */
 html:not(:has(:target)) .landing > section:nth-child(n + 3) {
   content-visibility: auto;
-  contain-intrinsic-size: auto 900px;
+  /* At least the tallest real height (768px wide): with a lower guess, accessibility checkers see sections overlapping. */
+  contain-intrinsic-size: auto var(--guess, 1150px);
 }
+#menu, #catering, #suppliers, #inquire { --guess: 2750px; }
+#venue { --guess: 3400px; }
 
 /* Scroll reveal (components/reveal.tsx). Content stays visible without JS or with reduced motion. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
