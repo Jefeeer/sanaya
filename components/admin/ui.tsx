@@ -1,5 +1,5 @@
 export const field =
-  "mt-1.5 w-full rounded-xl border border-ink/12 bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink/35 focus:border-leaf focus:ring-4 focus:ring-leaf/10";
+  "mt-1.5 w-full rounded-xl border border-ink/55 bg-white px-3.5 py-3 text-sm text-ink outline-none transition placeholder:text-ink/70 focus:border-leaf focus:ring-4 focus:ring-leaf/10";
 
 export const card = "rounded-2xl border border-ink/[.07] bg-white shadow-[0_1px_2px_rgba(34,38,31,.04),0_8px_24px_-18px_rgba(34,38,31,.25)]";
 

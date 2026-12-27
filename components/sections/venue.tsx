@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { CATEGORIES, priceLabel } from "@/lib/offers";
 import type { SiteContent } from "@/lib/content-schema";
+import { Clip } from "../clip";
 import { SectionHeading, btn } from "../ui";
 
 const packages = CATEGORIES.find((c) => c.id === "venue")!.offers;
 
-/** Sanaya Events Place, in its own photos. They are small originals, so none is shown wider than about 450px. */
+/** Sanaya Events Place: the hall and garden, the venue film, the rooms, then the two venue packages. */
 export function Venue({ section }: { section: SiteContent["venue"] }) {
   const [main, ...rest] = section.photos;
   return (
@@ -23,9 +24,6 @@ export function Venue({ section }: { section: SiteContent["venue"] }) {
                 </li>
               ))}
             </ul>
-            <a href={section.reel} target="_blank" rel="noopener" className={`${btn.outline} mt-8`}>
-              Watch the hall on Facebook <ArrowUpRight className="size-5" aria-hidden />
-            </a>
           </div>
           <div className="grid grid-cols-[1.52fr_1fr] gap-3 sm:gap-4">
             <VenuePhoto photo={main} className="aspect-[3/4.6]" />
@@ -35,6 +33,29 @@ export function Venue({ section }: { section: SiteContent["venue"] }) {
               ))}
             </div>
           </div>
+        </div>
+
+        <Clip
+          src={section.film.src}
+          poster={section.film.poster}
+          label={section.film.label}
+          sizes="(min-width:1320px) 1256px, 100vw"
+          className="mt-12 aspect-video lg:mt-20"
+        />
+
+        <div className="mt-16 lg:mt-20">
+          <h3 className="text-3xl">{section.rooms.heading.title}</h3>
+          <p className="mt-3 max-w-xl text-lg leading-relaxed text-muted">{section.rooms.heading.intro}</p>
+          <ul className="mt-8 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-4 lg:grid-cols-4">
+            {section.rooms.photos.map((p) => (
+              <li key={p.src}>
+                <span className="relative block aspect-[4/3] overflow-hidden rounded-sm bg-leaf-deep">
+                  <Image src={p.src} alt={p.alt} fill sizes="(min-width:1024px) 24vw, 50vw" quality={80} className="object-cover" />
+                </span>
+                <span className="mt-3 block font-semibold">{p.caption}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="mt-16 grid gap-5 lg:mt-20 lg:grid-cols-2">
@@ -66,7 +87,7 @@ export function Venue({ section }: { section: SiteContent["venue"] }) {
 function VenuePhoto({ photo, className }: { photo: SiteContent["venue"]["photos"][number]; className: string }) {
   return (
     <figure className={`relative overflow-hidden rounded-sm bg-leaf-deep ${className}`}>
-      <Image src={photo.src} alt={photo.alt} fill sizes="(min-width:1024px) 34vw, 60vw" quality={80} className="object-cover" />
+      <Image src={photo.src} alt={photo.alt} fill sizes="(min-width:1024px) 45vw, 75vw" quality={80} className="object-cover" />
     </figure>
   );
 }

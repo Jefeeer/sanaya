@@ -39,11 +39,11 @@ export function SiteFooter({ business, nav, footer }: { business: SiteContent["b
             <ul className="mt-2 grid grid-cols-2 gap-x-6">
               {nav.map((n) => (
                 <li key={n.href}>
-                  <a href={n.href} className="inline-flex min-h-11 items-center transition hover:text-paper">{n.label}</a>
+                  <a href={n.href} className="inline-flex min-h-11 min-w-11 items-center transition hover:text-paper">{n.label}</a>
                 </li>
               ))}
               <li>
-                <a href="/#inquire" className="inline-flex min-h-11 items-center transition hover:text-paper">Inquire</a>
+                <a href="/#inquire" className="inline-flex min-h-11 min-w-11 items-center transition hover:text-paper">Inquire</a>
               </li>
             </ul>
           </nav>

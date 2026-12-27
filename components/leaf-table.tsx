@@ -7,7 +7,7 @@ const PLATES = ["penne", "chicken", "salad", "prawn", "beef", "rice", "bowl"];
 export function LeafTable({ className }: { className: string }) {
   return (
     <div aria-hidden className={`leaf-table w-full overflow-x-clip [container-type:size] ${className}`}>
-      <div className="flex h-full w-max animate-[table-slide_80s_linear_infinite] items-center">
+      <div className="flex h-full w-max animate-[table-slide_80s_linear_infinite] items-center [html:has([data-motion=off])_&]:[animation-play-state:paused]">
         {[0, 1].map((half) => (
           <div key={half} className="flex shrink-0 items-center">
             {PLATES.map((p, i) => (

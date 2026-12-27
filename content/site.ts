@@ -50,8 +50,7 @@ export const defaultContent: SiteContent = {
   hero: {
     title: "Wedding and event catering in Tagaytay",
     subtitle: "We cook, style the tables and serve your guests. If you still need a place, we have our own venue too.",
-    // Stock photo (CC0). TODO(owner): a wide, high-resolution photo of a table Sanaya styled.
-    image: { src: "/images/events/table.webp", alt: "Round table set with white linen, gold-ribboned napkins and a tall white flower centerpiece" },
+    image: { src: "/images/events/hall-set.webp", alt: "Sanaya's hall set for a reception: round tables, gold chairs and a hanging flower ceiling" },
     // The lowest catering price is added in front of these by the hero.
     facts: [
       { value: "Styling included", label: "tables, flowers and backdrop" },
@@ -60,14 +59,14 @@ export const defaultContent: SiteContent = {
     ],
   },
 
-  // Stock photos (CC0). TODO(owner): replace with photos of events Sanaya catered.
+  // Photos from the owner's Drive portfolio (December 2026).
   occasions: {
     heading: { title: "Events we cater", intro: "" },
     items: [
-      { title: "Weddings", eventType: "Wedding", body: "Buffet for your guests, plated service for the VIP table.", image: { src: "/images/events/wedding.webp", alt: "Long wedding table with white linen, folded napkins and flower arrangements" } },
-      { title: "Debuts and birthdays", eventType: "Debut / Birthday", body: "Stage backdrop, cake table and a styled hall.", image: { src: "/images/events/debut.webp", alt: "Ballroom with round tables and tall pink rose centerpieces under purple light" } },
-      { title: "Company events", eventType: "Corporate / Team event", body: "Year-end parties, launches and team dinners.", image: { src: "/images/events/company.webp", alt: "Waiter in black holding a silver tray of sparkling wine" } },
-      { title: "Family celebrations", eventType: "Intimate celebration", body: "Smaller gatherings, with the same care at every table.", image: { src: "/images/events/family.webp", alt: "Small table with a blue runner, white plates and a green hydrangea arrangement" } },
+      { title: "Weddings", eventType: "Wedding", body: "Buffet for your guests, plated service for the VIP table.", image: { src: "/images/events/ceremony.webp", alt: "Garden ceremony at Sanaya with a white flower aisle leading to a peach draped backdrop" } },
+      { title: "Debuts and birthdays", eventType: "Debut / Birthday", body: "Stage backdrop, cake table and a styled hall.", image: { src: "/images/events/debut-stage.webp", alt: "Sanaya's hall in pink light, with a lit dance floor in front of the stage" } },
+      { title: "Company events", eventType: "Corporate / Team event", body: "Year-end parties, launches and team dinners.", image: { src: "/images/events/company-table.webp", alt: "Long table with flowers and gold plates near the lit stage in Sanaya's hall" } },
+      { title: "Family celebrations", eventType: "Intimate celebration", body: "Smaller gatherings, with the same care at every table.", image: { src: "/images/events/flowers-table.webp", alt: "Table with folded blue napkins and pink and blue roses" } },
     ],
   },
 
@@ -79,21 +78,25 @@ export const defaultContent: SiteContent = {
   },
 
   menu: {
-    heading: { title: "The menu", intro: "A selection from our 2026 catering menu." },
-    // From the 2026 catering menu. TODO(owner): send the full dish list.
+    heading: { title: "The menu", intro: "Pick your dishes from the full 2026 menu. How many you choose depends on the package." },
+    // From the 2026 catering flyer. TODO(owner): the brochure also lists five "CW" chicken flavours; confirm what they are.
     courses: [
-      { course: "To start", dishes: ["Bruschetta", "Beef and mushroom croquettes", "Vietnamese rolls"] },
-      { course: "Soup", dishes: ["Cream of mushroom", "Chicken and corn", "Creamy potato"] },
-      { course: "Mains", dishes: ["Beef kare-kare", "Honey-glazed pork", "Chicken à la king", "Baked salmon"] },
-      { course: "Pasta", dishes: ["Truffle pasta with butter-seared salmon", "Filipino-style spaghetti"] },
-      { course: "Dessert", dishes: ["Banoffee", "Mango tapioca", "Buko pandan", "Coffee jelly"] },
+      { course: "Appetizers", dishes: ["Tomato and cheese roll", "Classic bruschetta", "Fried spinach ravioli with marinara", "Deviled eggs", "Classic French toast", "Beef and mushroom croquettes", "Beef and cheese lumpia", "Vietnamese roll"] },
+      { course: "Soup", dishes: ["Egg drop soup", "Chicken and corn soup", "Creamy potato soup", "Cream of mushroom soup"] },
+      { course: "Salads", dishes: ["Panzanella", "High-protein cucumber salad", "Green salad with mustard vinaigrette", "Caesar salad"] },
+      { course: "Pasta", dishes: ["Garlic butter shrimp pasta", "Fettuccine Alfredo", "French onion pasta", "Sausage pasta", "Authentic French carbonara", "Truffle pasta with butter-seared salmon", "Creamy tuna pesto", "Tuna pesto", "Creamy spicy shrimp", "Filipino-style spaghetti", "Filipino-style carbonara"] },
+      { course: "Chicken", dishes: ["Chicken fillet in mango sauce", "Honey garlic chicken fillet", "Chicken à la king", "Chicken Aguinaldo", "Chicken teriyaki", "Pepper cream chicken fillet", "Chicken with cream of mushroom", "Chicken salpicao", "Sweet and sour chicken fillet", "Orange glazed chicken", "Crispy honey garlic chicken fillet", "Classic fried chicken"] },
+      { course: "Beef", dishes: ["Manila red wine beef stew", "Beef kare-kare", "Roast beef with mushroom and herbs", "Black pepper beef broccoli", "Beef salpicao", "Beef mechado"] },
+      { course: "Pork", dishes: ["Honey-glazed pork", "Lemon ginger pork", "Roast pork in special sauce", "Pork hamonado", "Pork tonkatsu", "Sweet and sour pork", "Garlic and peanut pork", "Pork salpicao", "Cheesy pork lumpiang shanghai", "Kare-kare with lechon kawali"] },
+      { course: "Fish", dishes: ["Fish lumpiang shanghai", "Chinese-style sweet and sour fish fillet", "Rellenong bangus", "Spanish-style bangus", "Mixed seafood in Cajun or sweet sauce", "Fish fillet in mustard sauce", "Steamed fish", "Cheesy baked bangus", "Cheesy baked salmon"] },
+      { course: "Dessert", dishes: ["Banoffee", "Mango tapioca", "Buko pandan salad", "Coffee jelly", "Macaroni salad"] },
     ],
-    // Stock photos (CC0). TODO(owner): replace with photos of Sanaya's own food.
+    // Sanaya's own food, from the owner's catering reel and brochure.
+    reel: { src: "/videos/catering.mp4", poster: { src: "/images/food/buffet-line.webp", alt: "Sanaya's buffet line of open chafing dishes under rattan lamps" }, label: "Watch the buffet" },
     images: [
-      { src: "/images/food/plate-salmon.webp", alt: "Salmon fillet on greens with a diced vegetable salsa" },
-      { src: "/images/food/plate-beef.webp", alt: "Beef tenderloin in gravy with asparagus and baked tomato" },
-      { src: "/images/food/plate-pasta.webp", alt: "Pesto farfalle with cherry tomatoes" },
-      { src: "/images/food/dessert.webp", alt: "Small jars of cream dessert topped with strawberries" },
+      { src: "/images/food/chicken-tray.webp", alt: "Tray of glazed chicken with pineapple, peppers and lemon" },
+      { src: "/images/food/truffle-pasta.webp", alt: "Plate of truffle pasta topped with basil" },
+      { src: "/images/food/mushroom-cream.webp", alt: "Tray in mushroom cream sauce with fresh rosemary" },
     ],
   },
 
@@ -104,23 +107,39 @@ export const defaultContent: SiteContent = {
     },
   },
 
-  // Photos from Sanaya's own Facebook reels. TODO(owner): send the originals for sharper copies.
+  // Photos and film from the owner's Drive portfolio (December 2026).
   venue: {
     heading: {
       title: "Sanaya Events Place, our own venue",
-      intro: "A hall in Maitim 2nd East with draped ceilings and hanging wisteria, and a pool outside for the ceremony.",
+      intro: "An air-conditioned hall with a draped, flower-hung ceiling, a garden courtyard for the ceremony, and rooms for the night.",
     },
     photos: [
-      { src: "/images/venue/hall.webp", alt: "Hall entrance with hanging greenery and lamps, a lit glass floor and a red carpet to the stage" },
-      { src: "/images/venue/pool.webp", alt: "Glass-topped aisle built across the swimming pool, with white chairs on both sides" },
-      { src: "/images/venue/cottages.webp", alt: "A-frame cottages under coconut palms during an outdoor ceremony" },
+      { src: "/images/venue/flower-ceiling.webp", alt: "Hanging flower chandelier under a draped, starlit ceiling, with the stage behind" },
+      { src: "/images/venue/garden-arch.webp", alt: "White and orange flower arch at the entrance to a garden ceremony" },
+      { src: "/images/venue/hall-dusk.webp", alt: "The hall from outside at dusk, with lit steps and string lights" },
     ],
-    facts: ["Up to 150 guests", "Fully air-conditioned", "6 hours of private use", "Parking for 30 cars", "Suppliers' lounge"],
-    reel: "https://www.facebook.com/reel/1395873542680824/",
+    facts: ["Up to 150 guests", "Fully air-conditioned, with a backup generator", "6 hours of private use", "Garden courtyard for the ceremony", "Parking for 30 cars", "Suppliers' lounge"],
+    film: { src: "/videos/sanaya-film.mp4", poster: { src: "/images/venue/couple-steps.webp", alt: "Bride and groom on the flower-lined steps of the hall" }, label: "Watch the venue film, 1 minute" },
+    rooms: {
+      heading: { title: "Stay the night", intro: "Couple, deluxe and family rooms beside the pool, with a Smart TV, hot and cold showers and Wi-Fi. Ask us for room rates." },
+      photos: [
+        { src: "/images/venue/pool-cabins.webp", alt: "Swimming pool beside a row of thatched A-frame cabins", caption: "Pool and cabins" },
+        { src: "/images/venue/room-cabin.webp", alt: "A-frame cabin room with a double bed, daybed and TV", caption: "A-frame cabin" },
+        { src: "/images/venue/room-teal.webp", alt: "Room with a double bed, white panelled walls and teal beams", caption: "Room for two" },
+        { src: "/images/venue/room-family.webp", alt: "Large wood-lined room with several double beds, a table and a sofa", caption: "Family room" },
+      ],
+    },
   },
 
   suppliers: {
     heading: { title: "Suppliers we work with", intro: "Add any of them to your event. We coordinate them for you." },
+    cards: [
+      { category: "photo", step: "photo", image: { src: "/images/suppliers/photo.webp", alt: "Bride and groom in Sanaya's hall, lit from behind" } },
+      { category: "host", step: "host", names: "Emzie Madrigal, Gee Santos, Nick Jagger", image: { src: "/images/suppliers/host-gee.webp", alt: "Host Gee Santos smiling at a wedding reception" } },
+      { category: "makeup", step: "crew", names: "Ervin Braga, KM Modern Beauty by Khai", image: { src: "/images/suppliers/makeup-ervin.webp", alt: "Bride with soft makeup and a lace veil" } },
+      { category: "cake", step: "crew", image: { src: "/images/suppliers/cake-roses.webp", alt: "Two-tier white cake with roses down the side" } },
+      { category: "lights", step: "crew", image: { src: "/images/suppliers/lights.webp", alt: "Couple dancing in front of warm stage beams" } },
+    ],
     note: "Crew meals for supplier teams are ₱200–220 per meal and quoted separately.",
   },
 
@@ -151,7 +170,10 @@ export const defaultContent: SiteContent = {
         q: "How many guests fit in the venue?",
         a: "The fully air-conditioned venue fits up to 150 guests. The all-in Garnet package is priced for 70, 100 or 150 guests, with ₱1,400 for each additional guest.",
       },
-      { q: "Can we hold the ceremony and reception in one place?", a: "" },
+      {
+        q: "Can we hold the ceremony and reception in one place?",
+        a: "Yes. The garden courtyard is set up for outdoor ceremonies and cocktails, and the reception follows in the air-conditioned hall. If you prefer a church wedding, there are several nearby; see the list beside the map.",
+      },
       {
         q: "What is included in your packages?",
         a: "Opal is the venue on its own: up to 6 hours of private use, stage, ceiling treatment, basic backdrop, tables and chairs. Garnet is all-in: the venue plus catering with styling, photo and video, hair and makeup, coordination, emcee, cake, florists and a hotel stay. Open a package on the Create your event page for the full list.",
@@ -161,7 +183,7 @@ export const defaultContent: SiteContent = {
       { q: "Is there parking for guests?", a: "Yes, there is parking for up to 30 cars, and a lounge for your suppliers." },
       {
         q: "Do you have a bridal room or accommodations?",
-        a: "The Garnet package includes a couple room and a deluxe room, with use of the swimming pool, hot and cold shower, fresh towels, Wi-Fi and a Smart TV.",
+        a: "Yes, there are couple, deluxe and family rooms on site. The Garnet package includes one room, with use of the swimming pool, hot and cold shower, fresh towels, Wi-Fi and a Smart TV.",
       },
       { q: "What happens if it rains?", a: "" },
       {
@@ -178,6 +200,19 @@ export const defaultContent: SiteContent = {
     directions: [
       "Located at 582 Maitim 2nd East, Tagaytay City.",
       "From Manila, take SLEX or CAVITEX–CALAX toward Tagaytay, then follow your map app to the pin.",
+    ],
+    // From the owner's brochure.
+    churches: [
+      "Our Lady of Lourdes Parish",
+      "Our Lady of Ephesus Chapel",
+      "St. John Marie Vianney Parish Church",
+      "Ina ng Laging Saklolo Parish",
+      "St. Augustine Parish Church",
+      "Iglesia ni Cristo, Lokal ng Tagaytay",
+      "Our Lady of Manaoag Tagaytay",
+      "San Antonio de Padua Church",
+      "St. Mary Magdalene Parish Church",
+      "Santuario di Padre Pio, Capuchins",
     ],
   },
 

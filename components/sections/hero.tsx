@@ -12,8 +12,8 @@ export function Hero({ hero }: { hero: SiteContent["hero"] }) {
   return (
     <section id="top" className="pt-16 lg:pt-20">
       <div className="grid bg-leaf-deep text-paper lg:min-h-[min(calc(100svh-12rem),44rem)] lg:grid-cols-[1fr_1.2fr]">
-        <div className="relative aspect-[4/3] sm:aspect-[2/1] lg:order-2 lg:aspect-auto">
-          <Image src={hero.image.src} alt={hero.image.alt} fill preload sizes="(min-width:1024px) 55vw, 100vw" quality={80} className="object-cover" />
+        <div className="relative aspect-[4/3] w-full sm:aspect-[2/1] max-lg:landscape:max-h-[50svh] lg:order-2 lg:aspect-auto">
+          <Image src={hero.image.src} alt={hero.image.alt} fill preload sizes="(min-width:1024px) 80vw, 115vw" quality={80} className="object-cover" />
         </div>
         <div className="flex flex-col justify-center px-5 py-12 sm:px-8 lg:py-16 lg:pl-[max(2rem,calc((100vw-1320px)/2+2rem))] lg:pr-14">
           <h1 className="max-w-lg text-display">{hero.title}</h1>

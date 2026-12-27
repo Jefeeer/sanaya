@@ -23,13 +23,13 @@ export function AdminNav({ adminName, newCount, upcomingCount }: { adminName: st
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-svh flex-col bg-night text-paper/70 lg:flex">
         <div className="px-6 pb-6 pt-7">
-          <Link href="/admin" aria-label="Admin overview" className="inline-block">
+          <Link href="/admin" aria-label="Sanaya Catering admin overview" className="inline-block">
             <Logo tone="light" className="text-[1.1rem]" />
           </Link>
         </div>
 
         <nav aria-label="Admin" className="flex-1 px-3">
-          <p className="px-3 pb-2 text-[0.68rem] font-medium uppercase tracking-[0.16em] text-paper/35">Workspace</p>
+          <p className="px-3 pb-2 text-[0.68rem] font-medium uppercase tracking-[0.16em] text-paper/70">Workspace</p>
           <ul className="space-y-1">
             {links.map(({ href, label, Icon }) => {
               const on = active(href);
@@ -62,7 +62,7 @@ export function AdminNav({ adminName, newCount, upcomingCount }: { adminName: st
             })}
           </ul>
 
-          <p className="mt-8 px-3 pb-2 text-[0.68rem] font-medium uppercase tracking-[0.16em] text-paper/35">Website</p>
+          <p className="mt-8 px-3 pb-2 text-[0.68rem] font-medium uppercase tracking-[0.16em] text-paper/70">Website</p>
           <a href="/" target="_blank" rel="noopener" className="group flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm transition hover:bg-paper/[.05] hover:text-paper">
             <Globe className="size-[18px] shrink-0" aria-hidden />
             View live site
@@ -74,10 +74,10 @@ export function AdminNav({ adminName, newCount, upcomingCount }: { adminName: st
           <span className="grid size-10 shrink-0 place-items-center rounded-full bg-marigold/90 text-sm font-semibold text-night">{initials}</span>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm text-paper">{adminName}</p>
-            <p className="text-xs text-paper/45">Demo account</p>
+            <p className="text-xs text-paper/70">Demo account</p>
           </div>
           <form action={logout}>
-            <button className="grid size-11 place-items-center rounded-full text-paper/60 transition hover:bg-paper/10 hover:text-paper" aria-label="Sign out" title="Sign out">
+            <button className="grid size-11 place-items-center rounded-full text-paper/70 transition hover:bg-paper/10 hover:text-paper" aria-label="Sign out" title="Sign out">
               <LogOut className="size-4" aria-hidden />
             </button>
           </form>
@@ -86,7 +86,7 @@ export function AdminNav({ adminName, newCount, upcomingCount }: { adminName: st
 
       {/* Phone & tablet: slim top bar… */}
       <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-ink/[.06] bg-paper/90 px-4 backdrop-blur-xl sm:px-6 lg:hidden">
-        <Link href="/admin" aria-label="Admin overview">
+        <Link href="/admin" aria-label="Sanaya Catering admin overview">
           <Logo tone="dark" className="text-[.95rem]" />
         </Link>
         <div className="flex items-center gap-1">
@@ -112,7 +112,7 @@ export function AdminNav({ adminName, newCount, upcomingCount }: { adminName: st
                 <Link
                   href={href}
                   aria-current={on ? "page" : undefined}
-                  className={`relative flex min-h-16 flex-col items-center justify-center gap-1 text-[0.7rem] transition ${on ? "text-paper" : "text-paper/55"}`}
+                  className={`relative flex min-h-16 flex-col items-center justify-center gap-1 text-[0.7rem] transition ${on ? "text-paper" : "text-paper/70"}`}
                 >
                   {on && <span aria-hidden className="absolute top-0 h-0.5 w-10 rounded-b-full bg-marigold" />}
                   <span className="relative">

@@ -6,6 +6,7 @@ import { Check, Plus } from "lucide-react";
 import { CATEGORIES, peso, priceLabel, priceLine } from "@/lib/offers";
 import type { SiteContent } from "@/lib/content-schema";
 import { useCart } from "../cart/cart-context";
+import { Clip } from "../clip";
 import { SectionHeading } from "../ui";
 
 const packages = CATEGORIES.find((c) => c.id === "catering")!.offers;
@@ -89,33 +90,54 @@ export function Catering({ section }: { section: SiteContent["catering"] }) {
   );
 }
 
-/** Four plates, then the dishes by course like a printed menu card. */
+/** The buffet reel and three dishes, then every dish by course like a printed menu card. On phones each course folds. */
 export function MenuBoard({ section }: { section: SiteContent["menu"] }) {
   return (
     <section id="menu" className="bg-mist">
       <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-28">
         <SectionHeading heading={section.heading} />
-        <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-12 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-12 lg:grid-cols-4">
+          <Clip src={section.reel.src} poster={section.reel.poster} label={section.reel.label} sizes="(min-width:1024px) 24vw, 50vw" className="aspect-square" playingClassName="col-span-2 aspect-[9/14] lg:row-span-2 lg:aspect-square" />
           {section.images.map((p) => (
-            <li key={p.src} className="relative aspect-square overflow-hidden rounded-sm">
-              <Image src={p.src} alt={p.alt} fill sizes="(min-width:1024px) 24vw, 50vw" quality={80} className="object-cover" />
-            </li>
-          ))}
-        </ul>
-        <dl className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
-          {section.courses.map((c) => (
-            <div key={c.course}>
-              <dt className="border-b border-marigold pb-3 font-display text-xl font-medium">{c.course}</dt>
-              {c.dishes.map((d) => (
-                <dd key={d} className="mt-3 leading-snug">
-                  {d}
-                </dd>
-              ))}
+            <div key={p.src} className="relative aspect-square overflow-hidden rounded-sm">
+              <Image src={p.src} alt={p.alt} fill sizes="(min-width:1024px) 36vw, 75vw" quality={80} className="object-cover" />
             </div>
           ))}
-        </dl>
-        <p className="mt-10 text-sm text-muted">Sample photos. You choose your dishes with us at the food tasting.</p>
+        </div>
+        <div className="mt-10 gap-x-10 sm:columns-2 lg:mt-12 lg:columns-4">
+          {section.courses.map((c) => (
+            <Course key={c.course} {...c} />
+          ))}
+        </div>
       </div>
     </section>
+  );
+}
+
+function Course({ course, dishes }: SiteContent["menu"]["courses"][number]) {
+  const list = (
+    <ul className="space-y-2.5 pb-6 pt-4 leading-snug sm:pb-10">
+      {dishes.map((d) => (
+        <li key={d}>{d}</li>
+      ))}
+    </ul>
+  );
+  return (
+    <>
+      <details className="group border-b border-ink/15 sm:hidden [&_summary::-webkit-details-marker]:hidden">
+        <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 font-display text-xl font-medium">
+          {course}
+          <span className="flex items-center gap-3 font-sans text-base font-normal text-muted">
+            {dishes.length} dishes
+            <Plus className="size-5 text-leaf transition-transform group-open:rotate-45" aria-hidden />
+          </span>
+        </summary>
+        {list}
+      </details>
+      <div className="hidden break-inside-avoid sm:block">
+        <h3 className="border-b border-marigold pb-3 text-xl">{course}</h3>
+        {list}
+      </div>
+    </>
   );
 }

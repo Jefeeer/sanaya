@@ -36,7 +36,7 @@ export function CartDrawer() {
       className="fixed inset-y-0 left-auto right-0 m-0 h-dvh max-h-none w-full max-w-none bg-paper p-0 text-ink shadow-2xl backdrop:bg-night/55 backdrop:backdrop-blur-[2px] open:animate-[drawer-in_.32s_var(--ease-soft)] sm:w-[min(460px,100vw)] sm:rounded-l-3xl"
     >
       <div className="flex h-full flex-col">
-        <header className="flex items-center justify-between gap-3 border-b border-ink/10 px-5 py-4 sm:px-6">
+        <div className="flex items-center justify-between gap-3 border-b border-ink/10 px-5 py-4 sm:px-6">
           <div>
             <h2 id="cart-title" className="font-display text-2xl">Your event</h2>
             <p className="text-xs text-muted">{cart.items.length ? `${cart.items.length} selected` : "Nothing selected yet"}</p>
@@ -44,7 +44,7 @@ export function CartDrawer() {
           <button type="button" onClick={() => cart.setOpen(false)} className="grid size-11 place-items-center rounded-full hover:bg-ink/5" aria-label="Close">
             <X className="size-5" aria-hidden />
           </button>
-        </header>
+        </div>
 
         <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">
           <label className="flex items-center justify-between gap-4 rounded-2xl bg-mist/60 p-4 text-sm" htmlFor="cart-guests">
@@ -61,7 +61,7 @@ export function CartDrawer() {
               placeholder="150"
               value={cart.guests ?? ""}
               onChange={(e) => cart.setGuests(e.target.value ? Number(e.target.value) : null)}
-              className="h-11 w-24 rounded-xl border border-ink/15 bg-white px-3 text-right tabular-nums outline-none focus:border-leaf focus:ring-4 focus:ring-leaf/10"
+              className="h-11 w-24 rounded-xl border border-ink/55 bg-white px-3 text-right tabular-nums outline-none focus:border-leaf focus:ring-4 focus:ring-leaf/10"
             />
           </label>
 
@@ -95,7 +95,7 @@ export function CartDrawer() {
                                 aria-label={`${item.name}: ${p.unit}`}
                                 value={priced.qty}
                                 onChange={(e) => cart.setQty(item.id, Number(e.target.value))}
-                                className="mt-1.5 min-h-10 max-w-full rounded-lg border border-ink/15 bg-white px-2.5 text-xs"
+                                className="mt-1.5 min-h-11 max-w-full rounded-lg border border-ink/55 bg-white px-2.5 text-xs"
                               >
                                 {p.tiers.map((t) => (
                                   <option key={t.qty} value={t.qty}>
@@ -131,7 +131,7 @@ export function CartDrawer() {
           )}
         </div>
 
-        <footer className="border-t border-ink/10 bg-paper px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 sm:px-6">
+        <div className="border-t border-ink/10 bg-paper px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 sm:px-6">
           <div className="flex items-baseline justify-between gap-3">
             <span className="text-sm text-muted">Estimated total</span>
             <span className="font-display text-3xl tabular-nums">{peso(cart.total)}</span>
@@ -146,7 +146,7 @@ export function CartDrawer() {
               Send these to Sanaya
             </Link>
           )}
-        </footer>
+        </div>
       </div>
     </dialog>
   );

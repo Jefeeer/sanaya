@@ -39,7 +39,9 @@ Zod 4, lucide-react icons, motion. Run `npm run typecheck` and `npm test` before
   offer ids: a new style or chair in `offers.ts` needs a drawing there. Event type and date are in localStorage (`sanaya:builder:v1`).
 - Venue tablet: open `/customize?kiosk=1` once. That tab then asks "Still there?" after 90 s, clears everything and returns to the idle screen
   (also from the thank-you page). `?kiosk=0` turns it off. Normal visitors never time out.
-- Supplier videos: set `video` on an offer (Facebook reel, YouTube link or a local mp4). Categories with `sample: true` are placeholders, labelled
+- Photos and videos on the site come from the owner's Drive folder "PORTFOLIO - SANAYA EVENTS PLACE" (December 2026): web-sized copies only, in `public/images` and
+  `public/videos` (H.264, faststart, under about 12 MB). `tests/media.test.ts` fails if a referenced file is missing. `components/clip.tsx` loads a video only when pressed.
+- Supplier photos and videos: set `image` and `video` on an offer (Facebook reel, YouTube link or a local mp4). Categories with `sample: true` are placeholders, labelled
   as samples and priced `{ type: "quote" }`; a test stops invented prices. Ready-made events are `SETS` in `offers.ts`.
 - Pure helpers in `components/admin-inquiries/inquiry-utils.ts` are tested by `tests/inquiries.test.ts`
   (`node --experimental-strip-types --test`), so keep them free of `@/` imports and Next APIs.
@@ -52,9 +54,13 @@ labelled as demo, no real money or outbound messages until the owner approves go
 
 ## Open items (owner)
 
-- Real hosts (names, rates, videos), makeup, coordination and lights packages: all samples now. Supplier names came from the December 2026 poster.
-- Sanaya's own food photos and event photos, at least 2000px wide (`public/images/events` and `food` are stock, CC0 or Unsplash) and original venue photos (`public/images/venue` are
-  stills from their public Facebook page). A Sanaya Catering logo, the full dish list, remaining FAQ answers (`TODO(owner)`).
+- Rates for the hosts (Emzie Madrigal, Gee Santos, Nick Jagger), makeup (Ervin Braga, KM Modern Beauty) and cakes; the baker's name. Coordination and lights are still samples.
+- Memoir Studio prices: the August 2026 brochure in Drive lists lower prices than `lib/offers.ts`. Which are current?
+- Garnet: the updated flyer and brochure say 1 room, so the site does too (it said a couple room and a deluxe room). Amethyst: the brochure adds 1 soup, the flyer does not.
+- Parking: 30 cars in most places, 50 on one brochure page. The site says 30.
+- Permission from the people shown in photos and videos, and for the music in the film.
+- Sharper food photos (the four on the landing page are from the brochure and a reel), and top-down plates for the kiosk (`penne`, `chicken`, `beef` and the others in `public/images/food` are
+  still Unsplash stock). A Sanaya Catering logo file, remaining FAQ answers (`TODO(owner)`).
 - Which phone and email are right: Facebook's intro differs from the price sheets.
 - Confirm partner suppliers may be listed with their prices.
 - `public/images/hero-sanaya-concept-v1.png` is AI-generated; not used, since an AI image could mislead clients about the real venue.

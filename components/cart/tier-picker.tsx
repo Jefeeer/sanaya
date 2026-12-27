@@ -14,7 +14,7 @@ export function TierPicker({ offer, value, onChange }: { offer: Offer; value: nu
         <select
           value={value}
           onChange={(e) => onChange(Number(e.target.value))}
-          className="min-h-14 flex-1 rounded-xl border px-4 outline-none focus-visible:ring-2 focus-visible:ring-leaf border-ink/15 bg-white text-ink"
+          className="min-h-14 flex-1 rounded-xl border px-4 outline-none focus-visible:ring-2 focus-visible:ring-leaf border-ink/55 bg-white text-ink"
         >
           {tiers.map((t) => (
             <option key={t.qty} value={t.qty}>
@@ -33,7 +33,7 @@ export function TierPicker({ offer, value, onChange }: { offer: Offer; value: nu
           <label key={t.qty} className="cursor-pointer">
             <input type="radio" name={`tier-${offer.id}`} checked={t.qty === value} onChange={() => onChange(t.qty)} className="peer sr-only" />
             <span
-              className="grid min-h-14 min-w-14 place-items-center rounded-xl border px-4 transition peer-focus-visible:ring-2 peer-focus-visible:ring-leaf border-ink/15 bg-white peer-checked:border-leaf peer-checked:bg-leaf peer-checked:text-paper"
+              className="grid min-h-14 min-w-14 place-items-center rounded-xl border px-4 transition peer-focus-visible:ring-2 peer-focus-visible:ring-leaf border-ink/55 bg-white peer-checked:border-leaf peer-checked:bg-leaf peer-checked:text-paper"
             >
               {t.qty}
             </span>

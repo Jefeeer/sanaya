@@ -22,13 +22,13 @@ export type Offer = {
   featured?: boolean;
   /** Colours shown on the Event Builder tile (styles and motifs). */
   swatch?: string[];
+  /** A photo in public/images, shown on the tile and in the details sheet. */
+  image?: string;
   /** A Facebook reel/video, YouTube link or /videos/*.mp4, played in the details sheet. */
   video?: string;
-  /** Hosts: opening lines, shown by the animated sample until the host's own video is added. */
-  script?: string[];
 };
 
-export type CategoryId = "catering" | "venue" | "style" | "chairs" | "motif" | "host" | "photo" | "photoAddOns" | "coffee" | "bar" | "makeup" | "coordination" | "lights";
+export type CategoryId = "catering" | "venue" | "style" | "chairs" | "motif" | "host" | "photo" | "photoAddOns" | "coffee" | "bar" | "makeup" | "cake" | "coordination" | "lights";
 
 export type Category = {
   id: CategoryId;
@@ -169,7 +169,7 @@ export const CATEGORIES: Category[] = [
           "Venue for up to 6 hours, with ceiling treatment",
           "Catering with styling, cake, florists & emcee",
           "Photo & video, hair & makeup, photobooth",
-          "Couple room & deluxe room with pool access",
+          "An overnight room with pool access",
         ],
         includes: [
           {
@@ -183,7 +183,7 @@ export const CATEGORIES: Category[] = [
           },
           {
             title: "Hotel accommodation",
-            items: ["1 couple room and 1 deluxe room", "Complimentary use of the swimming pool", "Smart TV and free Wi-Fi", "Hot and cold shower, fresh towels and toiletries"],
+            items: ["1 room", "Complimentary use of the swimming pool", "Smart TV and free Wi-Fi", "Hot and cold shower, fresh towels and toiletries"],
           },
           {
             title: "Event services",
@@ -247,41 +247,16 @@ export const CATEGORIES: Category[] = [
       pref("motif-earth", "Earth tones", "Terracotta, olive and sand", ["#c0754d", "#7d7a4f", "#e6d6bd"]),
     ],
   },
-  // TODO(owner): replace these sample profiles with your real hosts: name, rate (price: fixed(…)) and video link.
+  // Hosts and videos from the owner's Drive portfolio. TODO(owner): rates, and a line about each host in their own words.
   {
     id: "host",
     title: "Host / emcee",
     provider: "Partner host",
     pick: "one",
-    sample: true,
     offers: [
-      {
-        id: "host-storyteller",
-        name: "The Storyteller",
-        tagline: "Warm and unhurried, for weddings and anniversaries",
-        price: inQuote,
-        highlights: ["Taglish, at an easy pace", "Tells the couple's story between parts of the program", "Gentle with shy families and long guest lists"],
-        includes: [{ title: "Usually covers", items: ["Program flow planned with you before the day", "Grand entrance, toasts, first dance and cake", "Cues for the band, caterer and photographers"] }],
-        script: ["Magandang gabi po sa inyong lahat!", "Tonight is about two families and one long table.", "Please raise your glasses to the couple."],
-      },
-      {
-        id: "host-hype",
-        name: "The Hype Host",
-        tagline: "High energy, for debuts and birthdays",
-        price: inQuote,
-        highlights: ["Games that get every table playing", "18 roses, 18 candles and surprise numbers", "Works closely with the DJ"],
-        includes: [{ title: "Usually covers", items: ["Program flow planned with you before the day", "Two or three games with a prize list", "Raffles and table contests"] }],
-        script: ["Are we ready to party, Tagaytay?", "Table seven, I can't hear you!", "Make some noise for our debutante!"],
-      },
-      {
-        id: "host-classic",
-        name: "The Classic Emcee",
-        tagline: "Polished and on time, for company events",
-        price: inQuote,
-        highlights: ["English-led, formal program", "Keeps speeches and awards on schedule", "Clear introductions for guests of honour"],
-        includes: [{ title: "Usually covers", items: ["Script reviewed with your team", "Awards, speeches and acknowledgments", "Timekeeping through the whole program"] }],
-        script: ["Good evening, ladies and gentlemen.", "It is my pleasure to welcome you tonight.", "May I now call on our guest of honour."],
-      },
+      { ...pref("host-emzie", "Emzie Madrigal", "Watch Emzie host a wedding reception"), image: "/images/suppliers/host-emzie.webp", video: "/videos/host-emzie.mp4" },
+      { ...pref("host-gee", "Gee Santos", "Watch Gee introduce himself and work the room"), image: "/images/suppliers/host-gee.webp", video: "/videos/host-gee.mp4" },
+      { ...pref("host-nick", "Nick Jagger", "Watch Nick on the microphone"), image: "/images/suppliers/host-nick.webp", video: "/videos/host-nick.mp4" },
     ],
   },
   {
@@ -502,19 +477,33 @@ export const CATEGORIES: Category[] = [
       },
     ],
   },
-  // Names from Sanaya's December 2026 food-tasting poster. TODO(owner): confirm the names, packages, rates and videos.
+  // Ervin Braga: owner's Drive portfolio. KM Modern Beauty: December 2026 food-tasting poster. TODO(owner): packages and rates.
   {
     id: "makeup",
     title: "Hair & makeup",
-    provider: "KM Modern Beauty by Khai",
+    provider: "Partner makeup artist",
     pick: "one",
-    sample: true,
     offers: [
-      pref("makeup-soft", "Soft and natural", "Light base, fresh skin, loose hair"),
-      pref("makeup-classic", "Classic bridal", "Defined eyes, polished updo, made to last"),
-      pref("makeup-glam", "Full glam", "Bold eyes and volume for debuts and evening parties"),
+      { ...pref("makeup-ervin", "Ervin Braga", "Bridal and event makeup"), image: "/images/suppliers/makeup-ervin.webp" },
+      pref("makeup-km", "KM Modern Beauty by Khai", "Hair and makeup"),
     ],
   },
+  // Cakes from the owner's Drive portfolio. TODO(owner): the baker's name, sizes and prices.
+  {
+    id: "cake",
+    title: "Cake",
+    provider: "Partner baker",
+    pick: "one",
+    offers: [
+      { ...pref("cake-roses", "White roses", "Two tiers with roses down the side"), image: "/images/suppliers/cake-roses.webp" },
+      { ...pref("cake-pearls", "Pearls", "Two tiers dotted with pearls, white blooms on top"), image: "/images/suppliers/cake-pearls.webp" },
+      { ...pref("cake-ruffles", "Vintage ruffles", "Piped swags with white roses"), image: "/images/suppliers/cake-ruffles.webp" },
+      { ...pref("cake-blossoms", "Scattered blossoms", "Two textured tiers with small flowers"), image: "/images/suppliers/cake-blossoms.webp" },
+      { ...pref("cake-burgundy", "Burgundy petals", "White tiers with deep red flowers"), image: "/images/suppliers/cake-burgundy.webp" },
+      { ...pref("cake-terracotta", "Terracotta", "Burnt orange and white with fresh gerberas"), image: "/images/suppliers/cake-terracotta.webp" },
+    ],
+  },
+  // TODO(owner): confirm the coordinator (name from the December 2026 poster), the lights supplier, and their packages.
   {
     id: "coordination",
     title: "Coordination",
@@ -542,7 +531,7 @@ export const CATEGORIES: Category[] = [
 export const RESERVATION_FEE = 20_000;
 
 /** Garnet already includes these, so picks here are upgrades. */
-export const GARNET_COVERS = new Set<CategoryId>(["catering", "host", "photo", "coffee", "bar", "makeup", "coordination", "lights"]);
+export const GARNET_COVERS = new Set<CategoryId>(["catering", "host", "photo", "coffee", "bar", "makeup", "cake", "coordination", "lights"]);
 
 /** Ready-made events: a starting cart the client can change. Prices come from the offers themselves. */
 export const SETS: { id: string; name: string; tagline: string; ids: string[] }[] = [

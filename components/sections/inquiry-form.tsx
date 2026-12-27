@@ -14,7 +14,7 @@ import { useToday } from "../use-today";
 import { SectionHeading } from "../ui";
 
 const input =
-  "mt-1.5 w-full rounded-xl border border-ink/25 bg-white px-3.5 py-3 text-base font-normal text-ink outline-none transition placeholder:text-ink/45 focus:border-leaf focus:bg-white focus:ring-4 focus:ring-leaf/10 aria-[invalid=true]:border-red-700";
+  "mt-1.5 w-full rounded-xl border border-ink/55 bg-white px-3.5 py-3 text-base font-normal text-ink outline-none transition placeholder:text-ink/70 focus:border-leaf focus:bg-white focus:ring-4 focus:ring-leaf/10 aria-[invalid=true]:border-red-700";
 
 /** The form itself: on the landing page, and as the last step of the kiosk. */
 export function InquiryCard({
@@ -57,6 +57,7 @@ export function InquiryCard({
 
   useEffect(() => {
     if (state.status === "fallback") window.location.href = state.mailto;
+    if (state.status === "error") form.current?.querySelector<HTMLElement>("[aria-invalid=true]")?.focus();
   }, [state]);
 
   const fieldProps = (name: string) => ({
@@ -205,7 +206,7 @@ export function InquiryCard({
             <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-dashed border-ink/20 p-3.5 text-sm text-muted">
               <ShoppingBag className="size-4 shrink-0" aria-hidden />
               Want an estimate?
-              <Link href="/customize" className="text-leaf-deep underline underline-offset-4">Create your event</Link>
+              <Link href="/customize" className="inline-flex min-h-11 items-center text-leaf-deep underline underline-offset-4">Create your event</Link>
             </p>
           )}
         </div>
@@ -215,7 +216,7 @@ export function InquiryCard({
             {contactMethods.map((m, i) => (
               <label key={m} className="cursor-pointer">
                 <input type="radio" name="contactVia" value={m} defaultChecked={m === "Messenger" || (i === 0 && !contactMethods.includes("Messenger"))} className="peer sr-only" />
-                <span className="block rounded-lg border border-ink/25 bg-white px-4 py-2.5 transition peer-checked:border-leaf peer-checked:bg-leaf peer-checked:text-paper peer-focus-visible:ring-2 peer-focus-visible:ring-leaf">
+                <span className="block rounded-lg border border-ink/55 bg-white px-4 py-2.5 transition peer-checked:border-leaf peer-checked:bg-leaf peer-checked:text-paper peer-focus-visible:ring-2 peer-focus-visible:ring-leaf">
                   {m}
                 </span>
               </label>
@@ -256,7 +257,7 @@ export function InquiryForm({
         <div>
           <SectionHeading heading={section.heading} />
           <div className="relative mt-10 hidden aspect-[4/3] overflow-hidden rounded-sm lg:block">
-            <Image src="/images/events/kitchen.webp" alt="Cooks lining up plates for service" fill sizes="38vw" quality={80} className="object-cover object-[50%_62%]" />
+            <Image src="/images/events/round-table.webp" alt="Round table with white linen and gold chairs in Sanaya's hall" fill sizes="38vw" quality={80} className="object-cover" />
           </div>
           <div className="mt-10 space-y-3">
             <p>Prefer to talk? Reach us directly:</p>

@@ -167,7 +167,7 @@ function MonthCalendar({ month, today, booked }: { month: string; today: string;
                   {events.length > 1 && <span className="absolute right-1 top-0.5 text-[0.55rem]">{events.length}</span>}
                 </Link>
               ) : (
-                <span className={`${base} ${isToday ? "font-semibold text-leaf-deep ring-1 ring-leaf" : isPast ? "text-ink/30" : "text-ink/75"}`}>{dayNum}</span>
+                <span className={`${base} ${isToday ? "font-semibold text-leaf-deep ring-1 ring-leaf" : isPast ? "text-ink/70" : "text-ink/75"}`}>{dayNum}</span>
               )}
             </li>
           );

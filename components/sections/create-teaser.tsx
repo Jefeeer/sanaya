@@ -14,9 +14,7 @@ export function CreateTeaser({ section }: { section: SiteContent["create"] }) {
             Create your event
           </Link>
         </div>
-        <Link href="/customize" aria-label="Open the event builder" className="block overflow-hidden rounded-sm">
-          <RoomLoop />
-        </Link>
+        <RoomLoop className="overflow-hidden rounded-sm" />
       </div>
     </section>
   );

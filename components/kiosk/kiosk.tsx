@@ -25,7 +25,7 @@ const STEPS: { id: string; label: string; title: string; cats: CategoryId[]; Ico
   { id: "host", label: "Host", title: "Who holds the microphone?", cats: ["host"], Icon: Mic },
   { id: "photo", label: "Photo & video", title: "Who captures it?", cats: ["photo", "photoAddOns"], Icon: Camera },
   { id: "drinks", label: "Drinks", title: "Add a coffee or cocktail bar", cats: ["coffee", "bar"], Icon: Coffee },
-  { id: "crew", label: "Crew", title: "The rest of your team", cats: ["makeup", "coordination", "lights"], Icon: Sparkles },
+  { id: "crew", label: "Crew", title: "The rest of your team", cats: ["makeup", "cake", "coordination", "lights"], Icon: Sparkles },
 ];
 const SCREENS = ["idle", "start", "sets", ...STEPS.map((s) => s.id), "review", "send"];
 
@@ -143,7 +143,7 @@ function Idle({ onSite }: { onSite: boolean }) {
               onClick={() => go("start")}
               className="inline-flex min-h-20 items-center gap-4 rounded-2xl bg-leaf px-10 font-display text-3xl font-semibold text-white transition-colors after:absolute after:inset-0 hover:bg-leaf-deep"
             >
-              Touch to start <ArrowRight className="size-8 motion-safe:animate-[nudge_1.1s_ease-in-out_infinite_alternate]" aria-hidden />
+              Touch to start <ArrowRight className="size-8 motion-safe:animate-[nudge_1.1s_ease-in-out_4_alternate]" aria-hidden />
             </button>
             {cart.items.length > 0 && (
               <button type="button" onClick={() => go("review")} className="relative z-10 min-h-16 rounded-2xl bg-ink px-7 text-left text-paper transition-colors hover:bg-leaf">
@@ -247,7 +247,7 @@ function Shell({ at, plan, onSite, startOver, children }: { at: string; plan: Pl
         {onSite ? (
           <Logo className="text-[1rem]" preload />
         ) : (
-          <Link href="/" aria-label="Back to the main site" className="flex min-h-11 items-center">
+          <Link href="/" aria-label="Sanaya Catering, back to the main site" className="flex min-h-11 items-center">
             <Logo className="text-[1rem]" preload />
           </Link>
         )}
@@ -445,7 +445,7 @@ function Start({ plan, setPlan }: { plan: Plan; setPlan: React.Dispatch<React.Se
             min={today}
             value={plan.date}
             onChange={(e) => setPlan((p) => ({ ...p, date: e.target.value }))}
-            className="h-16 w-full max-w-sm rounded-xl border-2 border-ink/20 bg-white px-4 text-xl"
+            className="h-16 w-full max-w-sm rounded-xl border-2 border-ink/55 bg-white px-4 text-xl"
           />
         </div>
       </div>
@@ -569,7 +569,7 @@ function Tiles({ category: c, titled }: { category: Category; titled: boolean })
                     <span className={`block font-display font-semibold tabular-nums ${amount.amount ? "text-2xl" : "text-lg"}`}>{amount.amount ? peso(amount.amount) : priceLabel(o)}</span>
                     {amount.amount > 0 && amount.detail && <span className={`block text-sm ${on ? "text-paper/85" : "text-muted"}`}>{amount.detail}</span>}
                     <span aria-hidden className="mt-1 block text-sm font-semibold underline underline-offset-4">
-                      {o.video || o.script ? "Watch and see details" : "See details"}
+                      {o.video ? "Watch and see details" : "See details"}
                     </span>
                   </p>
                   <button

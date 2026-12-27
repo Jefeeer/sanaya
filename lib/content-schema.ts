@@ -1,9 +1,12 @@
 import { z } from "zod";
 import { EVENT_TYPES } from "./validators";
+import type { CategoryId } from "./offers";
 
 /** Shape of the landing-page content in content/site.ts. */
 
 const imageSrc = z.string().trim().startsWith("/images/", "Put the photo in public/images");
+
+const videoSrc = z.string().trim().startsWith("/videos/", "Put the video in public/videos");
 
 const text = (max = 200) => z.string().trim().min(1, "Required").max(max);
 const optionalText = (max = 200) => z.string().trim().max(max);
@@ -64,8 +67,9 @@ export const contentSchema = z.object({
   /** Dishes from the menu. Prices and inclusions live in lib/offers.ts. */
   menu: z.object({
     heading: headingSchema,
-    courses: z.array(z.object({ course: text(40), dishes: z.array(text(80)).min(1).max(8) })).max(8),
-    images: z.array(photoSchema).length(4),
+    courses: z.array(z.object({ course: text(40), dishes: z.array(text(80)).min(1).max(20) })).max(12),
+    reel: z.object({ src: videoSrc, poster: photoSchema, label: text(60) }),
+    images: z.array(photoSchema).length(3),
   }),
   /** Teaser that opens the kiosk at /customize. */
   create: z.object({ heading: headingSchema }),
@@ -74,9 +78,15 @@ export const contentSchema = z.object({
     /** The first one is the large one. */
     photos: z.array(photoSchema).length(3),
     facts: z.array(text(60)).max(8),
-    reel: url,
+    film: z.object({ src: videoSrc, poster: photoSchema, label: text(60) }),
+    rooms: z.object({ heading: headingSchema, photos: z.array(photoSchema.extend({ caption: text(60) })).max(8) }),
   }),
-  suppliers: z.object({ heading: headingSchema, note: optionalText(240) }),
+  suppliers: z.object({
+    heading: headingSchema,
+    /** Photo cards; the first one is the wide one. `step` is the kiosk step it opens, `names` replaces the provider line. */
+    cards: z.array(z.object({ category: z.custom<CategoryId>(), step: text(20), names: text(80).optional(), image: photoSchema })).length(5),
+    note: optionalText(240),
+  }),
   bookingSteps: z.object({
     heading: headingSchema,
     items: z.array(z.object({ title: text(40), body: text(240) })).min(1).max(6),
@@ -93,6 +103,7 @@ export const contentSchema = z.object({
   location: z.object({
     heading: headingSchema,
     directions: z.array(text(300)).max(6),
+    churches: z.array(text(80)).max(12),
   }),
   footer: z.object({
     ctaTitle: text(120),

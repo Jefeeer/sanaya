@@ -19,7 +19,7 @@ export default async function ThankYou() {
       <ClearCart />
       <KioskReturn />
       <div className="mx-auto w-full max-w-xl rounded-3xl bg-paper p-7 shadow-[0_40px_100px_-50px_rgba(34,38,31,.5)] sm:p-10">
-        <Link href="/" aria-label="Back to home" className="inline-flex min-h-11 items-center text-ink">
+        <Link href="/" aria-label="Sanaya Catering, back to home" className="inline-flex min-h-11 items-center text-ink">
           <Logo className="text-[1.4rem]" />
         </Link>
         <CheckCircle2 className="mt-10 size-10 text-leaf" aria-hidden />

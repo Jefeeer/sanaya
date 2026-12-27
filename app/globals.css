@@ -177,12 +177,3 @@ html:has(dialog[open]) { overflow: hidden; }
   box-shadow: 0 0 0 1px var(--color-leaf);
 }
 
-/* The sample host talks: mouth, arm and sound rings. */
-[data-talking] .host-mouth { animation: host-talk 0.28s ease-in-out infinite alternate; transform-origin: 0 14px; }
-[data-talking] .host-arm { animation: host-arm 1.4s ease-in-out infinite alternate; transform-origin: 230px 250px; }
-.host-sound path { animation: host-ring 1s ease-out infinite; }
-.host-sound path:nth-child(2) { animation-delay: 0.15s; }
-.host-sound path:nth-child(3) { animation-delay: 0.3s; }
-@keyframes host-talk { to { transform: scaleY(1.7); } }
-@keyframes host-arm { to { transform: rotate(-3deg); } }
-@keyframes host-ring { from { opacity: 0; } 40% { opacity: 1; } to { opacity: 0; } }
