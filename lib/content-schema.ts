@@ -55,9 +55,7 @@ export const contentSchema = z.object({
   nav: z.array(z.object({ label: text(30), href: text(60) })).max(10),
   hero: z.object({
     title: text(80),
-    subtitle: text(300),
     image: photoSchema,
-    facts: z.array(z.object({ value: text(40), label: text(60) })).length(3),
   }),
   occasions: z.object({
     heading: headingSchema,

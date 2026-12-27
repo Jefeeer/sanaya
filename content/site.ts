@@ -49,14 +49,7 @@ export const defaultContent: SiteContent = {
 
   hero: {
     title: "Wedding and event catering in Tagaytay",
-    subtitle: "We cook, style the tables and serve your guests. If you still need a place, we have our own venue too.",
     image: { src: "/images/events/hall-set.webp", alt: "Sanaya's hall set for a reception: round tables, gold chairs and a hanging flower ceiling" },
-    // The lowest catering price is added in front of these by the hero.
-    facts: [
-      { value: "Styling included", label: "tables, flowers and backdrop" },
-      { value: "7 to 10 waiters", label: "depending on the package" },
-      { value: "Our own venue", label: "air-conditioned, up to 150 guests" },
-    ],
   },
 
   // Photos from the owner's Drive portfolio (December 2026).

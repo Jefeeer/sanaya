@@ -17,6 +17,7 @@ Zod 4, lucide-react icons, motion. Run `npm run typecheck` and `npm test` before
   a small accent, and let the food photos be the colour.
 - Landing page (redone 2026-12-24 to look like an established caterer; the owner's reference is maviscatering.com): photos do the talking, near-square
   corners (`--radius-*`), 1320px wide, plain section titles that name the content. The drawn room and banana-leaf table (`leaf-table.tsx`) belong to the kiosk.
+- Hero (owner, 2026-12-28): one photo covering the whole first screen, a small headline and two buttons. No big type, no extra text.
 - Landing order: hero → events → menu → packages (guest slider) → venue → kiosk teaser → suppliers → how booking works → inquire → FAQ → map.
   Unanswered FAQs (empty `a`) stay hidden.
 - Admin: dark sidebar on desktop, top bar + bottom tab bar on phones. Shared pieces in `components/admin/ui.tsx`

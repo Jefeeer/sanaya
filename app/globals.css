@@ -14,8 +14,6 @@
   --font-sans: var(--font-albert), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-kufi), ui-sans-serif, system-ui, sans-serif;
 
-  --text-display: clamp(2.1rem, 1.7rem + 1.6vw, 3.25rem);
-  --text-display--line-height: 1.08;
   --text-title: clamp(1.85rem, 1.55rem + 1.2vw, 2.75rem);
   --text-title--line-height: 1.1;
 
